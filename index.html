@@ -7,7 +7,7 @@
 <title>XUNITZ — Compact modulair wonen</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;700&display=swap">
 <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("intro")</script>
-<link rel="stylesheet" href="css/style.css?v=20261129-1645">
+<link rel="stylesheet" href="css/style.css?v=20261129-1650">
 </head>
 <body>
 <main>
@@ -302,7 +302,7 @@ if(/[?&]raster\b/.test(location.search))document.documentElement.classList.add('
   var stil=matchMedia('(prefers-reduced-motion: reduce)'),smal=matchMedia('(max-width:899px),(max-aspect-ratio:1/1)');
   var seg=function(p,a,b){return Math.min(1,Math.max(0,(p-a)/(b-a)))};
   function stap(){
-    if(stil.matches||smal.matches){over.style.transform='';vlak.style.opacity=0;muren.style.opacity='';kern.style.clipPath='none';
+    if(stil.matches||smal.matches){over.style.transform='';vlak.style.opacity=0;vlak.style.clipPath='';muren.style.opacity='';muren.style.clipPath='';kern.style.clipPath='none';
       inr.forEach(function(el){el.style.opacity=1});[].forEach.call(regels,function(s){s.classList.add('aan')});if(hint)hint.style.opacity='';t3.style.opacity='';v.style.backgroundColor='';gevels.forEach(function(el){el.style.opacity='';el.style.visibility=''});return}
     var q=parseFloat(getComputedStyle(over).gridAutoRows)||over.offsetHeight/4;
     var t=-duo.getBoundingClientRect().top;
@@ -321,7 +321,9 @@ if(/[?&]raster\b/.test(location.search))document.documentElement.classList.add('
     regels[0].classList.toggle('aan',aan);                              /* Ontworpen: zwart vlak */
     regels[1].classList.toggle('aan',aan&&p>=.14);                     /* Gebouwd: wanden en kern */
     regels[2].classList.toggle('aan',aan&&p>=.55);                     /* Bewoond: inrichting */
-    vlak.style.opacity=(1-seg(p,.10,.22)).toFixed(3); muren.style.opacity=seg(p,.10,.14).toFixed(3);
+    var vloer=10.5+84*seg(p,.10,.24);                                  /* vloer schuift van boven naar onder open (y 268–2350) */
+    vlak.style.clipPath='inset('+vloer.toFixed(2)+'% 0 0 0)'; muren.style.opacity=p>=.10?1:0;
+    muren.style.clipPath='inset(0 0 '+(100-vloer).toFixed(2)+'% 0)';
     var front=12+36*seg(p,.26,.50);
     kern.style.clipPath='inset(0 0 '+(100-front).toFixed(2)+'% 0)';
     inr.forEach(function(el,i){el.style.opacity=seg(p,stappen[i][0],stappen[i][1]).toFixed(3)});
