@@ -7,7 +7,7 @@
 <title>XUNITZ — Compact modulair wonen</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;700&display=swap">
 <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("intro")</script>
-<link rel="stylesheet" href="css/style.css?v=20261129-1640">
+<link rel="stylesheet" href="css/style.css?v=20261129-1645">
 </head>
 <body>
 <main>
@@ -303,7 +303,7 @@ if(/[?&]raster\b/.test(location.search))document.documentElement.classList.add('
   var seg=function(p,a,b){return Math.min(1,Math.max(0,(p-a)/(b-a)))};
   function stap(){
     if(stil.matches||smal.matches){over.style.transform='';vlak.style.opacity=0;muren.style.opacity='';kern.style.clipPath='none';
-      inr.forEach(function(el){el.style.opacity=1});[].forEach.call(regels,function(s){s.classList.add('aan')});if(hint)hint.style.opacity='';t3.style.opacity='';gevels.forEach(function(el){el.style.opacity='';el.style.visibility=''});return}
+      inr.forEach(function(el){el.style.opacity=1});[].forEach.call(regels,function(s){s.classList.add('aan')});if(hint)hint.style.opacity='';t3.style.opacity='';v.style.backgroundColor='';gevels.forEach(function(el){el.style.opacity='';el.style.visibility=''});return}
     var q=parseFloat(getComputedStyle(over).gridAutoRows)||over.offsetHeight/4;
     var t=-duo.getBoundingClientRect().top;
     var stop=Math.min(0,(innerHeight-4*q)/2);                          /* laag venster: tekening in het midden, lege rand valt buiten beeld */
@@ -314,6 +314,7 @@ if(/[?&]raster\b/.test(location.search))document.documentElement.classList.add('
     var weg=seg(t,t0-q,t0);                                             /* gevels maken plaats voor de tekst */
     gevels.forEach(function(el){el.style.opacity=(1-weg).toFixed(3);el.style.visibility=weg>=1?'hidden':''});
     t3.style.opacity=weg.toFixed(3);
+    v.style.backgroundColor='rgba(244,242,236,'+weg.toFixed(3)+')';         /* tijdens het schuiven gaat alleen het zwarte kruis over de tekst */
     var lengte=Math.max(1,duo.offsetHeight-4*q-t0);
     var p=Math.min(1,Math.max(0,(t-t0)/lengte));
     var aan=weg>=1;
