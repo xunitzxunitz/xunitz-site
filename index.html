@@ -7,7 +7,7 @@
 <title>XUNITZ — Compact modulair wonen</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;700&display=swap">
 <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("intro")</script>
-<link rel="stylesheet" href="css/style.css?v=20261129-1725">
+<link rel="stylesheet" href="css/style.css?v=20261129-1730">
 </head>
 <body>
 <main>
@@ -310,14 +310,17 @@ if(/[?&]raster\b/.test(location.search))document.documentElement.classList.add('
   var regelsKop=kop?[].slice.call(kop.querySelectorAll('span')):[];
   function plaatsKop(){                                                 /* kop links uitgelijnd met de U van XUNITZ */
     if(!kop)return;
-    if(stil.matches||smal.matches){kop.classList.remove('o-balk');kop.style.left='';return}
+    if(stil.matches||smal.matches){kop.classList.remove('o-balk');kop.style.left=kop.style.fontSize='';return}
     kop.classList.add('o-balk');
     var u=document.querySelector('.o-merk-vlak rect');
     if(u)kop.style.left=(u.getBoundingClientRect().left-t1.getBoundingClientRect().left).toFixed(1)+'px';
+    var b=v.getBoundingClientRect(),s=b.width/2500,ruim=(b.left+2235*s)-(u?u.getBoundingClientRect().left:b.left+262*s)-.04*parseFloat(getComputedStyle(over).gridAutoRows);
+    kop.style.fontSize='';if(kop.offsetWidth>ruim)kop.style.fontSize=(parseFloat(getComputedStyle(kop).fontSize)*ruim/kop.offsetWidth).toFixed(2)+'px';  /* even breed als de dwarsbalk */
   }
-  function eetKop(){                                                    /* zodra het zwart een regel bereikt, verdwijnt die regel: onderste eerst */
+  function eetKop(){                                                    /* zodra het zwart de bovenkant van BOUW MINDER raakt, verdwijnt de onderste regel */
+    if(!regelsKop.length)return;
     var b=v.getBoundingClientRect(),zwart=b.top+268*b.width/2500;
-    regelsKop.forEach(function(r){r.classList.toggle('weg',!smal.matches&&!stil.matches&&zwart<r.getBoundingClientRect().bottom)});
+    regelsKop[regelsKop.length-1].classList.toggle('weg',!smal.matches&&!stil.matches&&zwart<regelsKop[0].getBoundingClientRect().top);
   }
   function stap(){
     if(stil.matches||smal.matches){over.style.transform='';v.style.backgroundColor='';t3.style.opacity='';if(hint)hint.style.opacity='';
