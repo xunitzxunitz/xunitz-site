@@ -336,7 +336,7 @@ html{scroll-padding-top:0}
 .o-kruisvak{grid-column:1 / 5;grid-row:1 / 5;padding:0;position:relative;background:var(--paper)}
 .o-kruisvak img,.o-kruisvak svg{position:absolute;inset:0;width:100%;height:100%;display:block}
 .o-pl-vlak path{fill:var(--ink)}
-.o-pl-vlak .o-pl-naad{fill:none;stroke:var(--paper);stroke-width:4px;vector-effect:non-scaling-stroke}
+.o-pl-vlak .o-pl-naad{fill:none;stroke:var(--paper);stroke-width:1px;vector-effect:non-scaling-stroke}
 .o-pl-voeg{opacity:0}.o-pl-voeg path{fill:none;stroke:var(--ink);stroke-width:1px;stroke-dasharray:6 5;vector-effect:non-scaling-stroke}
 .o-pl-kern{clip-path:inset(0 0 88% 0)}
 .o-pl-inr{opacity:0}
