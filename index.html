@@ -7,7 +7,7 @@
 <title>XUNITZ — Compact modulair wonen</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;700&display=swap">
 <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("intro")</script>
-<link rel="stylesheet" href="css/style.css?v=20261129-1825">
+<link rel="stylesheet" href="css/style.css?v=20261129-1830">
 </head>
 <body>
 <main>
@@ -315,7 +315,9 @@ if(/[?&]raster\b/.test(location.search))document.documentElement.classList.add('
     kop.classList.add('o-balk');
     var u=document.querySelector('.o-merk-vlak rect');
     if(u)kop.style.left=(u.getBoundingClientRect().left-t1.getBoundingClientRect().left).toFixed(1)+'px';
-    var b=v.getBoundingClientRect(),k=parseFloat(v.style.getPropertyValue('--k'))||1,s=k*b.width/2500,ruim=(b.left+2235*s)-Math.max(u?u.getBoundingClientRect().left:0,b.left+262*s)-.04*parseFloat(getComputedStyle(over).gridAutoRows);
+    var b=v.getBoundingClientRect(),k=parseFloat(v.style.getPropertyValue('--k'))||1,s=k*b.width/2500,x0=b.left+b.width*(1-k)/2;  /* tekening gecentreerd in het vak */
+    var links=Math.max(u?u.getBoundingClientRect().left:0,x0+262*s+2),ruim=(x0+2235*s)-links-.04*parseFloat(getComputedStyle(over).gridAutoRows);
+    kop.style.left=(links-t1.getBoundingClientRect().left).toFixed(1)+'px';     /* gelijk met de U; in een laag venster gelijk met de balk */
     kop.style.fontSize='';if(kop.offsetWidth>ruim)kop.style.fontSize=(parseFloat(getComputedStyle(kop).fontSize)*ruim/kop.offsetWidth).toFixed(2)+'px';  /* even breed als de dwarsbalk */
     if(regelsKop.length>1){                                             /* BOUW MINDER en MAAK MEER vallen bij stilstand precies achter de dwarsbalk */
       var dock=b.top-(parseFloat((over.style.transform.match(/-?[\d.]+/)||[0])[0])||0);
