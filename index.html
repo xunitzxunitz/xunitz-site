@@ -7,7 +7,7 @@
 <title>XUNITZ — Compact modulair wonen</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;700&display=swap">
 <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("intro")</script>
-<link rel="stylesheet" href="css/style.css?v=20261129-1835">
+<link rel="stylesheet" href="css/style.css?v=20261129-1840">
 </head>
 <body>
 <main>
@@ -323,14 +323,18 @@ if(/[?&]raster\b/.test(location.search))document.documentElement.classList.add('
       var dock=b.top-(parseFloat((over.style.transform.match(/-?[\d.]+/)||[0])[0])||0);
       var r0=regelsKop[0].getBoundingClientRect(),r1=regelsKop[1].getBoundingClientRect(),kt=kop.getBoundingClientRect();
       var hoog=r1.bottom-r0.top,balkTop=dock+889*s,balkH=(1607-889)*s;
-      kop.style.bottom='auto';
-      kop.style.top=(balkTop+balkH-2-hoog-(r0.top-kt.top)-t1.getBoundingClientRect().top).toFixed(1)+'px';  /* zo laag mogelijk: MAAK MEER op de onderkant van de balk */
+      if(k<1){kop.style.top='';kop.style.bottom='';}                    /* laag venster (iMac): kop onderaan het vak */
+      else{kop.style.bottom='auto';
+        kop.style.top=(balkTop+balkH-2-hoog-(r0.top-kt.top)-t1.getBoundingClientRect().top).toFixed(1)+'px';}  /* hoog venster: MAAK MEER op de onderkant van de balk */
+      var balkOnder=balkTop+balkH;                                      /* regels die bij stilstand onder de balk uitsteken, verdwijnen mee met MOGELIJK. */
+      regelsKop.forEach(function(r,i){r._mee=i===regelsKop.length-1||(i>0&&r.getBoundingClientRect().bottom>balkOnder+1)});
     }
   }
   function eetKop(uit){                                                 /* zodra de dwarsbalk de bovenkant van BOUW MINDER bereikt, is MOGELIJK. in één keer weg */
     if(!regelsKop.length)return;
     var b=v.getBoundingClientRect(),k=parseFloat(v.style.getPropertyValue('--k'))||1,balk=b.top+k*889*b.width/2500;
-    regelsKop[regelsKop.length-1].classList.toggle('weg',!uit&&balk<=regelsKop[0].getBoundingClientRect().top+1);
+    var raak=!uit&&balk<=regelsKop[0].getBoundingClientRect().top+1;
+    regelsKop.forEach(function(r,i){r.classList.toggle('weg',raak&&(r._mee||i===regelsKop.length-1))});
   }
   function maat(){                                                      /* hoog venster (iPad): menurij blijft staan; laag venster: menurij weg, plattegrond in het midden */
     if(stil.matches||smal.matches){stage.style.top=stage.style.height=duo.style.height='';v.style.removeProperty('--k');return}
