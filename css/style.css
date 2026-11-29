@@ -292,7 +292,8 @@ html{scroll-padding-top:0}
    ========================================================= */
 /* 4. kop: iets lossere letterspatiëring, W en M raken elkaar niet */
 .o-t1 .o-kop{letter-spacing:-.02em}
-.o-t1 .o-kop.o-balk{position:absolute;margin:0;font-size:calc(var(--q) * .40)} /* kop past in de dwarsbalk van het kruis */
+.o-t1 .o-kop.o-balk{position:absolute;margin:0;bottom:calc(var(--q) * .14 + var(--g) / 2)} /* links gelijk met de U van XUNITZ */
+.o-t1 .o-kop span.weg{opacity:0 !important;transition:opacity .25s ease 0s !important} /* regel verdwijnt zodra het zwart hem bereikt */
 /* 2. label linkermarge: zelfde stijl en richting als 001 rechts, midden in de marge, bovenkant = fotorij */
 .o-links{grid-column:1;grid-row:2 / 5;justify-self:start;align-self:start;margin:calc(var(--g) / 2) 0 0;writing-mode:vertical-rl;white-space:nowrap;transform:translateX(calc(-50% - var(--pad) / 2))}
 /* klikhulp: rechtsboven in het kopvlak, naast de gevels */
