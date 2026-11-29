@@ -7,7 +7,7 @@
 <title>XUNITZ — Compact modulair wonen</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;700&display=swap">
 <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("intro")</script>
-<link rel="stylesheet" href="css/style.css?v=20261129-1605">
+<link rel="stylesheet" href="css/style.css?v=20261129-1610">
 </head>
 <body>
 <main>
@@ -46,8 +46,7 @@
     <img class="o-pl-inr o-pl-slapen" src="img/plattegrond/plan-03-inrichting.svg" alt="">
     <img class="o-pl-inr o-pl-wonen" src="img/plattegrond/plan-03-inrichting.svg" alt="">
     <img class="o-pl-inr o-pl-buiten" src="img/plattegrond/plan-03-inrichting.svg" alt="">
-    <svg class="o-pl-voeg" viewBox="0 0 2500 2500" aria-hidden="true"><path d="M886 889V1607M1609 889V1607M886 889H1609M886 1607H1609"/></svg>
-    <svg class="o-pl-vlak" viewBox="0 0 2500 2500" aria-hidden="true"><path d="M886 268H1609V889H2235V1607H1609V2229H1478V2350H1022V2229H886V1607H262V889H886Z"/><path class="o-pl-naad" d="M886 889V1607M1609 889V1607M886 889H1609M886 1607H1609"/></svg>
+    <svg class="o-pl-vlak" viewBox="0 0 2500 2500" aria-hidden="true"><path d="M886 268H1609V889H2235V1607H1609V2229H1478V2350H1022V2229H886V1607H262V889H886Z"/></svg>
   </div>
 </div>
 </div>
@@ -290,7 +289,7 @@ if(/[?&]raster\b/.test(location.search))document.documentElement.classList.add('
 (function(){
   var pin=document.getElementById('o-pin');if(!pin)return;
   var vak=pin.querySelector('.o-leeg'),v=pin.querySelector('.o-kruisvak');
-  var muren=v.querySelector('.o-pl-muren'),vlak=v.querySelector('.o-pl-vlak'),voeg=v.querySelector('.o-pl-voeg'),kern=v.querySelector('.o-pl-kern');
+  var muren=v.querySelector('.o-pl-muren'),vlak=v.querySelector('.o-pl-vlak'),kern=v.querySelector('.o-pl-kern');
   var inr=['werken','slapen','wonen','buiten'].map(function(n){return v.querySelector('.o-pl-'+n)});
   var stappen=[[.55,.67],[.65,.77],[.75,.87],[.86,.97]];
   if(matchMedia('(prefers-reduced-motion: reduce)').matches){vlak.style.opacity=0;return}
@@ -299,7 +298,7 @@ if(/[?&]raster\b/.test(location.search))document.documentElement.classList.add('
     var top=parseFloat(getComputedStyle(vak).top)||0,r=pin.getBoundingClientRect();
     var lengte=Math.max(1,pin.offsetHeight-vak.offsetHeight);
     var p=Math.min(1,Math.max(0,(top-r.top)/lengte));
-    vlak.style.opacity=(1-seg(p,.10,.22)).toFixed(3); voeg.style.opacity=seg(p,.10,.22).toFixed(3); muren.style.opacity=seg(p,.10,.14).toFixed(3);                 /* zwart vlak → wanden, vloer wordt achtergrond */
+    vlak.style.opacity=(1-seg(p,.10,.22)).toFixed(3); muren.style.opacity=seg(p,.10,.14).toFixed(3);                 /* zwart vlak → wanden, vloer wordt achtergrond */
     var front=12+36*seg(p,.26,.50);                                    /* technische kern van boven naar onder (y 313–1172) */
     kern.style.clipPath='inset(0 0 '+(100-front).toFixed(2)+'% 0)';
     inr.forEach(function(el,i){el.style.opacity=seg(p,stappen[i][0],stappen[i][1]).toFixed(3)});  /* werken, slapen, wonen, buiten */
