@@ -7,7 +7,7 @@
 <title>XUNITZ — Compact modulair wonen</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;700&display=swap">
 <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("intro")</script>
-<link rel="stylesheet" href="css/style.css?v=20261129-1700">
+<link rel="stylesheet" href="css/style.css?v=20261129-1715">
 </head>
 <body>
 <main>
@@ -300,15 +300,26 @@ if(/[?&]raster\b/.test(location.search))document.documentElement.classList.add('
   var gevels=[].slice.call(duo.querySelectorAll('.o-gevels,.o-strip'));
   var stil=matchMedia('(prefers-reduced-motion: reduce)'),smal=matchMedia('(max-width:899px),(max-aspect-ratio:1/1)');
   var seg=function(p,a,b){return Math.min(1,Math.max(0,(p-a)/(b-a)))};
-  var kop=document.querySelector('.o-t1 .o-kop');
   var drempels=[.50,.62,.74,.86];                                       /* werken, slapen, wonen, buiten */
   function stand(muur,kernAan,n){                                       /* elke stap verschijnt volledig, ook als de bezoeker stopt */
     vlak.style.visibility=muur?'hidden':''; muren.style.visibility=muur?'':'hidden';   /* ineens: zwart vlak → wanden met deuren */
     kern.classList.toggle('aan',kernAan);
     inr.forEach(function(el,i){el.classList.toggle('aan',i<n)});
   }
+  var kop=document.querySelector('.o-t1 .o-kop'),t1=document.querySelector('.o-t1');
+  function plaatsKop(){                                                 /* kop precies in de dwarsbalk van het kruis waar die stilstaat */
+    if(!kop)return;
+    if(stil.matches||smal.matches){kop.classList.remove('o-balk');kop.style.left=kop.style.top='';return}
+    kop.classList.add('o-balk');
+    var q=parseFloat(getComputedStyle(over).gridAutoRows),stop=Math.min(0,(innerHeight-4*q)/2);
+    var a=t1.getBoundingClientRect(),b=v.getBoundingClientRect(),s=b.width/2500;
+    var dx=b.left-a.left,dy=(b.top-parseFloat(over.style.transform.replace(/[^-\d.]/g,'')||0))-a.top+stop;
+    var bx=dx+262*s,by=dy+889*s,bw=(2235-262)*s,bh=(1607-889)*s;      /* dwarsbalk: x 262–2235, y 889–1607 */
+    kop.style.left=(bx+(bw-kop.offsetWidth)/2).toFixed(1)+'px';
+    kop.style.top=(by+(bh-kop.offsetHeight)/2).toFixed(1)+'px';
+  }
   function stap(){
-    if(stil.matches||smal.matches){over.style.transform='';v.style.backgroundColor='';t3.style.opacity='';if(kop)kop.style.opacity='';if(hint)hint.style.opacity='';
+    if(stil.matches||smal.matches){over.style.transform='';v.style.backgroundColor='';t3.style.opacity='';if(hint)hint.style.opacity='';
       gevels.forEach(function(el){el.style.opacity='';el.style.visibility=''});[].forEach.call(regels,function(s){s.classList.add('aan')});stand(true,true,4);return}
     var q=parseFloat(getComputedStyle(over).gridAutoRows)||over.offsetHeight/4;
     var t=-duo.getBoundingClientRect().top;
@@ -317,12 +328,10 @@ if(/[?&]raster\b/.test(location.search))document.documentElement.classList.add('
     var schuif=Math.min(3*q,Math.max(stop,3*q-(t-.5*q)));              /* omhoog, met de scroll mee */
     over.style.transform='translateY('+schuif.toFixed(1)+'px)';
     if(hint)hint.style.opacity=(1-seg(t,.5*q,1.5*q)).toFixed(3);       /* klikhulp verdwijnt */
-    var weg=seg(t,t0-1.2*q,t0-.3*q);                                    /* gevels maken plaats voor de tekst */
+    var weg=seg(t,t0-q,t0);                                             /* gevels en kop vloeien weg, tekst komt op */
     gevels.forEach(function(el){el.style.opacity=(1-weg).toFixed(3);el.style.visibility=weg>=1?'hidden':''});
     t3.style.opacity=weg.toFixed(3);
-    var kopweg=seg(t,t0-.15*q,t0);                                      /* kop blijft scherp en verdwijnt pas als het kruis stopt */
-    if(kop)kop.style.opacity=(1-kopweg).toFixed(3);
-    v.style.backgroundColor='rgba(244,242,236,'+kopweg.toFixed(3)+')';  /* tijdens het schuiven gaat alleen het zwarte kruis over de tekst */
+    v.style.backgroundColor='rgba(244,242,236,'+weg.toFixed(3)+')';     /* tijdens het schuiven gaat alleen het zwarte kruis over de tekst */
     var lengte=Math.max(1,duo.offsetHeight-4*q-t0);
     var p=Math.min(1,Math.max(0,(t-t0)/lengte));
     var muur=p>=.12,n=drempels.filter(function(d){return p>=d}).length;
@@ -332,7 +341,8 @@ if(/[?&]raster\b/.test(location.search))document.documentElement.classList.add('
     regels[1].classList.toggle('aan',aan&&muur);                       /* Gebouwd: wanden en kern */
     regels[2].classList.toggle('aan',aan&&n>0);                        /* Bewoond: inrichting */
   }
-  addEventListener('scroll',stap,{passive:true});addEventListener('resize',stap);stap();
+  addEventListener('scroll',stap,{passive:true});addEventListener('resize',function(){stap();plaatsKop()});stap();plaatsKop();
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(plaatsKop);
 })();
 // opening: vier scrollstappen — eerst de 5 units als gesloten zwart vlak, dan Ontworpen (lijn), Gebouwd (muren), Bewoond (inrichting)
 (function(){
