@@ -331,14 +331,13 @@ html{scroll-padding-top:0}
 @media (max-width:899px),(max-aspect-ratio:1/1){.o-vol .o-grijs:nth-child(n+29){display:none}}
 /* sectie 2: plattegrond in 4 × 4 vakken links — eerst een zuiver zwart kruis (5 gelijke vierkanten) */
 /* sectie 2: de plattegrond (4 × 4) schuift over Bouw minder en stopt bovenaan; ca. 1,5 schermhoogte opbouw */
-.o-duo{position:relative;height:calc(var(--q) * 7.5 + 150vh)}
-.o-stage{position:sticky;top:calc(var(--q) * -.5);height:calc(var(--q) * 4.5)}
+.o-duo{position:relative;--m:min(0px,calc((100vh - var(--q) * 4) / 2));height:calc(100vh + var(--q) * 3.5 - var(--m) + 150vh)}
+/* het beeld staat vast zodra de logorij uit beeld is; laag venster: alles iets hoger zodat de plattegrond in het midden staat */
+.o-stage{position:sticky;top:calc(var(--q) * -.5 + var(--m));height:calc(100vh + var(--q) * .5 - var(--m));background:var(--paper);z-index:0}
 .o-over,.o-rij4{position:absolute;left:0;right:0;grid-template-rows:repeat(4,var(--q))}
 .o-over{top:calc(var(--q) * .5);z-index:3;transform:translateY(calc(var(--q) * 3));pointer-events:none}
-.o-rij4{top:calc(var(--q) * .5);grid-template-rows:repeat(3,var(--q));z-index:2;pointer-events:none}
-.o-t3{grid-column:5 / 8;grid-row:1 / 4;margin:1px 0 0 1px;background:var(--paper);opacity:0;padding:calc(var(--q) * .14 + var(--g) / 2) calc(var(--q) * .2);font-size:calc(var(--q) * .25);letter-spacing:-.02em;align-self:stretch}
-.o-t3 span{opacity:0;transform:translateY(.25em);transition:opacity .5s,transform .5s}
-.o-t3 span.aan{opacity:1;transform:none}
+.o-rij4{top:calc(var(--q) * .5);z-index:2;pointer-events:none}
+.o-t3{grid-column:5 / 8;grid-row:1 / 5;margin:1px 0 0 1px;background:var(--paper);opacity:0} /* vlak van 3 × 4 rechts van het kruis */
 .o-kruisvak{grid-column:1 / 5;grid-row:1 / 5;padding:0;position:relative;background:var(--paper)}
 .o-kruisvak img,.o-kruisvak svg{position:absolute;inset:0;width:100%;height:100%;display:block}
 .o-pl-vlak path{fill:var(--ink)}
@@ -349,5 +348,5 @@ html{scroll-padding-top:0}
 .o-pl-werken{clip-path:polygon(0 35.3%,37.3% 35.3%,37.3% 0,49.9% 0,49.9% 62.4%,0 62.4%)}
 .o-pl-slapen{clip-path:polygon(62.2% 35%,100% 35%,100% 62.4%,62.2% 62.4%)}
 .o-pl-wonen{clip-path:polygon(35.5% 50%,64.5% 50%,64.5% 100%,35.5% 100%)}
-@media (prefers-reduced-motion:reduce),(max-width:899px),(max-aspect-ratio:1/1){.o-duo{height:auto}.o-stage{position:static;height:auto}.o-over,.o-rij4{position:static;transform:none}.o-pl-kern{clip-path:none}.o-pl-inr{opacity:1}.o-pl-vlak{display:none}.o-t3 span{opacity:1;transform:none}.o-t3{opacity:1}}
-@media (max-width:899px),(max-aspect-ratio:1/1){.o-t3{grid-column:1 / 5;grid-row:1}.o-rij4{grid-template-rows:var(--q)}}
+@media (prefers-reduced-motion:reduce),(max-width:899px),(max-aspect-ratio:1/1){.o-duo{height:auto}.o-stage{position:static;height:auto;background:none}.o-stage>.o-raster{display:none}.o-over,.o-rij4{position:static;transform:none}.o-pl-kern{clip-path:none}.o-pl-inr{opacity:1}.o-pl-vlak{display:none}.o-t3{display:none}}
+
