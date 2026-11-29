@@ -7,7 +7,7 @@
 <title>XUNITZ — Compact modulair wonen</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;700&display=swap">
 <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("intro")</script>
-<link rel="stylesheet" href="css/style.css?v=20261129-1650">
+<link rel="stylesheet" href="css/style.css?v=20261129-1700">
 </head>
 <body>
 <main>
@@ -298,12 +298,18 @@ if(/[?&]raster\b/.test(location.search))document.documentElement.classList.add('
   var inr=['werken','slapen','wonen','buiten'].map(function(n){return v.querySelector('.o-pl-'+n)});
   var regels=duo.querySelectorAll('.o-t3 span'),t3=duo.querySelector('.o-t3');
   var gevels=[].slice.call(duo.querySelectorAll('.o-gevels,.o-strip'));
-  var stappen=[[.55,.67],[.65,.77],[.75,.87],[.86,.97]];
   var stil=matchMedia('(prefers-reduced-motion: reduce)'),smal=matchMedia('(max-width:899px),(max-aspect-ratio:1/1)');
   var seg=function(p,a,b){return Math.min(1,Math.max(0,(p-a)/(b-a)))};
+  var kop=document.querySelector('.o-t1 .o-kop');
+  var drempels=[.50,.62,.74,.86];                                       /* werken, slapen, wonen, buiten */
+  function stand(muur,kernAan,n){                                       /* elke stap verschijnt volledig, ook als de bezoeker stopt */
+    vlak.style.visibility=muur?'hidden':''; muren.style.visibility=muur?'':'hidden';   /* ineens: zwart vlak → wanden met deuren */
+    kern.classList.toggle('aan',kernAan);
+    inr.forEach(function(el,i){el.classList.toggle('aan',i<n)});
+  }
   function stap(){
-    if(stil.matches||smal.matches){over.style.transform='';vlak.style.opacity=0;vlak.style.clipPath='';muren.style.opacity='';muren.style.clipPath='';kern.style.clipPath='none';
-      inr.forEach(function(el){el.style.opacity=1});[].forEach.call(regels,function(s){s.classList.add('aan')});if(hint)hint.style.opacity='';t3.style.opacity='';v.style.backgroundColor='';gevels.forEach(function(el){el.style.opacity='';el.style.visibility=''});return}
+    if(stil.matches||smal.matches){over.style.transform='';v.style.backgroundColor='';t3.style.opacity='';if(kop)kop.style.opacity='';if(hint)hint.style.opacity='';
+      gevels.forEach(function(el){el.style.opacity='';el.style.visibility=''});[].forEach.call(regels,function(s){s.classList.add('aan')});stand(true,true,4);return}
     var q=parseFloat(getComputedStyle(over).gridAutoRows)||over.offsetHeight/4;
     var t=-duo.getBoundingClientRect().top;
     var stop=Math.min(0,(innerHeight-4*q)/2);                          /* laag venster: tekening in het midden, lege rand valt buiten beeld */
@@ -311,22 +317,20 @@ if(/[?&]raster\b/.test(location.search))document.documentElement.classList.add('
     var schuif=Math.min(3*q,Math.max(stop,3*q-(t-.5*q)));              /* omhoog, met de scroll mee */
     over.style.transform='translateY('+schuif.toFixed(1)+'px)';
     if(hint)hint.style.opacity=(1-seg(t,.5*q,1.5*q)).toFixed(3);       /* klikhulp verdwijnt */
-    var weg=seg(t,t0-q,t0);                                             /* gevels maken plaats voor de tekst */
+    var weg=seg(t,t0-1.2*q,t0-.3*q);                                    /* gevels maken plaats voor de tekst */
     gevels.forEach(function(el){el.style.opacity=(1-weg).toFixed(3);el.style.visibility=weg>=1?'hidden':''});
     t3.style.opacity=weg.toFixed(3);
-    v.style.backgroundColor='rgba(244,242,236,'+weg.toFixed(3)+')';         /* tijdens het schuiven gaat alleen het zwarte kruis over de tekst */
+    var kopweg=seg(t,t0-.15*q,t0);                                      /* kop blijft scherp en verdwijnt pas als het kruis stopt */
+    if(kop)kop.style.opacity=(1-kopweg).toFixed(3);
+    v.style.backgroundColor='rgba(244,242,236,'+kopweg.toFixed(3)+')';  /* tijdens het schuiven gaat alleen het zwarte kruis over de tekst */
     var lengte=Math.max(1,duo.offsetHeight-4*q-t0);
     var p=Math.min(1,Math.max(0,(t-t0)/lengte));
+    var muur=p>=.12,n=drempels.filter(function(d){return p>=d}).length;
+    stand(muur,p>=.30,n);
     var aan=weg>=1;
     regels[0].classList.toggle('aan',aan);                              /* Ontworpen: zwart vlak */
-    regels[1].classList.toggle('aan',aan&&p>=.14);                     /* Gebouwd: wanden en kern */
-    regels[2].classList.toggle('aan',aan&&p>=.55);                     /* Bewoond: inrichting */
-    var vloer=10.5+84*seg(p,.10,.24);                                  /* vloer schuift van boven naar onder open (y 268–2350) */
-    vlak.style.clipPath='inset('+vloer.toFixed(2)+'% 0 0 0)'; muren.style.opacity=p>=.10?1:0;
-    muren.style.clipPath='inset(0 0 '+(100-vloer).toFixed(2)+'% 0)';
-    var front=12+36*seg(p,.26,.50);
-    kern.style.clipPath='inset(0 0 '+(100-front).toFixed(2)+'% 0)';
-    inr.forEach(function(el,i){el.style.opacity=seg(p,stappen[i][0],stappen[i][1]).toFixed(3)});
+    regels[1].classList.toggle('aan',aan&&muur);                       /* Gebouwd: wanden en kern */
+    regels[2].classList.toggle('aan',aan&&n>0);                        /* Bewoond: inrichting */
   }
   addEventListener('scroll',stap,{passive:true});addEventListener('resize',stap);stap();
 })();
