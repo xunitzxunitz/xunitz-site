@@ -334,15 +334,11 @@ html{scroll-padding-top:0}
   background-image:repeating-linear-gradient(to right,rgba(11,11,11,.07) 0 1px,transparent 1px var(--q)),repeating-linear-gradient(to bottom,rgba(11,11,11,.07) 0 1px,transparent 1px var(--q));
   background-size:calc(100% - var(--pad)) 100%,100% 100%;background-position:var(--pad) 0,0 0;background-repeat:no-repeat}
 .o-kruisvak{grid-column:1 / 5;grid-row:1 / 5;padding:0;position:relative;background:var(--paper)}
-.o-kruisvak img{position:absolute;inset:0;width:100%;height:100%;display:block}
-.o-kruisvak .o-l3,.o-kruisvak .o-l4{opacity:0}
-.o-kruisvak .o-l2{clip-path:inset(0 0 90% 0)}
-@media (prefers-reduced-motion:reduce){.o-pin{height:auto}.o-pin>.o-leeg{position:static}.o-kruisvak .o-l2{clip-path:none}.o-kruisvak .o-l3,.o-kruisvak .o-l4{opacity:1}}
-/* technische kern: woorden rechts van het vak, op de hoogte van het onderdeel; groen alleen voor de kern */
-.o-kernwoorden{grid-column:5 / 8;grid-row:1 / 5;position:relative;list-style:none;margin:0;padding:0;color:#107f40}
-.o-kernwoorden li{position:absolute;left:calc(var(--q) * .14);transform:translateY(-50%);white-space:nowrap;opacity:0;padding-left:14px}
-.o-kernwoorden li::before{content:"";position:absolute;left:0;top:50%;width:9px;border-top:1px solid currentColor}
-.o-kernwoorden .o-kt{font-weight:700}
-.o-kernwoorden .o-kt::before{display:none}
-.o-kernwoorden .o-kt{padding-left:0}
-@media (max-width:899px),(max-aspect-ratio:1/1){.o-kernwoorden{display:none}}
+.o-kruisvak img,.o-kruisvak svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.o-pl-vlak path{fill:var(--ink)}
+.o-pl-kern{clip-path:inset(0 0 88% 0)}
+.o-pl-inr{opacity:0}
+.o-pl-werken{clip-path:polygon(0 0,49.9% 0,49.9% 62.4%,0 62.4%)}
+.o-pl-slapen{clip-path:polygon(62.2% 35%,100% 35%,100% 62.4%,62.2% 62.4%)}
+.o-pl-wonen{clip-path:polygon(35.5% 50%,64.5% 50%,64.5% 100%,35.5% 100%)}
+@media (prefers-reduced-motion:reduce){.o-pin{height:auto}.o-pin>.o-leeg{position:static}.o-pl-kern{clip-path:none}.o-pl-inr{opacity:1}.o-pl-vlak{display:none}}
