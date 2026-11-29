@@ -7,7 +7,7 @@
 <title>XUNITZ — Compact modulair wonen</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;700&display=swap">
 <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("intro")</script>
-<link rel="stylesheet" href="css/style.css?v=20261129-1800">
+<link rel="stylesheet" href="css/style.css?v=20261129-1805">
 </head>
 <body>
 <main>
@@ -323,6 +323,13 @@ if(/[?&]raster\b/.test(location.search))document.documentElement.classList.add('
     var b=v.getBoundingClientRect(),balk=b.top+889*b.width/2500;
     regelsKop[regelsKop.length-1].classList.toggle('weg',!uit&&balk<=regelsKop[0].getBoundingClientRect().top+1);
   }
+  function maat(){                                                      /* hoog venster (iPad): menurij blijft staan; laag venster: menurij weg, plattegrond in het midden */
+    if(stil.matches||smal.matches){stage.style.top=stage.style.height=duo.style.height='';return}
+    var q=parseFloat(getComputedStyle(over).gridAutoRows),vh=innerHeight;
+    var top=vh>=4.5*q?0:-.5*q+Math.min(0,(vh-4*q)/2);
+    stage.style.top=top.toFixed(1)+'px';stage.style.height=(vh-top).toFixed(1)+'px';
+    duo.style.height=(vh-top+3*q+1.5*vh).toFixed(1)+'px';
+  }
   function stap(){
     if(stil.matches||smal.matches){over.style.transform='';v.style.backgroundColor='';t3.style.opacity='';if(hint)hint.style.opacity='';
       gevels.forEach(function(el){el.style.opacity='';el.style.visibility=''});stand(true,true,4);eetKop(true);return}
@@ -343,7 +350,7 @@ if(/[?&]raster\b/.test(location.search))document.documentElement.classList.add('
     var muur=p>=.12,n=drempels.filter(function(d){return p>=d}).length;
     stand(muur,p>=.30,n);
   }
-  addEventListener('scroll',stap,{passive:true});addEventListener('resize',function(){stap();plaatsKop()});stap();plaatsKop();
+  addEventListener('scroll',stap,{passive:true});addEventListener('resize',function(){maat();stap();plaatsKop()});maat();stap();plaatsKop();
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(plaatsKop);
 })();
 // opening: vier scrollstappen — eerst de 5 units als gesloten zwart vlak, dan Ontworpen (lijn), Gebouwd (muren), Bewoond (inrichting)
