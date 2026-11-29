@@ -6,7 +6,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>XUNITZ — Compact modulair wonen</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="css/style.css?v=20261127-0015">
+<script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("intro")</script>
+<link rel="stylesheet" href="css/style.css?v=20261129-0830">
 </head>
 <body>
 <main>
@@ -22,16 +23,17 @@
   <a class="o-p o-menu o-m2" href="#indelingen"><span class="mono mute">05</span><b>Indelingen</b></a>
   <a class="o-p o-menu o-m3" href="#contact"><span class="mono mute">07</span><b>Contact</b></a>
   <section class="o-p o-t1">
-    <p class="o-pos">Compact modulair wonen</p>
-    <h1 class="o-kop"><span>Bouw minder.</span><span>Maak meer</span><span>mogelijk.</span></h1>
+    <p class="o-hint mono o-in" style="--d:1.70s" aria-hidden="true">Klik op een gevel →</p>
+    <h1 class="o-kop"><span class="o-in" style="--d:0s">Bouw minder.</span><span class="o-in" style="--d:.15s">Maak meer</span><span class="o-in" style="--d:.30s">mogelijk.</span></h1>
     <div class="o-groot" id="o-groot" hidden><img alt=""><button class="o-sluit" type="button" aria-label="Foto sluiten">×</button></div>
   </section>
   <div class="o-gevels" role="group" aria-label="Vier gevels van de referentiewoning — klik voor de originele foto">
-    <button class="o-gevel" type="button" data-groot="img/gevels/noord.jpg" data-naam="Noordgevel"><img src="img/noord.jpg" alt="Noordgevel: groen gevelpaneel in een kader"><img class="o-kleur" src="img/gevels/noord-vk.jpg" alt="" aria-hidden="true"><span class="o-l o-l-n mono" aria-hidden="true">N</span></button>
-    <button class="o-gevel" type="button" data-groot="img/gevels/oost.jpg" data-naam="Oostgevel"><img src="img/oost.jpg" alt="Oostgevel: groot raam in een koperkleurig kader"><img class="o-kleur" src="img/gevels/oost-vk.jpg" alt="" aria-hidden="true"><span class="o-l o-l-o mono" aria-hidden="true">O</span></button>
-    <button class="o-gevel" type="button" data-groot="img/gevels/west.jpg" data-naam="Westgevel"><img src="img/west.jpg" alt="Westgevel: grijs gevelpaneel in een lichtblauw kader"><img class="o-kleur" src="img/gevels/west-vk.jpg" alt="" aria-hidden="true"><span class="o-l o-l-w mono" aria-hidden="true">W</span></button>
-    <button class="o-gevel" type="button" data-groot="img/gevels/zuid.jpg" data-naam="Zuidgevel"><img src="img/zuid.jpg" alt="Zuidgevel: raam in een zwart kader"><img class="o-kleur" src="img/gevels/zuid-vk.jpg" alt="" aria-hidden="true"><span class="o-l o-l-z mono" aria-hidden="true">Z</span></button>
+    <button class="o-gevel o-in" style="--d:.70s" type="button" data-groot="img/gevels/noord.jpg" data-naam="Noordgevel"><img src="img/noord.jpg" alt="Noordgevel: groen gevelpaneel in een kader"><img class="o-kleur" src="img/gevels/noord-vk.jpg" alt="" aria-hidden="true"><span class="o-l o-l-n mono" aria-hidden="true">N</span></button>
+    <button class="o-gevel o-in" style="--d:.95s" type="button" data-groot="img/gevels/oost.jpg" data-naam="Oostgevel"><img src="img/oost.jpg" alt="Oostgevel: groot raam in een koperkleurig kader"><img class="o-kleur" src="img/gevels/oost-vk.jpg" alt="" aria-hidden="true"><span class="o-l o-l-o mono" aria-hidden="true">O</span></button>
+    <button class="o-gevel o-in" style="--d:1.45s" type="button" data-groot="img/gevels/west.jpg" data-naam="Westgevel"><img src="img/west.jpg" alt="Westgevel: grijs gevelpaneel in een lichtblauw kader"><img class="o-kleur" src="img/gevels/west-vk.jpg" alt="" aria-hidden="true"><span class="o-l o-l-w mono" aria-hidden="true">W</span></button>
+    <button class="o-gevel o-in" style="--d:1.20s" type="button" data-groot="img/gevels/zuid.jpg" data-naam="Zuidgevel"><img src="img/zuid.jpg" alt="Zuidgevel: raam in een zwart kader"><img class="o-kleur" src="img/gevels/zuid-vk.jpg" alt="" aria-hidden="true"><span class="o-l o-l-z mono" aria-hidden="true">Z</span></button>
   </div>
+  <p class="o-links mono">Modulair woonsysteem</p>
   <div class="o-strip mono"><span>001 / Referentiewoning</span><span>[ Gevelaanzichten ]</span></div>
 </div>
 <div class="o-scroll" id="o-stappen">
@@ -229,6 +231,12 @@ if(/[?&]raster\b/.test(location.search))document.documentElement.classList.add('
   window.addEventListener('scroll',mark,{passive:true});window.addEventListener('resize',mark);mark();
 })();
 
+// opening: opbouw bij het laden — kop regel voor regel, dan N O Z W, dan de klikhulp (ca. 2 s)
+(function(){
+  var d=document.documentElement;if(!d.classList.contains('intro'))return;
+  function go(){requestAnimationFrame(function(){d.classList.add('go')})}
+  if(document.fonts&&document.fonts.ready){document.fonts.ready.then(go);setTimeout(go,1200)}else go();
+})();
 // opening: menuvierkant zodra de menuvakken uit beeld zijn
 (function(){
   var knop=document.getElementById('o-knop'),lijst=document.getElementById('o-lijst'),menu=document.querySelector('.o-menu');
