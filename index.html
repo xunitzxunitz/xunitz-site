@@ -7,7 +7,7 @@
 <title>XUNITZ — Compact modulair wonen</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;700&display=swap">
 <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("intro")</script>
-<link rel="stylesheet" href="css/style.css?v=20261129-1440">
+<link rel="stylesheet" href="css/style.css?v=20261129-1435">
 </head>
 <body>
 <main>
@@ -38,7 +38,7 @@
 </div>
 <!-- sectie 2: leeg raster van 7 × 7 vakken, opnieuw in te vullen -->
 <div class="o-r o-leeg">
-  <div class="o-p o-kruisvak" role="img" aria-label="Plattegrond: vijf modules in kruisvorm"><svg viewBox="0 0 3 3" preserveAspectRatio="xMidYMid meet"><path d="M1 0H2V1H3V2H2V3H1V2H0V1H1Z"/></svg></div>
+  <div class="o-p o-kruisvak" role="img" aria-label="Plattegrond: vijf modules in kruisvorm"><svg viewBox="0 0 3 3" preserveAspectRatio="xMidYMid meet"><path d="M1 0H2V1H3V2H2V3H1V2H0V1H1Z"/></svg><img class="o-pg" src="img/plattegrond.png" alt="Plattegrond van de referentiewoning: vijf modules in kruisvorm"></div>
 </div>
 <!-- sectie 2b: zelfde raster 7 × 7, vakken grijs gevuld -->
 <div class="o-r o-leeg o-vol" aria-hidden="true"><i class="o-p o-grijs"></i><i class="o-p o-grijs"></i><i class="o-p o-grijs"></i><i class="o-p o-grijs"></i><i class="o-p o-grijs"></i><i class="o-p o-grijs"></i><i class="o-p o-grijs"></i><i class="o-p o-grijs"></i><i class="o-p o-grijs"></i><i class="o-p o-grijs"></i><i class="o-p o-grijs"></i><i class="o-p o-grijs"></i><i class="o-p o-grijs"></i><i class="o-p o-grijs"></i><i class="o-p o-grijs"></i><i class="o-p o-grijs"></i><i class="o-p o-grijs"></i><i class="o-p o-grijs"></i><i class="o-p o-grijs"></i><i class="o-p o-grijs"></i><i class="o-p o-grijs"></i><i class="o-p o-grijs"></i><i class="o-p o-grijs"></i><i class="o-p o-grijs"></i><i class="o-p o-grijs"></i><i class="o-p o-grijs"></i><i class="o-p o-grijs"></i><i class="o-p o-grijs"></i><i class="o-p o-grijs"></i><i class="o-p o-grijs"></i><i class="o-p o-grijs"></i><i class="o-p o-grijs"></i><i class="o-p o-grijs"></i><i class="o-p o-grijs"></i><i class="o-p o-grijs"></i><i class="o-p o-grijs"></i><i class="o-p o-grijs"></i><i class="o-p o-grijs"></i><i class="o-p o-grijs"></i><i class="o-p o-grijs"></i><i class="o-p o-grijs"></i><i class="o-p o-grijs"></i><i class="o-p o-grijs"></i><i class="o-p o-grijs"></i><i class="o-p o-grijs"></i><i class="o-p o-grijs"></i><i class="o-p o-grijs"></i><i class="o-p o-grijs"></i><i class="o-p o-grijs"></i></div>
@@ -273,6 +273,11 @@ if(/[?&]raster\b/.test(location.search))document.documentElement.classList.add('
   });
   sluit.addEventListener('click',dicht);
   addEventListener('keydown',function(e){if(e.key==='Escape'&&!vlak.hidden)dicht()});
+})();
+// sectie 2: eerst het zwarte kruis, bij doorscrollen verschijnt de plattegrond
+(function(){
+  var v=document.querySelector('.o-kruisvak');if(!v||!('IntersectionObserver' in window)){if(v)v.classList.add('toon');return}
+  new IntersectionObserver(function(e){v.classList.toggle('toon',e[0].isIntersecting)},{rootMargin:'-45% 0px -45% 0px',threshold:0}).observe(v);
 })();
 // opening: vier scrollstappen — eerst de 5 units als gesloten zwart vlak, dan Ontworpen (lijn), Gebouwd (muren), Bewoond (inrichting)
 (function(){
