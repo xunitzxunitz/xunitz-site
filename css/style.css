@@ -340,6 +340,7 @@ html{scroll-padding-top:0}
 .o-t3{grid-column:5 / 8;grid-row:1 / 5;margin:1px 0 0 1px;background:var(--paper);opacity:0} /* vlak van 3 × 4 rechts van het kruis */
 .o-kruisvak{grid-column:1 / 5;grid-row:1 / 5;padding:0;position:relative;background:var(--paper)}
 .o-kruisvak img,.o-kruisvak svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.o-kruisvak>*{transform:scale(var(--k,1));transform-origin:0 0} /* laag venster: tekening kleiner binnen het vak */
 .o-pl-vlak path{fill:var(--ink)}
 .o-pl-kern{clip-path:inset(0 0 88% 0);transition:clip-path .8s ease}
 .o-pl-kern.aan{clip-path:inset(0 0 52% 0)}
