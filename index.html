@@ -7,7 +7,7 @@
 <title>XUNITZ — Compact modulair wonen</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;700&display=swap">
 <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("intro")</script>
-<link rel="stylesheet" href="css/style.css?v=20261129-1845">
+<link rel="stylesheet" href="css/style.css?v=20261129-1930">
 </head>
 <body>
 <main>
@@ -52,7 +52,9 @@
   </div>
 </div>
 <div class="o-r o-rij4">
-  <div class="o-p o-t3" aria-hidden="true"></div>
+  <div class="o-p o-t3">
+    <h2 class="o-kop o-woorden"><span>Ontworpen</span><span>Getekend</span><span>Gebouwd</span><span>Bewoond</span><span>Modelwoning</span></h2>
+  </div>
 </div>
 </div>
 </div>
@@ -297,7 +299,7 @@ if(/[?&]raster\b/.test(location.search))document.documentElement.classList.add('
   var stage=duo.querySelector('.o-stage'),over=duo.querySelector('.o-over'),v=duo.querySelector('.o-kruisvak'),hint=document.querySelector('.o-hint-t');
   var muren=v.querySelector('.o-pl-muren'),vlak=v.querySelector('.o-pl-vlak'),kern=v.querySelector('.o-pl-kern');
   var inr=['werken','slapen','wonen','buiten'].map(function(n){return v.querySelector('.o-pl-'+n)});
-  var regels=duo.querySelectorAll('.o-t3 span'),t3=duo.querySelector('.o-t3');
+  var regels=duo.querySelectorAll('.o-woorden span'),model=duo.querySelector('.o-model'),t3=duo.querySelector('.o-t3');
   var gevels=[].slice.call(duo.querySelectorAll('.o-gevels,.o-strip'));
   var stil=matchMedia('(prefers-reduced-motion: reduce)'),smal=matchMedia('(max-width:899px),(max-aspect-ratio:1/1)');
   var seg=function(p,a,b){return Math.min(1,Math.max(0,(p-a)/(b-a)))};
@@ -341,12 +343,14 @@ if(/[?&]raster\b/.test(location.search))document.documentElement.classList.add('
     var q=parseFloat(getComputedStyle(over).gridAutoRows),vh=innerHeight;
     var top=0;                                                          /* menurij blijft altijd staan */
     var k=Math.min(1,(vh-.5*q)/(4*q));                                  /* laag venster: tekening kleiner, het vak blijft op het raster */
-    v.style.setProperty('--k',k.toFixed(4));
+    v.style.setProperty('--k',k.toFixed(4));duo.style.setProperty('--k',k.toFixed(4));
+    var rijen=Math.min(4,Math.floor((vh-.5*q)/q+.001));                 /* tekst eindigt op de laagste zichtbare rasterlijn */
+    duo.style.setProperty('--rijen',rijen);
     stage.style.top=top.toFixed(1)+'px';stage.style.height=(vh-top).toFixed(1)+'px';
     duo.style.height=(vh-top+3*q+1.5*vh).toFixed(1)+'px';
   }
   function stap(){
-    if(stil.matches||smal.matches){over.style.transform='';v.style.backgroundColor='';t3.style.opacity='';if(hint)hint.style.opacity='';
+    if(stil.matches||smal.matches){[].forEach.call(regels,function(r){r.classList.add('aan')});if(model)model.classList.add('aan');over.style.transform='';v.style.backgroundColor='';t3.style.opacity='';if(hint)hint.style.opacity='';
       gevels.forEach(function(el){el.style.opacity='';el.style.visibility=''});stand(true,true,4);eetKop(true);return}
     var q=parseFloat(getComputedStyle(over).gridAutoRows)||over.offsetHeight/4;
     var t=-duo.getBoundingClientRect().top;
@@ -365,6 +369,9 @@ if(/[?&]raster\b/.test(location.search))document.documentElement.classList.add('
     var p=Math.min(1,Math.max(0,(t-t0)/lengte));
     var muur=p>=.12,n=drempels.filter(function(d){return p>=d}).length;
     stand(muur,p>=.30,n);
+    var klaar=weg>=1,zet=[klaar,klaar&&muur,klaar&&p>=.30,klaar&&n>0,klaar&&n>=4];  /* Modelwoning: als de woning compleet is */  /* Ontworpen: kruis · Getekend: wanden · Gebouwd: kern · Bewoond: inrichting */
+    [].forEach.call(regels,function(r,i){r.classList.toggle('aan',zet[i])});
+    if(model)model.classList.toggle('aan',klaar&&n>=4);
   }
   addEventListener('scroll',stap,{passive:true});addEventListener('resize',function(){maat();stap();plaatsKop()});maat();stap();plaatsKop();
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(plaatsKop);
