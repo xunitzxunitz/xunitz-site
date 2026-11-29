@@ -7,7 +7,7 @@
 <title>XUNITZ — Compact modulair wonen</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;700&display=swap">
 <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("intro")</script>
-<link rel="stylesheet" href="css/style.css?v=20261129-1830">
+<link rel="stylesheet" href="css/style.css?v=20261129-1835">
 </head>
 <body>
 <main>
@@ -324,7 +324,7 @@ if(/[?&]raster\b/.test(location.search))document.documentElement.classList.add('
       var r0=regelsKop[0].getBoundingClientRect(),r1=regelsKop[1].getBoundingClientRect(),kt=kop.getBoundingClientRect();
       var hoog=r1.bottom-r0.top,balkTop=dock+889*s,balkH=(1607-889)*s;
       kop.style.bottom='auto';
-      kop.style.top=(balkTop+(balkH-hoog)/2-(r0.top-kt.top)-t1.getBoundingClientRect().top).toFixed(1)+'px';
+      kop.style.top=(balkTop+balkH-2-hoog-(r0.top-kt.top)-t1.getBoundingClientRect().top).toFixed(1)+'px';  /* zo laag mogelijk: MAAK MEER op de onderkant van de balk */
     }
   }
   function eetKop(uit){                                                 /* zodra de dwarsbalk de bovenkant van BOUW MINDER bereikt, is MOGELIJK. in één keer weg */
