@@ -330,8 +330,8 @@ html{scroll-padding-top:0}
 .o-grijs{display:block;padding:0;background:#e4e1d9}
 @media (max-width:899px),(max-aspect-ratio:1/1){.o-vol .o-grijs:nth-child(n+29){display:none}}
 /* sectie 2: plattegrond in 4 × 4 vakken links — eerst een zuiver zwart kruis (5 gelijke vierkanten) */
-/* sectie 2: de plattegrond (4 × 4) schuift over Bouw minder en stopt bovenaan; ca. 2,5 schermhoogtes opbouw */
-.o-duo{position:relative;height:calc(var(--q) * 7.5 + 250vh)}
+/* sectie 2: de plattegrond (4 × 4) schuift over Bouw minder en stopt bovenaan; ca. 1,5 schermhoogte opbouw */
+.o-duo{position:relative;height:calc(var(--q) * 7.5 + 150vh)}
 .o-stage{position:sticky;top:calc(var(--q) * -.5);height:calc(var(--q) * 4.5)}
 .o-over,.o-rij4{position:absolute;left:0;right:0;grid-template-rows:repeat(4,var(--q))}
 .o-over{top:calc(var(--q) * .5);z-index:3;transform:translateY(calc(var(--q) * 3));pointer-events:none}
