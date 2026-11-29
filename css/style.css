@@ -321,3 +321,9 @@ html{scroll-padding-top:0}
 .o-links,.o-strip{margin-top:calc(var(--q) * .14)}
 /* gevels komen rustiger op: langere overgang */
 .intro.go .o-gevel.o-in{transition-duration:.9s,.9s}
+/* sectie 2: leeg raster 7 × 7 vakken */
+.o-leeg{grid-template-rows:repeat(7,var(--q))}
+.o-scroll[hidden]{display:none}
+/* sectie 2b: grijze vakken met dezelfde tussenruimte als de gevels */
+.o-grijs{display:block;padding:0;background:#e4e1d9}
+@media (max-width:899px),(max-aspect-ratio:1/1){.o-vol .o-grijs:nth-child(n+29){display:none}}
