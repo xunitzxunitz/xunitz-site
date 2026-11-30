@@ -347,6 +347,8 @@ html{scroll-padding-top:0}
 .o-woorden span:nth-child(3){left:calc(var(--q) * 1.06 - 1px)}
 .o-woorden span:nth-child(4){left:calc(var(--q) * 1.56 - 1px);font-weight:700} /* titel, geen stap */
 .o-woorden span.aan{opacity:1;transform:none}
+.o-absorb{position:absolute;inset:0;z-index:4;pointer-events:none;overflow:hidden;visibility:hidden} /* warmwitte kopie van de kop, bijgesneden op het kruis */
+.o-absorb-kop{position:absolute;margin:0;color:var(--paper);white-space:nowrap;letter-spacing:-.02em}
 .o-model{position:absolute;left:calc(var(--q) * .94 - 1px);bottom:calc(var(--q) * (4 - var(--rijen,4)) + var(--q) * .06);transform:translateX(-100%);margin:0;writing-mode:vertical-rl;white-space:nowrap;opacity:0;transition:opacity .5s}
 .o-model.aan{opacity:1}
 .o-kruisvak{grid-column:1 / 5;grid-row:1 / 5;padding:0;position:relative;background:var(--paper)}

@@ -7,7 +7,7 @@
 <title>XUNITZ — Compact modulair wonen</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;700&display=swap">
 <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("intro")</script>
-<link rel="stylesheet" href="css/style.css?v=20261130-1720">
+<link rel="stylesheet" href="css/style.css?v=20261130-1800">
 </head>
 <body>
 <main>
@@ -332,6 +332,32 @@ if(/[?&]raster\b/.test(location.search))document.documentElement.classList.add('
       regelsKop.forEach(function(r,i){r._mee=i===regelsKop.length-1||r.getBoundingClientRect().bottom>balkOnder+1});
     }
   }
+  /* absorptie: het kruis neemt de koptekst in zich op. Een kopie van de kop (warmwit) ligt boven het kruis en is
+     bijgesneden op de actuele vorm van het kruis; alleen het deel binnen het kruis is dus wit, de rest blijft zwart.
+     Vanaf de onderkant lost het witte deel geleidelijk op in het zwarte vlak; bij stilstand is er alleen nog het kruis. */
+  var abs=document.createElement('div'),absKop=null,absSleutel='';
+  abs.className='o-absorb';abs.setAttribute('aria-hidden','true');
+  if(kop&&regelsKop.length){
+    absKop=document.createElement('div');absKop.className='o-kop o-absorb-kop';
+    regelsKop.forEach(function(r){var s=document.createElement('span');s.textContent=r.textContent;absKop.appendChild(s)});
+    abs.appendChild(absKop);stage.appendChild(abs);
+  }
+  var KRUIS=[[886,268],[1609,268],[1609,889],[2235,889],[2235,1607],[1609,1607],[1609,2229],[886,2229],[886,1607],[262,1607],[262,889],[886,889]];  /* zelfde contour als .o-pl-vlak (viewBox 2500) */
+  function absorbeer(schuif,q,uit){
+    if(!absKop)return;
+    var g=uit?0:seg(schuif,0,.4*q);                                     /* de laatste .4 q beweging lost al het wit op */
+    if(g<=0||schuif>=3*q-2){abs.style.visibility='hidden';return}
+    var sr=stage.getBoundingClientRect(),kr=kop.getBoundingClientRect(),b=v.getBoundingClientRect();
+    var k=parseFloat(v.style.getPropertyValue('--k'))||1,s=k*b.width/2500,x0=b.left+b.width*(1-k)/2,y0=b.top;   /* zelfde afleiding als plaatsKop */
+    var cs=getComputedStyle(kop),sleutel=cs.fontSize+'|'+cs.letterSpacing+'|'+cs.lineHeight;
+    if(sleutel!==absSleutel){absSleutel=sleutel;absKop.style.fontSize=cs.fontSize;absKop.style.letterSpacing=cs.letterSpacing;absKop.style.lineHeight=cs.lineHeight}
+    absKop.style.left=(kr.left-sr.left).toFixed(1)+'px';absKop.style.top=(kr.top-sr.top).toFixed(1)+'px';
+    var pts=KRUIS.map(function(p){return (x0+p[0]*s-sr.left).toFixed(1)+'px '+(y0+p[1]*s-sr.top).toFixed(1)+'px'}).join(',');
+    abs.style.clipPath=abs.style.webkitClipPath='polygon('+pts+')';
+    var bar=y0+889*s-sr.top,m='linear-gradient(to bottom,#000 0,#000 '+(bar+.10*q).toFixed(1)+'px,transparent '+(bar+.60*q).toFixed(1)+'px)';
+    abs.style.webkitMaskImage=abs.style.maskImage=m;                    /* lager in de tekst = eerder opgenomen = eerder verdwenen */
+    abs.style.opacity=g.toFixed(3);abs.style.visibility='visible';
+  }
   function eetKop(uit){                                                 /* zodra de dwarsbalk de bovenkant van BOUW MINDER bereikt, is MOGELIJK. in één keer weg */
     if(!regelsKop.length)return;
     var b=v.getBoundingClientRect(),k=parseFloat(v.style.getPropertyValue('--k'))||1,balk=b.top+k*889*b.width/2500;
@@ -351,7 +377,7 @@ if(/[?&]raster\b/.test(location.search))document.documentElement.classList.add('
   }
   function stap(){
     if(stil.matches||smal.matches){[].forEach.call(regels,function(r){r.classList.add('aan')});if(model)model.classList.add('aan');over.style.transform='';v.style.backgroundColor='';t3.style.opacity='';if(hint)hint.style.opacity='';
-      gevels.forEach(function(el){el.style.opacity='';el.style.visibility=''});stand(true,true,4);eetKop(true);return}
+      gevels.forEach(function(el){el.style.opacity='';el.style.visibility=''});stand(true,true,4);eetKop(true);absorbeer(0,0,true);return}
     var q=parseFloat(getComputedStyle(over).gridAutoRows)||over.offsetHeight/4;
     var t=-duo.getBoundingClientRect().top;
     var start=-(parseFloat(getComputedStyle(stage).top)||0);           /* vanaf hier staat het beeld (raster) vast */
@@ -365,6 +391,7 @@ if(/[?&]raster\b/.test(location.search))document.documentElement.classList.add('
     t3.style.opacity=weg.toFixed(3);
     var staat=schuif<=.5;                                         /* het kruis staat stil */
     v.style.backgroundColor=staat?'var(--paper)':'transparent'; eetKop(false);   /* daarna dekt het vak de rest van de kop af, zonder vervagen */     /* tijdens het schuiven gaat alleen het zwarte kruis over de tekst */
+    absorbeer(schuif,q,false);
     var lengte=Math.max(1,duo.offsetHeight-stage.offsetHeight-3*q);
     var p=Math.min(1,Math.max(0,(t-t0)/lengte));
     var muur=p>=.12,n=drempels.filter(function(d){return p>=d}).length;
