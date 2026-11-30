@@ -295,7 +295,7 @@ html{scroll-padding-top:0}
 .o-t1 .o-kop.o-balk{position:absolute;margin:0;bottom:calc(var(--q) * .14 + var(--g) / 2)} /* links gelijk met de U van XUNITZ */
 .o-t1 .o-kop span.weg{opacity:0 !important;transition:none !important} /* MOGELIJK. in één keer weg zodra het kruis stilstaat */
 /* 2. label linkermarge: zelfde stijl en richting als 001 rechts, midden in de marge, bovenkant = fotorij */
-.o-links{grid-column:1;grid-row:2 / 5;justify-self:start;align-self:start;margin:calc(var(--g) / 2) 0 0;writing-mode:vertical-rl;white-space:nowrap;transform:translateX(calc(-50% - var(--pad) / 2))}
+.o-links{grid-column:1;grid-row:2 / 5;justify-self:start;align-self:start;margin:calc(var(--g) / 2) 0 0;writing-mode:vertical-rl;white-space:nowrap;transform:translateX(calc(-100% - 6px))}  /* tegen de verticale rasterlijn, zoals rechts */
 /* klikhulp: rechtsboven in het kopvlak, naast de gevels */
 .o-hint{position:absolute;top:calc(var(--q) * .14);right:calc(var(--q) * .14)}
 /* 3. opbouw bij het laden: alleen opacity en transform; plekken liggen vast */
@@ -406,4 +406,4 @@ html{scroll-padding-top:0}
 .o-links{display:grid}
 .o-links>span{grid-area:1/1}
 .o-rail-a{opacity:clamp(0,calc(1 - var(--rw,0) * 2),1)}  /* eerst het oude label weg, dan het nieuwe erin */
-.o-rail-b{opacity:clamp(0,calc(var(--rw,0) * 2 - 1),1);font-weight:700}
+.o-rail-b{opacity:clamp(0,calc(var(--rw,0) * 2 - 1),1)}
