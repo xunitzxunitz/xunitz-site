@@ -7,7 +7,7 @@
 <title>XUNITZ — Compact modulair wonen</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;700&display=swap">
 <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("intro")</script>
-<link rel="stylesheet" href="css/style.css?v=20261129-1930">
+<link rel="stylesheet" href="css/style.css?v=20261130-1720">
 </head>
 <body>
 <main>
@@ -53,7 +53,7 @@
 </div>
 <div class="o-r o-rij4">
   <div class="o-p o-t3">
-    <h2 class="o-kop o-woorden"><span>Ontworpen</span><span>Getekend</span><span>Gebouwd</span><span>Bewoond</span><span>Modelwoning</span></h2>
+    <h2 class="o-kop o-woorden"><span>Ontworpen</span><span>Gebouwd</span><span>Bewoond</span><span>Referentiewoning</span></h2>
   </div>
 </div>
 </div>
@@ -369,7 +369,7 @@ if(/[?&]raster\b/.test(location.search))document.documentElement.classList.add('
     var p=Math.min(1,Math.max(0,(t-t0)/lengte));
     var muur=p>=.12,n=drempels.filter(function(d){return p>=d}).length;
     stand(muur,p>=.30,n);
-    var klaar=weg>=1,zet=[klaar,klaar&&muur,klaar&&p>=.30,klaar&&n>0,klaar&&n>=4];  /* Modelwoning: als de woning compleet is */  /* Ontworpen: kruis · Getekend: wanden · Gebouwd: kern · Bewoond: inrichting */
+    var klaar=weg>=1,zet=[klaar,klaar&&p>=.30,klaar&&n>0,klaar&&n>=4];  /* Referentiewoning: als de woning compleet is */  /* Ontworpen: kruis · Gebouwd: kern · Bewoond: inrichting */
     [].forEach.call(regels,function(r,i){r.classList.toggle('aan',zet[i])});
     if(model)model.classList.toggle('aan',klaar&&n>=4);
   }

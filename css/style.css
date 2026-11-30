@@ -345,8 +345,7 @@ html{scroll-padding-top:0}
 .o-woorden span:nth-child(1){left:calc(var(--q) * .06)}
 .o-woorden span:nth-child(2){left:calc(var(--q) * .56 - 1px)}
 .o-woorden span:nth-child(3){left:calc(var(--q) * 1.06 - 1px)}
-.o-woorden span:nth-child(4){left:calc(var(--q) * 1.56 - 1px)}
-.o-woorden span:nth-child(5){left:calc(var(--q) * 2.06 - 1px)}
+.o-woorden span:nth-child(4){left:calc(var(--q) * 1.56 - 1px);font-weight:700} /* titel, geen stap */
 .o-woorden span.aan{opacity:1;transform:none}
 .o-model{position:absolute;left:calc(var(--q) * .94 - 1px);bottom:calc(var(--q) * (4 - var(--rijen,4)) + var(--q) * .06);transform:translateX(-100%);margin:0;writing-mode:vertical-rl;white-space:nowrap;opacity:0;transition:opacity .5s}
 .o-model.aan{opacity:1}
