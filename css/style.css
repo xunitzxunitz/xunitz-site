@@ -248,14 +248,14 @@ html{scroll-padding-top:0}
     repeating-linear-gradient(to bottom,transparent 0 calc(var(--q) / 10),var(--l) calc(var(--q) * 0.1) calc(var(--q) * 0.1 + 1px),transparent calc(var(--q) * 0.1 + 1px) calc(var(--q) * 0.2),var(--l) calc(var(--q) * 0.2) calc(var(--q) * 0.2 + 1px),transparent calc(var(--q) * 0.2 + 1px) calc(var(--q) * 0.3),var(--l) calc(var(--q) * 0.3) calc(var(--q) * 0.3 + 1px),transparent calc(var(--q) * 0.3 + 1px) calc(var(--q) * 0.4),var(--l) calc(var(--q) * 0.4) calc(var(--q) * 0.4 + 1px),transparent calc(var(--q) * 0.4 + 1px) calc(var(--q) / 2));
   background-repeat:no-repeat;
   background-size:
-    calc(100% - var(--pad)) 100%,
+    calc(100% - mod(var(--pad), var(--q))) 100%,   /* verticale lijnen ook links van het raster, zoals rechts */
     100% calc(100% - var(--y0)),
     100% 1px,
     calc(100% - var(--pad)) calc(var(--q) * .5),
     0 0,0 0,
     calc(var(--q) * 4) calc(var(--q) * .5),calc(var(--q) * 4) calc(var(--q) * .5);
   background-position:
-    var(--pad) 0,
+    mod(var(--pad), var(--q)) 0,
     0 var(--y0),
     0 0,
     var(--pad) 0,
