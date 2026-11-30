@@ -133,7 +133,7 @@ a{color:inherit;text-decoration:none}
    Rij 1: logo (4) + menu (3) · rij 2–4: kop + gevels ·
    daarna blijft "Ontworpen" + plattegrond staan voor 3 scrollstappen.
    ========================================================= */
-.opening{position:relative;z-index:0;--cols:7;--q:calc((100vw - 2 * var(--pad)) / var(--cols));--g:calc(var(--q) * .04);--y0:calc(var(--q) * .5)}
+.opening{position:relative;z-index:0;--cols:7;--pad0:clamp(20px,3vw,48px);--q:min(calc((100vw - 2 * var(--pad0)) / var(--cols)),calc(100vh / 4.5));--q:min(calc((100vw - 2 * var(--pad0)) / var(--cols)),calc(100svh / 4.5));--pad:calc((100vw - var(--cols) * var(--q)) / 2);--g:calc(var(--q) * .04);--y0:calc(var(--q) * .5)}
 .o-r{display:grid;grid-template-columns:repeat(var(--cols),var(--q));grid-auto-rows:var(--q);padding:0 var(--pad)}
 .o-top{grid-template-rows:calc(var(--q) * .5)}
 html{scroll-padding-top:0}
