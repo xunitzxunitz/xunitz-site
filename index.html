@@ -375,7 +375,7 @@ if(/[?&]raster\b/.test(location.search))document.documentElement.classList.add('
     var rijen=Math.min(4,Math.floor((vh-.5*q)/q+.001));                 /* tekst eindigt op de laagste zichtbare rasterlijn */
     duo.style.setProperty('--rijen',rijen);
     stage.style.top=top.toFixed(1)+'px';stage.style.height=(vh-top).toFixed(1)+'px';
-    duo.style.height=(vh-top+3*q+1.5*vh).toFixed(1)+'px';
+    duo.style.height=((Math.round((vh-top+3*q+1.5*vh)/q-.5)+.5)*q).toFixed(1)+'px';   /* (n + ½) vakken: de grijze rijen eronder beginnen op een rasterlijn */
   }
   function stap(){
     if(stil.matches||smal.matches){[].forEach.call(regels,function(r){r.classList.add('aan')});if(model)model.classList.add('aan');over.style.transform='';v.style.backgroundColor='';t3.style.opacity='';if(hint)hint.style.opacity='';
