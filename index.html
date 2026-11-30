@@ -7,7 +7,7 @@
 <title>XUNITZ — Compact modulair wonen</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=Instrument+Sans:wght@400;500;700&display=swap">
 <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("intro")</script>
-<link rel="stylesheet" href="css/style.css?v=20261130-1940">
+<link rel="stylesheet" href="css/style.css?v=20261130-2000">
 </head>
 <body>
 <main>
@@ -379,7 +379,7 @@ if(/[?&]raster\b/.test(location.search))document.documentElement.classList.add('
   }
   function stap(){
     if(stil.matches||smal.matches){[].forEach.call(regels,function(r){r.classList.add('aan')});if(model)model.classList.add('aan');over.style.transform='';v.style.backgroundColor='';t3.style.opacity='';if(hint)hint.style.opacity='';
-      gevels.forEach(function(el){el.style.opacity='';el.style.visibility=''});stand(true,true,4);eetKop(true);absorbeer(0,0,true);if(rail)rail.style.setProperty('--rw','0');return}
+      gevels.forEach(function(el){el.style.opacity='';el.style.visibility=''});stand(true,true,4);eetKop(true);absorbeer(0,0,true);t3.style.setProperty('--zicht',3);if(rail)rail.style.setProperty('--rw','0');return}
     var q=parseFloat(getComputedStyle(over).gridAutoRows)||over.offsetHeight/4;
     var t=-duo.getBoundingClientRect().top;
     var start=-(parseFloat(getComputedStyle(stage).top)||0);           /* vanaf hier staat het beeld (raster) vast */
@@ -401,6 +401,7 @@ if(/[?&]raster\b/.test(location.search))document.documentElement.classList.add('
     stand(muur,p>=.30,n);
     var klaar=weg>=1,zet=[klaar,klaar&&p>=.30,klaar&&n>0,klaar&&n>=4];  /* Referentiewoning: als de woning compleet is */  /* Ontworpen: kruis · Gebouwd: kern · Bewoond: inrichting */
     [].forEach.call(regels,function(r,i){r.classList.toggle('aan',zet[i])});
+    t3.style.setProperty('--zicht',(zet[0]?1:0)+(zet[1]?1:0)+(zet[2]?1:0));   /* aantal zichtbare blokken: stuurt de verschuiving omhoog */
     if(model)model.classList.toggle('aan',klaar&&n>=4);
   }
   addEventListener('scroll',stap,{passive:true});addEventListener('resize',function(){maat();stap();plaatsKop()});maat();stap();plaatsKop();

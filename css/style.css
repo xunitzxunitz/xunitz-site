@@ -380,9 +380,11 @@ html{scroll-padding-top:0}
   border-top:1px solid var(--ink);                          /* de kop staat boven de lijn, de tekst eronder */
   padding:calc(var(--q) * .08) calc(var(--q) * .1) 0 calc(var(--q) * .06);
   min-width:0;
-  opacity:0;transform:translateY(.25em);transition:opacity .5s,transform .5s;
+  opacity:0;
+  transform:translateY(calc((3 - var(--zicht,0)) * var(--q)));   /* de stapel bouwt van onderaf: de nieuwste staat op de onderste rasterlijn, de eerdere schuiven een rij omhoog */
+  transition:opacity .6s ease,transform .8s cubic-bezier(.22,.7,.2,1);
 }
-.o-stap.aan{opacity:1;transform:none}
+.o-stap.aan{opacity:1}
 .o-wd{
   position:absolute;left:calc(var(--q) * .06);bottom:calc(100% + var(--q) * .07);margin:0;white-space:nowrap;   /* de kop rust op de rasterlijn */
   font-family:var(--display);font-weight:700;text-transform:uppercase;
@@ -396,7 +398,7 @@ html{scroll-padding-top:0}
 }
 @media (prefers-reduced-motion:reduce),(max-width:899px),(max-aspect-ratio:1/1){
   .o-t3{display:block;height:auto;align-self:auto}
-  .o-stap{opacity:1;transform:none;min-height:0;padding-bottom:1.2em;grid-template-columns:minmax(6.5em,28%) minmax(0,1fr);gap:0 1em}
+  .o-stap{opacity:1;transform:none !important;transition:none;min-height:0;padding-bottom:1.2em;grid-template-columns:minmax(6.5em,28%) minmax(0,1fr);gap:0 1em}
   .o-wd{font-size:clamp(13px,3.4vw,18px);position:static;margin:0 0 .5em;white-space:normal}
   .o-stap{border-top:0;border-bottom:1px solid var(--ink)}
   .o-tx{font-size:clamp(13px,3.2vw,16px)}
