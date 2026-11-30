@@ -5,9 +5,9 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>XUNITZ — Compact modulair wonen</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=Instrument+Sans:wght@400;500;700&display=swap">
 <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("intro")</script>
-<link rel="stylesheet" href="css/style.css?v=20261130-1800">
+<link rel="stylesheet" href="css/style.css?v=20261130-1830">
 </head>
 <body>
 <main>
@@ -36,7 +36,7 @@
     <button class="o-gevel o-in" style="--d:1.90s" type="button" data-groot="img/gevels/gevel-west-kleur.jpg" data-naam="Westgevel"><img src="img/gevels/gevel-west-zw.jpg" alt="Westgevel: groot raam in een houten, koperkleurig kader"><img class="o-kleur" src="img/gevels/gevel-west-kleur-vk.jpg" alt="" aria-hidden="true"><span class="o-l o-l-w mono" aria-hidden="true">W</span></button>
     <button class="o-gevel o-in" style="--d:1.50s" type="button" data-groot="img/gevels/gevel-zuid-kleur.jpg" data-naam="Zuidgevel"><img src="img/gevels/gevel-zuid-zw.jpg" alt="Zuidgevel: groen gevelpaneel in een kader"><img class="o-kleur" src="img/gevels/gevel-zuid-kleur-vk.jpg" alt="" aria-hidden="true"><span class="o-l o-l-z mono" aria-hidden="true">Z</span></button>
   </div>
-  <p class="o-links mono">Modulair woonsysteem</p>
+  <p class="o-links mono"><span class="o-rail-a">Modulair woonsysteem</span><span class="o-rail-b">Referentiewoning</span></p>
   <div class="o-strip mono"><span>001 / Referentiewoning</span><span>[ Gevelaanzichten ]</span></div>
 </div>
 <!-- sectie 2: de plattegrond (4 × 4) schuift over Bouw minder en blijft bovenaan staan; rechts ontstaat het tekstvak -->
@@ -53,7 +53,9 @@
 </div>
 <div class="o-r o-rij4">
   <div class="o-p o-t3">
-    <h2 class="o-kop o-woorden"><span>Ontworpen</span><span>Gebouwd</span><span>Bewoond</span><span>Referentiewoning</span></h2>
+    <div class="o-stap"><h2 class="o-wd">Ontworpen.</h2><p class="o-tx">Hoeveel ruimte is nodig om goed te wonen? De dagelijkse woonfuncties bepalen de indeling, de indeling bepaalt de architectuur. Architectuur, interieur en techniek zijn vanaf het begin één geheel: een modulair woonsysteem van compacte, gestandaardiseerde bouwstenen.</p></div>
+    <div class="o-stap"><h2 class="o-wd">Gebouwd.</h2><p class="o-tx">Vijf modules van circa 10 m² vormen samen de referentiewoning. De kruisvorm is één van de mogelijke toepassingen van het systeem. De ontwerpprincipes zijn hier vertaald naar concrete ruimtes, materialen en constructies: het fysieke vertrekpunt voor de verdere ontwikkeling.</p></div>
+    <div class="o-stap"><h2 class="o-wd">Bewoond.</h2><p class="o-tx">Hoe ervaar je de ruimte? Hoe beweeg je door de woning? Welke invloed hebben daglicht, zichtlijnen, de verbindingen tussen ruimtes en het geïntegreerde interieur op het wonen? De referentiewoning wordt dagelijks bewoond; de praktijkervaring is input voor de verdere ontwikkeling.</p></div>
   </div>
 </div>
 </div>
@@ -299,8 +301,8 @@ if(/[?&]raster\b/.test(location.search))document.documentElement.classList.add('
   var stage=duo.querySelector('.o-stage'),over=duo.querySelector('.o-over'),v=duo.querySelector('.o-kruisvak'),hint=document.querySelector('.o-hint-t');
   var muren=v.querySelector('.o-pl-muren'),vlak=v.querySelector('.o-pl-vlak'),kern=v.querySelector('.o-pl-kern');
   var inr=['werken','slapen','wonen','buiten'].map(function(n){return v.querySelector('.o-pl-'+n)});
-  var regels=duo.querySelectorAll('.o-woorden span'),model=duo.querySelector('.o-model'),t3=duo.querySelector('.o-t3');
-  var gevels=[].slice.call(duo.querySelectorAll('.o-gevels,.o-strip'));
+  var regels=duo.querySelectorAll('.o-stap'),model=duo.querySelector('.o-model'),t3=duo.querySelector('.o-t3');
+  var gevels=[].slice.call(duo.querySelectorAll('.o-gevels,.o-strip')),rail=document.querySelector('.o-links');
   var stil=matchMedia('(prefers-reduced-motion: reduce)'),smal=matchMedia('(max-width:899px),(max-aspect-ratio:1/1)');
   var seg=function(p,a,b){return Math.min(1,Math.max(0,(p-a)/(b-a)))};
   var drempels=[.50,.62,.74,.86];                                       /* werken, slapen, wonen, buiten */
@@ -377,7 +379,7 @@ if(/[?&]raster\b/.test(location.search))document.documentElement.classList.add('
   }
   function stap(){
     if(stil.matches||smal.matches){[].forEach.call(regels,function(r){r.classList.add('aan')});if(model)model.classList.add('aan');over.style.transform='';v.style.backgroundColor='';t3.style.opacity='';if(hint)hint.style.opacity='';
-      gevels.forEach(function(el){el.style.opacity='';el.style.visibility=''});stand(true,true,4);eetKop(true);absorbeer(0,0,true);return}
+      gevels.forEach(function(el){el.style.opacity='';el.style.visibility=''});stand(true,true,4);eetKop(true);absorbeer(0,0,true);if(rail)rail.style.setProperty('--rw','0');return}
     var q=parseFloat(getComputedStyle(over).gridAutoRows)||over.offsetHeight/4;
     var t=-duo.getBoundingClientRect().top;
     var start=-(parseFloat(getComputedStyle(stage).top)||0);           /* vanaf hier staat het beeld (raster) vast */
@@ -386,7 +388,8 @@ if(/[?&]raster\b/.test(location.search))document.documentElement.classList.add('
     over.style.transform='translateY('+schuif.toFixed(1)+'px)';
     if(schuif<3*q-2){var g=document.getElementById('o-groot');if(g&&!g.hidden)g.querySelector('.o-sluit').click()}  /* open gevelfoto sluit zodra het kruis gaat schuiven */
     if(hint)hint.style.opacity=(1-seg(t,.5*q,1.5*q)).toFixed(3);       /* klikhulp verdwijnt */
-    var weg=seg(t,t0-q,t0);                                             /* gevels en kop vloeien weg, tekst komt op */
+    var weg=seg(t,t0-q,t0);
+    if(rail)rail.style.setProperty('--rw',weg.toFixed(3));                                             /* gevels en kop vloeien weg, tekst komt op */
     gevels.forEach(function(el){el.style.opacity=(1-weg).toFixed(3);el.style.visibility=weg>=1?'hidden':''});
     t3.style.opacity=weg.toFixed(3);
     var staat=schuif<=.5;                                         /* het kruis staat stil */

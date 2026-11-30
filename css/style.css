@@ -364,3 +364,46 @@ html{scroll-padding-top:0}
 .o-pl-wonen{clip-path:polygon(35.5% 50%,64.5% 50%,64.5% 100%,35.5% 100%)}
 @media (prefers-reduced-motion:reduce),(max-width:899px),(max-aspect-ratio:1/1){.o-duo{height:auto}.o-stage{position:static;height:auto;background:none}.o-stage>.o-raster{display:none}.o-over,.o-rij4{position:static;transform:none}.o-pl-kern{clip-path:none}.o-pl-inr{opacity:1}.o-pl-vlak{display:none}.o-t3{display:block;opacity:1}.o-rij4{display:grid}.o-woorden span,.o-model{opacity:1;transform:none}}
 
+/* Ontworpen / Gebouwd / Bewoond als drie rijen van het raster (één blok per rij).
+   Overschrijft hierboven alleen het vak rechts van het kruis (.o-t3). */
+.o-t3{
+  background-image:none;                                   /* geen verticale rasterlijnen in dit vak */
+  display:grid;
+  grid-template-rows:repeat(3,var(--q));                   /* drie rijen, één per blok */
+  align-content:end;                                       /* onderaan de laatste zichtbare rasterlijn */
+  align-self:start;
+  height:calc(var(--q) * var(--rijen,4) - 1px);
+}
+.o-stap{
+  position:relative;
+  display:block;
+  border-top:1px solid var(--ink);                          /* de kop staat boven de lijn, de tekst eronder */
+  padding:calc(var(--q) * .08) calc(var(--q) * .1) 0 calc(var(--q) * .06);
+  min-width:0;
+  opacity:0;transform:translateY(.25em);transition:opacity .5s,transform .5s;
+}
+.o-stap.aan{opacity:1;transform:none}
+.o-wd{
+  position:absolute;left:calc(var(--q) * .06);bottom:calc(100% + var(--q) * .07);margin:0;white-space:nowrap;   /* de kop rust op de rasterlijn */
+  font-family:var(--display);font-weight:700;text-transform:uppercase;
+  font-size:calc(var(--q) * .125);letter-spacing:-.01em;line-height:1;
+  font-feature-settings:"ss05" 1,"ss06" 1,"ss07" 1,"ss08" 1;
+}
+.o-tx{
+  font-family:var(--sans);font-weight:400;
+  font-size:max(12px,calc(var(--q) * .072));line-height:1.38;
+  hyphens:auto;-webkit-hyphens:auto;hyphenate-limit-chars:7 3 3;
+}
+@media (prefers-reduced-motion:reduce),(max-width:899px),(max-aspect-ratio:1/1){
+  .o-t3{display:block;height:auto;align-self:auto}
+  .o-stap{opacity:1;transform:none;min-height:0;padding-bottom:1.2em;grid-template-columns:minmax(6.5em,28%) minmax(0,1fr);gap:0 1em}
+  .o-wd{font-size:clamp(13px,3.4vw,18px);position:static;margin:0 0 .5em;white-space:normal}
+  .o-stap{border-top:0;border-bottom:1px solid var(--ink)}
+  .o-tx{font-size:clamp(13px,3.2vw,16px)}
+}
+
+/* linker label: bij het kruis wisselt "Modulair woonsysteem" (regular) naar "Referentiewoning" (vet) */
+.o-links{display:grid}
+.o-links>span{grid-area:1/1}
+.o-rail-a{opacity:clamp(0,calc(1 - var(--rw,0) * 2),1)}  /* eerst het oude label weg, dan het nieuwe erin */
+.o-rail-b{opacity:clamp(0,calc(var(--rw,0) * 2 - 1),1);font-weight:700}
