@@ -7,7 +7,7 @@
 <title>XUNITZ — Compact modulair wonen</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=Instrument+Sans:wght@400;500;700&display=swap">
 <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("intro")</script>
-<link rel="stylesheet" href="css/style.css?v=20261202-1650">
+<link rel="stylesheet" href="css/style.css?v=20261202-1700">
 </head>
 <body>
 <main>
@@ -51,10 +51,9 @@
     <svg class="o-pl-mod" viewBox="0 0 2500 2500" aria-hidden="true"><rect data-mod="kern" x="886" y="268" width="723" height="621"/><rect data-mod="werken" x="262" y="889" width="624" height="718"/><rect data-mod="slapen" x="1609" y="889" width="626" height="718"/><rect data-mod="wonen" x="886" y="1607" width="723" height="622"/></svg><p class="o-bw-bij mono" aria-live="polite"></p><svg class="o-pl-vlak" viewBox="0 0 2500 2500" aria-hidden="true"><path d="M886 268H1609V889H2235V1607H1609V2229H886V1607H262V889H886Z"/></svg>
   </div>
 </div>
-<!-- scène 03 Bewoond: de plattegrond blijft staan; rechts per stap één foto, in de plattegrond licht de module op -->
-<div class="o-r o-bw" aria-label="Interieur van de referentiewoning">
-  <div class="o-p o-bw-foto"><img src="img/interieur/keuken.jpg" alt="Keuken met rvs kookeiland" data-mod="kern" data-bij="Technische kern · keuken" decoding="async"><img src="img/interieur/werkplek.jpg" alt="Werkplek met verstelbaar bureau" data-mod="werken" data-bij="Werken · werkplek" decoding="async"><img src="img/interieur/kastwand.jpg" alt="Kastwand van notenhout met doorkijk naar de slaapplek" data-mod="slapen" data-bij="Slapen · kastwand met doorkijk" decoding="async"><img src="img/interieur/studio.jpg" alt="Studio met zitbank in het raam en zicht op het land" data-mod="wonen" data-bij="Wonen · studio" decoding="async"><img src="img/interieur/douche.jpg" alt="Badkamer met toilet en douche" data-mod="kern" data-bij="Technische kern · badkamer" decoding="async"></div>
-</div>
+<!-- scène 03 Bewoond: rechts een kolom foto's (3 × 3) die van onderen omhoog schuift; de teksten schuiven als blok mee en verdwijnen onder het menu -->
+<div class="o-r o-kolom" aria-label="Interieur van de referentiewoning"><div class="o-kolom-in"><img src="img/interieur/keuken.jpg" alt="Keuken met rvs kookeiland" data-mod="kern" data-bij="Technische kern · keuken" decoding="async"><img src="img/interieur/werkplek.jpg" alt="Werkplek met verstelbaar bureau" data-mod="werken" data-bij="Werken · werkplek" decoding="async"><img src="img/interieur/kastwand.jpg" alt="Kastwand van notenhout met doorkijk naar de slaapplek" data-mod="slapen" data-bij="Slapen · kastwand met doorkijk" decoding="async"><img src="img/interieur/studio.jpg" alt="Studio met zitbank in het raam en zicht op het land" data-mod="wonen" data-bij="Wonen · studio" decoding="async"><img src="img/interieur/douche.jpg" alt="Badkamer met toilet en douche" data-mod="kern" data-bij="Technische kern · badkamer" decoding="async"></div></div>
+<div class="o-r o-onder" aria-hidden="true"><i class="o-onder-l"></i><i class="o-onder-r"></i></div>
 <div class="o-r o-rij4">
   <div class="o-p o-t3">
     <div class="o-stap"><h2 class="o-wd">Ontworpen.</h2><p class="o-tx">Dagelijkse woonfuncties bepalen de indeling en geven richting aan de architectuur. Interieur, architectuur en techniek vormen één samenhangend ontwerp: een modulair woonsysteem van compacte, gestandaardiseerde bouwstenen.</p></div>
@@ -302,7 +301,7 @@ if(/[?&]raster\b/.test(location.search))document.documentElement.classList.add('
 // zwart vlak → wanden (vloer wordt achtergrond) → technische kern van boven naar onder → inrichting
 (function(){
   var duo=document.getElementById('o-pin');if(!duo)return;
-  var bw=duo.querySelector('.o-bw'),fotos=[].slice.call(duo.querySelectorAll('.o-bw-foto img')),modR=[].slice.call(duo.querySelectorAll('.o-pl-mod rect')),bij=duo.querySelector('.o-bw-bij');
+  var kin=duo.querySelector('.o-kolom-in'),fotos=[].slice.call(duo.querySelectorAll('.o-kolom-in img')),modR=[].slice.call(duo.querySelectorAll('.o-pl-mod rect')),bij=duo.querySelector('.o-bw-bij');
   var stage=duo.querySelector('.o-stage'),over=duo.querySelector('.o-over'),v=duo.querySelector('.o-kruisvak'),hint=document.querySelector('.o-hint-t');
   var muren=v.querySelector('.o-pl-muren'),vlak=v.querySelector('.o-pl-vlak'),kern=v.querySelector('.o-pl-kern');
   var inr=['werken','slapen','wonen','buiten'].map(function(n){return v.querySelector('.o-pl-'+n)});
@@ -380,8 +379,7 @@ if(/[?&]raster\b/.test(location.search))document.documentElement.classList.add('
     var rijen=Math.min(4,Math.floor((vh-.5*q)/q+.001));                 /* tekst eindigt op de laagste zichtbare rasterlijn */
     duo.style.setProperty('--rijen',rijen);
     stage.style.top=top.toFixed(1)+'px';stage.style.height=(vh-top).toFixed(1)+'px';
-    duo.style.height=(vh-top+Math.round((3*q+1.5*vh+.6*vh*5)/q)*q).toFixed(1)+'px';   /* + vijf fotostappen */
-    var n=Math.max(1,rijen-1),fv=duo.querySelector('.o-bw-foto');if(fv)fv.style.gridArea='2/'+(8-n)+'/'+(2+n)+'/8';   /* foto stopt op de onderste zichtbare rasterlijn */   /* foto boven de Bewoond-tekst: 3 × 3 (iPad) of 2 × 2 (laag venster) */   /* scrolllengte in hele vakken: vast raster en paginaraster vallen samen bij het loslaten */
+    duo.style.height=(vh-top+Math.round((3*q+1.5*vh+(3*q+.35*vh)*5)/q)*q).toFixed(1)+'px';   /* + vijf fotostappen */
     var fr=document.querySelector('.o-foto-r');if(fr)fr.style.marginTop=(4.5*q-(vh-top)).toFixed(1)+'px';   /* foto direct onder het vak van de plattegrond */   /* (n + ½) vakken: de grijze rijen eronder beginnen op een rasterlijn */
   }
   function stap(){
@@ -403,23 +401,23 @@ if(/[?&]raster\b/.test(location.search))document.documentElement.classList.add('
     if(kop)kop.style.visibility=staat?'hidden':'';                     /* kop is opgenomen: nergens meer zichtbaar, ook niet onder de plattegrond */                                         /* het kruis staat stil */
     v.style.backgroundColor=staat?'var(--paper)':'transparent'; eetKop(false);   /* daarna dekt het vak de rest van de kop af, zonder vervagen */     /* tijdens het schuiven gaat alleen het zwarte kruis over de tekst */
     absorbeer(schuif,q,false);
-    var lengte=Math.max(1,duo.offsetHeight-stage.offsetHeight-3*q-.6*innerHeight*5);
+    var lengte=Math.max(1,duo.offsetHeight-stage.offsetHeight-3*q-(3*q+.35*innerHeight)*5);
     over.style.transform='translateY('+schuif.toFixed(1)+'px)';
     var fotoIn=false;
     var p=Math.min(1,Math.max(0,(t-t0)/lengte));
     var muur=p>=.12,n=drempels.filter(function(d){return p>=d}).length;
     stand(muur,p>=.30,n);
     var klaar=weg>=1,zet=[klaar,klaar&&p>=.30,klaar&&n>0,klaar&&n>=4];  /* Referentiewoning: als de woning compleet is */  /* Ontworpen: kruis · Gebouwd: kern · Bewoond: inrichting */
-    var bwN=fotos.length,ph=t-t0-lengte;                                 /* scène Bewoond: na de opbouw één foto per stap */
-    var stapL=.6*innerHeight,bi=ph<0?-1:Math.min(bwN-1,Math.floor(ph/stapL));
-    fotoIn=bi>=0;
-    fotos.forEach(function(f,i){f.classList.toggle('aan',i===bi)});
+    var ph=Math.max(0,t-t0-lengte),zetL=3*q+.35*innerHeight;           /* scène Bewoond: foto's schuiven op, met een rustpunt per foto */
+    var kk=Math.floor(ph/zetL),S=Math.min(fotos.length*3*q,kk*3*q+Math.min(ph-kk*zetL,3*q));
+    fotoIn=ph>0;
+    if(kin)kin.style.transform='translateY('+(-S).toFixed(1)+'px)';
+    t3.style.transform=S>0?'translateY('+(-S).toFixed(1)+'px)':'';t3.style.clipPath=S>0?'inset('+S.toFixed(1)+'px 0 0 0)':'';   /* teksten schuiven als blok mee en verdwijnen bij het menu */
+    var bi=Math.round(S/(3*q))-1;
     var mod=bi>=0?fotos[bi].getAttribute('data-mod'):'';
     modR.forEach(function(r){r.classList.toggle('aan',r.getAttribute('data-mod')===mod)});
     if(bij)bij.textContent=bi>=0?fotos[bi].getAttribute('data-bij'):'';
-    bw.classList.toggle('aan',fotoIn);
-    if(regels[2])regels[2].classList.toggle('o-boven',fotoIn);           /* Bewoond met tekst schuift omhoog, boven de foto */
-    if(fotoIn){zet[0]=zet[1]=false;zet[2]=true}
+    if(fotoIn){zet[0]=zet[1]=zet[2]=true}
     [].forEach.call(regels,function(r,i){r.classList.toggle('aan',zet[i])});
     t3.style.setProperty('--zicht',fotoIn?3:(zet[0]?1:0)+(zet[1]?1:0)+(zet[2]?1:0));   /* aantal zichtbare blokken: stuurt de verschuiving omhoog */
     if(model)model.classList.toggle('aan',klaar&&n>=4);

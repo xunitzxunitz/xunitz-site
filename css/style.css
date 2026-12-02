@@ -433,14 +433,19 @@ html{scroll-padding-top:0}
 .o-mz-t{display:flex;align-items:flex-end;padding:calc(var(--q) * .1)}
 .o-mz-t{background:transparent}  /* kleurvlakken voorlopig uit */
 /* scène 03 Bewoond in de vastgezette plattegrond */
-.o-bw{position:absolute;left:0;right:0;top:calc(var(--q) * .5);grid-template-rows:repeat(4,var(--q));z-index:5;pointer-events:none}
-.o-bw-foto{grid-area:1/5/4/8;margin:1px 0 0 1px;padding:0;position:relative;overflow:hidden;opacity:0;transition:opacity .6s ease}
-.o-bw.aan .o-bw-foto{opacity:1}
-.o-bw-foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s ease}
-.o-bw-foto img.aan{opacity:1}
 .o-pl-mod{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;mix-blend-mode:multiply}
 .o-pl-mod rect{fill:#d8b48a;opacity:0;transition:opacity .6s ease}
 .o-pl-mod rect.aan{opacity:.35}
 .o-bw-bij{position:absolute;left:11%;top:72%;width:22%;margin:0;font-size:max(10px,calc(var(--q) * .06));letter-spacing:.06em;line-height:1.5;text-transform:uppercase}  /* in het lege vak linksonder van het kruis */
-@media (prefers-reduced-motion:reduce),(max-width:899px),(max-aspect-ratio:1/1){.o-bw{display:none}}
-.o-stap.o-boven{transform:translateY(calc(var(--q) * .26 - (var(--rijen,4) - 1) * var(--q)))}
+@media (prefers-reduced-motion:reduce),(max-width:899px),(max-aspect-ratio:1/1){.o-kolom,.o-onder{display:none}}
+.o-kolom{position:absolute;left:0;right:0;top:calc(var(--q) * .5);z-index:5;pointer-events:none}
+.o-kolom-in{grid-column:5 / 8;position:relative;height:calc(100vh);overflow:visible;margin:0 0 0 1px}
+.o-kolom{clip-path:inset(0 0 -200vh 0)}   /* niets boven de menulijn */
+.o-kolom-in img{position:absolute;left:0;width:100%;height:calc(var(--q) * 3 - 1px);object-fit:cover}
+.o-kolom-in img:nth-child(1){top:calc(var(--q) * 4 + 1px)}.o-kolom-in img:nth-child(2){top:calc(var(--q) * 7 + 1px)}.o-kolom-in img:nth-child(3){top:calc(var(--q) * 10 + 1px)}.o-kolom-in img:nth-child(4){top:calc(var(--q) * 13 + 1px)}.o-kolom-in img:nth-child(5){top:calc(var(--q) * 16 + 1px)}
+/* onder de plattegrond: het raster verdeeld in twee vlakken, 4 en 3 vakken breed */
+.o-onder{position:absolute;left:0;right:0;top:calc(var(--q) * 4.5);height:calc(100vh);z-index:1;pointer-events:none}
+.o-onder-l,.o-onder-r{display:block;background:var(--paper);margin:1px 0 0 1px;height:100%}
+.o-onder-l{grid-column:1 / 5}.o-onder-r{grid-column:5 / 8}
+/* koppen onder de rasterlijn */
+.o-wd{position:static !important;margin:0 0 calc(var(--q) * .06) !important}
