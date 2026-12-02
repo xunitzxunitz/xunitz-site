@@ -7,7 +7,7 @@
 <title>XUNITZ — Compact modulair wonen</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=Instrument+Sans:wght@400;500;700&display=swap">
 <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("intro")</script>
-<link rel="stylesheet" href="css/style.css?v=20261202-1710">
+<link rel="stylesheet" href="css/style.css?v=20261202-1720">
 </head>
 <body>
 <main>
@@ -328,7 +328,7 @@ if(/[?&]raster\b/.test(location.search))document.documentElement.classList.add('
     kop.style.left=(links-t1.getBoundingClientRect().left).toFixed(1)+'px';     /* gelijk met de U; in een laag venster gelijk met de balk */
     kop.style.fontSize='';if(kop.offsetWidth>ruim)kop.style.fontSize=(parseFloat(getComputedStyle(kop).fontSize)*ruim/kop.offsetWidth).toFixed(2)+'px';  /* even breed als de dwarsbalk */
     if(regelsKop.length>1){                                             /* BOUW MINDER en MAAK MEER vallen bij stilstand precies achter de dwarsbalk */
-      var dock=b.top-(parseFloat((over.style.transform.match(/-?[\d.]+/)||[0])[0])||0);
+      var dock=b.top+(1-k)/2*b.height-(parseFloat((over.style.transform.match(/-?[\d.]+/)||[0])[0])||0);
       var r0=regelsKop[0].getBoundingClientRect(),r1=regelsKop[1].getBoundingClientRect(),kt=kop.getBoundingClientRect();
       var hoog=r1.bottom-r0.top,balkTop=dock+889*s,balkH=(1607-889)*s;
       if(k<1){kop.style.top='';kop.style.bottom='';}                    /* laag venster (iMac): kop onderaan het vak */
@@ -354,7 +354,7 @@ if(/[?&]raster\b/.test(location.search))document.documentElement.classList.add('
     var g=uit?0:seg(schuif,0,.4*q);                                     /* de laatste .4 q beweging lost al het wit op */
     if(g<=0||schuif>=3*q-2){abs.style.visibility='hidden';return}
     var sr=stage.getBoundingClientRect(),kr=kop.getBoundingClientRect(),b=v.getBoundingClientRect();
-    var k=parseFloat(v.style.getPropertyValue('--k'))||1,s=k*b.width/2500,x0=b.left+b.width*(1-k)/2,y0=b.top;   /* zelfde afleiding als plaatsKop */
+    var k=parseFloat(v.style.getPropertyValue('--k'))||1,s=k*b.width/2500,x0=b.left+b.width*(1-k)/2,y0=b.top+(1-k)/2*b.height;   /* zelfde afleiding als plaatsKop */
     var cs=getComputedStyle(kop),sleutel=cs.fontSize+'|'+cs.letterSpacing+'|'+cs.lineHeight;
     if(sleutel!==absSleutel){absSleutel=sleutel;absKop.style.fontSize=cs.fontSize;absKop.style.letterSpacing=cs.letterSpacing;absKop.style.lineHeight=cs.lineHeight}
     absKop.style.left=(kr.left-sr.left).toFixed(1)+'px';absKop.style.top=(kr.top-sr.top).toFixed(1)+'px';
@@ -366,7 +366,7 @@ if(/[?&]raster\b/.test(location.search))document.documentElement.classList.add('
   }
   function eetKop(uit){                                                 /* zodra de dwarsbalk de bovenkant van BOUW MINDER bereikt, is MOGELIJK. in één keer weg */
     if(!regelsKop.length)return;
-    var b=v.getBoundingClientRect(),k=parseFloat(v.style.getPropertyValue('--k'))||1,balk=b.top+k*889*b.width/2500;
+    var b=v.getBoundingClientRect(),k=parseFloat(v.style.getPropertyValue('--k'))||1,balk=b.top+(1-k)/2*b.height+k*889*b.width/2500;
     var raak=!uit&&balk<=regelsKop[0].getBoundingClientRect().top+1;
     regelsKop.forEach(function(r,i){r.classList.toggle('weg',raak&&(r._mee||i===regelsKop.length-1))});
   }
@@ -374,7 +374,7 @@ if(/[?&]raster\b/.test(location.search))document.documentElement.classList.add('
     if(stil.matches||smal.matches){stage.style.top=stage.style.height=duo.style.height='';var fr0=document.querySelector('.o-foto-r');if(fr0)fr0.style.marginTop='';v.style.removeProperty('--k');return}
     var q=parseFloat(getComputedStyle(over).gridAutoRows),vh=innerHeight;
     var top=0;                                                          /* menurij blijft altijd staan */
-    var k=Math.min(1,(vh-.5*q)/(4*q));                                  /* laag venster: tekening kleiner, het vak blijft op het raster */
+    var k=Math.min(1,(vh-.5*q)/(4*q))*.956;   /* kruis zonder uitbouw = 3 vakken hoog, in het hart van de 4 rijen */                                  /* laag venster: tekening kleiner, het vak blijft op het raster */
     v.style.setProperty('--k',k.toFixed(4));duo.style.setProperty('--k',k.toFixed(4));
     var rijen=Math.min(4,Math.floor((vh-.5*q)/q+.001));                 /* tekst eindigt op de laagste zichtbare rasterlijn */
     duo.style.setProperty('--rijen',rijen);
@@ -415,7 +415,6 @@ if(/[?&]raster\b/.test(location.search))document.documentElement.classList.add('
     if(kin)kin.style.transform='translateY('+(-S).toFixed(1)+'px)';
     t3.style.transform=S>0?'translateY('+(-S).toFixed(1)+'px)':'';t3.style.clipPath=S>0?'inset('+S.toFixed(1)+'px 0 0 0)':'';   /* teksten schuiven als blok mee en verdwijnen bij het menu */
     var bi=S<1.5*q?-1:Math.min(fotos.length-1,Math.round((S-3.5*q)/(4*q)));
-    v.classList.toggle('o-klein',S>0);                                  /* plattegrond even hoog als de foto (kruis zonder uitbouw = 3 vakken), in het hart van de 4 rijen */
     var mod=bi>=0?fotos[bi].getAttribute('data-mod'):'';
     modR.forEach(function(r){r.classList.toggle('aan',r.getAttribute('data-mod')===mod)});
     if(bij)bij.textContent=bi>=0?fotos[bi].getAttribute('data-bij'):'';
