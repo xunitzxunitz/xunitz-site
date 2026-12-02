@@ -7,7 +7,7 @@
 <title>XUNITZ — Compact modulair wonen</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=Instrument+Sans:wght@400;500;700&display=swap">
 <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("intro")</script>
-<link rel="stylesheet" href="css/style.css?v=20261202-1805">
+<link rel="stylesheet" href="css/style.css?v=20261202-1810">
 </head>
 <body>
 <main>
@@ -400,7 +400,6 @@ if(/[?&]raster\b/.test(location.search))document.documentElement.classList.add('
     if(rail)rail.style.setProperty('--rw',weg.toFixed(3));                                             /* gevels en kop vloeien weg, tekst komt op */
     gevels.forEach(function(el){el.style.opacity=(1-weg).toFixed(3);el.style.visibility=weg>=1?'hidden':''});
     t3.style.opacity=weg.toFixed(3);
-    var gr=duo.querySelector('.o-grijs-r');if(gr)gr.style.opacity=weg.toFixed(3);   /* in de opening papierkleur; het donkere vlak komt op met de tekst */
     var staat=schuif<=.5;
     if(kop)kop.style.visibility=staat?'hidden':'';                     /* kop is opgenomen: nergens meer zichtbaar, ook niet onder de plattegrond */                                         /* het kruis staat stil */
     v.style.backgroundColor=staat?'var(--paper)':'transparent'; eetKop(false);   /* daarna dekt het vak de rest van de kop af, zonder vervagen */     /* tijdens het schuiven gaat alleen het zwarte kruis over de tekst */
