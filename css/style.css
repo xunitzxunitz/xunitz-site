@@ -377,7 +377,7 @@ html{scroll-padding-top:0}
 .o-stap{
   position:relative;
   display:block;
-  border-top:1px solid var(--ink);                          /* de kop staat boven de lijn, de tekst eronder */
+  border-top:1px solid rgba(11,11,11,.07);                 /* de kop staat boven de lijn, de tekst eronder; zelfde kleur als de rasterlijnen */
   padding:calc(var(--q) * .08) calc(var(--q) * .1) 0 calc(var(--q) * .06);
   min-width:0;
   opacity:0;
@@ -400,7 +400,7 @@ html{scroll-padding-top:0}
   .o-t3{display:block;height:auto;align-self:auto}
   .o-stap{opacity:1;transform:none !important;transition:none;min-height:0;padding-bottom:1.2em;grid-template-columns:minmax(6.5em,28%) minmax(0,1fr);gap:0 1em}
   .o-wd{font-size:clamp(13px,3.4vw,18px);position:static;margin:0 0 .5em;white-space:normal}
-  .o-stap{border-top:0;border-bottom:1px solid var(--ink)}
+  .o-stap{border-top:0;border-bottom:1px solid rgba(11,11,11,.07)}
   .o-tx{font-size:clamp(13px,3.2vw,16px)}
 }
 
@@ -409,3 +409,12 @@ html{scroll-padding-top:0}
 .o-links>span{grid-area:1/1}
 .o-rail-a{opacity:clamp(0,calc(1 - var(--rw,0) * 2),1)}  /* eerst het oude label weg, dan het nieuwe erin */
 .o-rail-b{opacity:clamp(0,calc(var(--rw,0) * 2 - 1),1)}
+
+/* scène 03 Bewoond: foto van 4 × 3 vakken op het raster; schuift van onderen in beeld en duwt de plattegrond omhoog */
+.o-foto-r{position:absolute;left:0;right:0;top:calc(var(--q) * .5);grid-template-rows:repeat(3,var(--q));z-index:4;pointer-events:none;visibility:hidden}
+.o-foto{grid-column:1 / 5;grid-row:1 / 4;margin:1px 0 0 1px;padding:0;overflow:hidden;background:var(--paper)}
+.o-foto img{display:block;width:100%;height:100%;object-fit:cover}
+.o-stap.o-bij-foto{transform:translateY(calc((3 - var(--rijen,4)) * var(--q)))}  /* tekst eindigt gelijk met de onderkant van de foto */
+@media (prefers-reduced-motion:reduce),(max-width:899px),(max-aspect-ratio:1/1){
+  .o-foto-r{position:static;visibility:visible;transform:none !important}
+}
