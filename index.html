@@ -7,7 +7,7 @@
 <title>XUNITZ — Compact modulair wonen</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=Instrument+Sans:wght@400;500;700&display=swap">
 <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("intro")</script>
-<link rel="stylesheet" href="css/style.css?v=20261202-1610">
+<link rel="stylesheet" href="css/style.css?v=20261202-1620">
 </head>
 <body>
 <main>
@@ -62,7 +62,7 @@
 </div>
 <!-- scène 03 Bewoond: mozaïek van grote en kleine vierkanten; vakken verschijnen één voor één -->
 <div class="o-r o-foto-r o-mozaiek">
-  <figure class="o-p o-mz" style="grid-area:1/5/4/8"><img src="img/interieur/keuken.jpg" alt="Keuken met rvs kookeiland en zicht door de woning" loading="lazy" decoding="async"></figure>
+  <figure class="o-p o-mz o-mz-vast" style="grid-area:1/5/4/8"><img src="img/interieur/keuken.jpg" alt="Keuken met rvs kookeiland en zicht door de woning" loading="lazy" decoding="async"></figure>
   <div class="o-p o-mz o-mz-t o-mz-k1" style="grid-area:1/2/2/3"><p class="mono o-mz-lijst">Zichtlijnen<br>door de woning</p></div>
   <figure class="o-p o-mz" style="grid-area:2/3/3/4"><img src="img/interieur/textiel.jpg" alt="Detail: textiele wandbekleding met deurknop" loading="lazy" decoding="async"></figure>
   <figure class="o-p o-mz" style="grid-area:3/2/5/4"><img src="img/interieur/kastwand.jpg" alt="Kastwand van notenhout met doorkijk naar de slaapplek" loading="lazy" decoding="async"></figure>
@@ -311,7 +311,7 @@ if(/[?&]raster\b/.test(location.search))document.documentElement.classList.add('
 })();
 // scène 03 Bewoond: vakken verschijnen rustig één voor één, kleine eerst
 (function(){
-  var vk=[].slice.call(document.querySelectorAll('.o-mz'));if(!vk.length||!('IntersectionObserver' in window))return;
+  var vk=[].slice.call(document.querySelectorAll('.o-mz:not(.o-mz-vast)'));   /* de keukenfoto staat er al */if(!vk.length||!('IntersectionObserver' in window))return;
   if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   vk.forEach(function(el){el.classList.add('o-mz-wacht')});
   var io=new IntersectionObserver(function(es){
@@ -431,7 +431,8 @@ if(/[?&]raster\b/.test(location.search))document.documentElement.classList.add('
     var muur=p>=.12,n=drempels.filter(function(d){return p>=d}).length;
     stand(muur,p>=.30,n);
     var klaar=weg>=1,zet=[klaar,klaar&&p>=.30,klaar&&n>0,klaar&&n>=4];  /* Referentiewoning: als de woning compleet is */  /* Ontworpen: kruis · Gebouwd: kern · Bewoond: inrichting */
-    if(fotoIn){zet[0]=zet[1]=false}                                     /* bij de foto blijft alleen Bewoond staan */
+    if(fotoIn){zet[0]=zet[1]=false}
+    var kf=document.querySelector('.o-mz-vast');if(kf)zet[2]=klaar&&n>=4&&kf.getBoundingClientRect().top<innerHeight-.5*q;   /* Bewoond pas als de keukenfoto in beeld staat */                                     /* bij de foto blijft alleen Bewoond staan */
     [].forEach.call(regels,function(r,i){r.classList.toggle('aan',zet[i])});
     if(regels[2])regels[2].classList.toggle('o-bij-foto',fotoIn);        /* Bewoond schuift naar de rij naast de onderkant van de foto */
     t3.style.setProperty('--zicht',(zet[0]?1:0)+(zet[1]?1:0)+(zet[2]?1:0));   /* aantal zichtbare blokken: stuurt de verschuiving omhoog */

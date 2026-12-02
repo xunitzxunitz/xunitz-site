@@ -431,4 +431,4 @@ html{scroll-padding-top:0}
 /* tekstvakken met kleur; voorlopige kleuren, definitief later */
 .o-mozaiek{--mz-k1:#e8c3b6;--mz-k2:#c9e2d3;--mz-k3:#d8b48a;--mz-k4:#c8c2dc}
 .o-mz-t{display:flex;align-items:flex-end;padding:calc(var(--q) * .1)}
-.o-mz-k1{background:var(--mz-k1)}.o-mz-k2{background:var(--mz-k2)}.o-mz-k3{background:var(--mz-k3)}.o-mz-k4{background:var(--mz-k4)}
+.o-mz-t{background:transparent}  /* kleurvlakken voorlopig uit */
