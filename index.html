@@ -7,7 +7,7 @@
 <title>XUNITZ — Compact modulair wonen</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=Instrument+Sans:wght@400;500;700&display=swap">
 <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("intro")</script>
-<link rel="stylesheet" href="css/style.css?v=20261202-1445">
+<link rel="stylesheet" href="css/style.css?v=20261202-1450">
 </head>
 <body>
 <main>
@@ -402,11 +402,11 @@ if(/[?&]raster\b/.test(location.search))document.documentElement.classList.add('
     var vh=stage.offsetHeight,lengte=Math.max(1,duo.offsetHeight-stage.offsetHeight-3*q-vh);
     var u=t-t0-lengte;                                                  /* scène Bewoond: foto komt van onderen (vanaf de onderrand van het scherm) */
     var fotoTop=Math.max(.5*q,vh-Math.max(0,u)*1.15);                  /* eindigt op de eerste rasterlijn onder de menurij */
-    var duw=Math.min(0,fotoTop-4.5*q);                                  /* de foto duwt de plattegrond omhoog */
+    var duw=0;                                                          /* de plattegrond blijft staan; de foto schuift eroverheen */
     fotoR.style.transform='translateY('+(fotoTop-.5*q).toFixed(1)+'px)';fotoR.style.visibility=u>0?'visible':'hidden';
     over.style.transform='translateY('+(schuif+duw).toFixed(1)+'px)';
     over.style.clipPath=over.style.webkitClipPath=duw<0?'inset('+(-duw).toFixed(1)+'px 0 0 0)':'';   /* de plattegrond verdwijnt onder de menurij, niet eroverheen */
-    var fotoIn=u>0&&duw<0;
+    var fotoIn=u>0&&fotoTop<4.5*q;
     var p=Math.min(1,Math.max(0,(t-t0)/lengte));
     var muur=p>=.12,n=drempels.filter(function(d){return p>=d}).length;
     stand(muur,p>=.30,n);
