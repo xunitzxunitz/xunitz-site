@@ -442,10 +442,10 @@ html{scroll-padding-top:0}
 .o-kolom-in{grid-column:5 / 8;position:relative;height:calc(100vh);overflow:visible;margin:0 0 0 1px}
 .o-kolom{clip-path:inset(0 0 -200vh 0)}   /* niets boven de menulijn */
 .o-kolom-in img{position:absolute;left:0;width:100%;height:calc(var(--q) * 3 - 1px);object-fit:cover}
-.o-kolom-in img:nth-child(1){top:calc(var(--q) * 4 + 1px)}.o-kolom-in img:nth-child(2){top:calc(var(--q) * 7 + 1px)}.o-kolom-in img:nth-child(3){top:calc(var(--q) * 10 + 1px)}.o-kolom-in img:nth-child(4){top:calc(var(--q) * 13 + 1px)}.o-kolom-in img:nth-child(5){top:calc(var(--q) * 16 + 1px)}
 /* onder de plattegrond: het raster verdeeld in twee vlakken, 4 en 3 vakken breed */
 .o-onder{position:absolute;left:0;right:0;top:calc(var(--q) * 4.5);height:calc(100vh);z-index:1;pointer-events:none}
 .o-onder-l,.o-onder-r{display:block;background:var(--paper);margin:1px 0 0 1px;height:100%}
 .o-onder-l{grid-column:1 / 5}.o-onder-r{grid-column:5 / 8}
 /* koppen onder de rasterlijn */
 .o-wd{position:static !important;margin:0 0 calc(var(--q) * .06) !important}
+.o-kolom-t{position:absolute;left:0;width:100%;height:calc(var(--q) - 1px);margin:0;padding:calc(var(--q) * .1) calc(var(--q) * .06);box-sizing:border-box;border-top:1px solid rgba(11,11,11,.07);font-size:max(10px,calc(var(--q) * .06));letter-spacing:.06em;text-transform:uppercase;background:var(--paper)}  /* leeg vak met tekst tussen de foto's */
