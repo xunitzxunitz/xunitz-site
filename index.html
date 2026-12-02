@@ -7,7 +7,7 @@
 <title>XUNITZ — Compact modulair wonen</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=Instrument+Sans:wght@400;500;700&display=swap">
 <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("intro")</script>
-<link rel="stylesheet" href="css/style.css?v=20261202-1750">
+<link rel="stylesheet" href="css/style.css?v=20261202-1755">
 </head>
 <body>
 <main>
@@ -398,8 +398,9 @@ if(/[?&]raster\b/.test(location.search))document.documentElement.classList.add('
     if(hint)hint.style.opacity=(1-seg(t,.5*q,1.5*q)).toFixed(3);       /* klikhulp verdwijnt */
     var weg=seg(t,t0-q,t0);
     if(rail)rail.style.setProperty('--rw',weg.toFixed(3));                                             /* gevels en kop vloeien weg, tekst komt op */
-    gevels.forEach(function(el){el.style.opacity=(1-weg).toFixed(3);el.style.visibility=weg>=1?'hidden':''});
-    t3.style.opacity=weg.toFixed(3);
+    var dicht=schuif<=.5;                                                /* gevels blijven volledig staan tot het kruis stilstaat, dan in één keer weg */
+    gevels.forEach(function(el){el.style.opacity=dicht?'0':'';el.style.visibility=dicht?'hidden':''});
+    t3.style.opacity=dicht?'1':'0';
     var staat=schuif<=.5;
     if(kop)kop.style.visibility=staat?'hidden':'';                     /* kop is opgenomen: nergens meer zichtbaar, ook niet onder de plattegrond */                                         /* het kruis staat stil */
     v.style.backgroundColor=staat?'var(--paper)':'transparent'; eetKop(false);   /* daarna dekt het vak de rest van de kop af, zonder vervagen */     /* tijdens het schuiven gaat alleen het zwarte kruis over de tekst */
