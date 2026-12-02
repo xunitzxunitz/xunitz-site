@@ -443,3 +443,4 @@ html{scroll-padding-top:0}
 .o-pl-mod rect.aan{opacity:.35}
 .o-bw-bij{position:absolute;left:11%;top:72%;width:22%;margin:0;font-size:max(10px,calc(var(--q) * .06));letter-spacing:.06em;line-height:1.5;text-transform:uppercase}  /* in het lege vak linksonder van het kruis */
 @media (prefers-reduced-motion:reduce),(max-width:899px),(max-aspect-ratio:1/1){.o-bw{display:none}}
+.o-stap.o-boven{transform:translateY(calc(var(--q) * .26 - (var(--rijen,4) - 1) * var(--q)))}

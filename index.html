@@ -7,7 +7,7 @@
 <title>XUNITZ — Compact modulair wonen</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=Instrument+Sans:wght@400;500;700&display=swap">
 <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("intro")</script>
-<link rel="stylesheet" href="css/style.css?v=20261202-1640">
+<link rel="stylesheet" href="css/style.css?v=20261202-1650">
 </head>
 <body>
 <main>
@@ -381,7 +381,7 @@ if(/[?&]raster\b/.test(location.search))document.documentElement.classList.add('
     duo.style.setProperty('--rijen',rijen);
     stage.style.top=top.toFixed(1)+'px';stage.style.height=(vh-top).toFixed(1)+'px';
     duo.style.height=(vh-top+Math.round((3*q+1.5*vh+.6*vh*5)/q)*q).toFixed(1)+'px';   /* + vijf fotostappen */
-    var n=Math.max(1,rijen-1),fv=duo.querySelector('.o-bw-foto');if(fv)fv.style.gridArea='1/'+(8-n)+'/'+(1+n)+'/8';   /* foto boven de Bewoond-tekst: 3 × 3 (iPad) of 2 × 2 (laag venster) */   /* scrolllengte in hele vakken: vast raster en paginaraster vallen samen bij het loslaten */
+    var n=Math.max(1,rijen-1),fv=duo.querySelector('.o-bw-foto');if(fv)fv.style.gridArea='2/'+(8-n)+'/'+(2+n)+'/8';   /* foto stopt op de onderste zichtbare rasterlijn */   /* foto boven de Bewoond-tekst: 3 × 3 (iPad) of 2 × 2 (laag venster) */   /* scrolllengte in hele vakken: vast raster en paginaraster vallen samen bij het loslaten */
     var fr=document.querySelector('.o-foto-r');if(fr)fr.style.marginTop=(4.5*q-(vh-top)).toFixed(1)+'px';   /* foto direct onder het vak van de plattegrond */   /* (n + ½) vakken: de grijze rijen eronder beginnen op een rasterlijn */
   }
   function stap(){
@@ -418,6 +418,7 @@ if(/[?&]raster\b/.test(location.search))document.documentElement.classList.add('
     modR.forEach(function(r){r.classList.toggle('aan',r.getAttribute('data-mod')===mod)});
     if(bij)bij.textContent=bi>=0?fotos[bi].getAttribute('data-bij'):'';
     bw.classList.toggle('aan',fotoIn);
+    if(regels[2])regels[2].classList.toggle('o-boven',fotoIn);           /* Bewoond met tekst schuift omhoog, boven de foto */
     if(fotoIn){zet[0]=zet[1]=false;zet[2]=true}
     [].forEach.call(regels,function(r,i){r.classList.toggle('aan',zet[i])});
     t3.style.setProperty('--zicht',fotoIn?3:(zet[0]?1:0)+(zet[1]?1:0)+(zet[2]?1:0));   /* aantal zichtbare blokken: stuurt de verschuiving omhoog */
