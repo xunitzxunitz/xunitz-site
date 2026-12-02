@@ -411,7 +411,7 @@ html{scroll-padding-top:0}
 .o-rail-b{opacity:clamp(0,calc(var(--rw,0) * 2 - 1),1)}
 
 /* scène 03 Bewoond: foto van 4 × 3 vakken op het raster; schuift van onderen in beeld en duwt de plattegrond omhoog */
-.o-foto-r{grid-template-rows:repeat(5,var(--q))}  /* vast, in de normale stroom onder de plattegrond */
+.o-foto-r{grid-template-rows:repeat(10,var(--q))}  /* vast, in de normale stroom onder de plattegrond */
 .o-foto{grid-column:1 / 5;grid-row:1 / 4;margin:1px 0 0 1px;padding:0;overflow:hidden;background:var(--paper)}
 .o-foto img{display:block;width:100%;height:100%;object-fit:cover}
 .o-stap.o-bij-foto{transform:translateY(calc((3 - var(--rijen,4)) * var(--q)))}  /* tekst eindigt gelijk met de onderkant van de foto */
@@ -422,7 +422,7 @@ html{scroll-padding-top:0}
 /* mozaïek Bewoond */
 .o-mz{margin:calc(var(--g) / 2);padding:0;overflow:hidden;background:var(--paper)}
 .o-mz img{display:block;width:100%;height:100%;object-fit:cover}
-.o-mz-t{padding:calc(var(--q) * .1) calc(var(--q) * .1)}
+.o-mz-t{padding:calc(var(--q) * .1) calc(var(--q) * .1);background:transparent}
 .o-mz-t .o-wd{position:static;margin:0 0 calc(var(--q) * .06)}
 .o-mz-lijst{font-size:max(10px,calc(var(--q) * .06));letter-spacing:.06em;text-transform:uppercase;line-height:1.5;margin:0}
 .o-mz-tag{position:absolute;left:0;bottom:0;background:var(--paper);padding:3px 6px;font-size:max(9px,calc(var(--q) * .055));text-transform:uppercase;letter-spacing:.04em}
