@@ -449,3 +449,5 @@ html{scroll-padding-top:0}
 /* koppen onder de rasterlijn */
 .o-wd{position:static !important;margin:0 0 calc(var(--q) * .06) !important}
 .o-kolom-t{position:absolute;left:0;width:100%;height:calc(var(--q) - 1px);margin:0;padding:calc(var(--q) * .1) calc(var(--q) * .06);box-sizing:border-box;border-top:1px solid rgba(11,11,11,.07);font-size:max(10px,calc(var(--q) * .06));letter-spacing:.06em;text-transform:uppercase;background:var(--paper)}  /* leeg vak met tekst tussen de foto's */
+.o-kruisvak>*{transition:transform .8s cubic-bezier(.22,.7,.2,1)}
+.o-kruisvak.o-klein>*{transform:scale(.956);transform-origin:50% 50%}   /* 3 vakken / (1961 van 2500 × 4 vakken) */

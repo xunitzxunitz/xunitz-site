@@ -7,7 +7,7 @@
 <title>XUNITZ — Compact modulair wonen</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=Instrument+Sans:wght@400;500;700&display=swap">
 <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("intro")</script>
-<link rel="stylesheet" href="css/style.css?v=20261202-1705">
+<link rel="stylesheet" href="css/style.css?v=20261202-1710">
 </head>
 <body>
 <main>
@@ -410,11 +410,12 @@ if(/[?&]raster\b/.test(location.search))document.documentElement.classList.add('
     var klaar=weg>=1,zet=[klaar,klaar&&p>=.30,klaar&&n>0,klaar&&n>=4];  /* Referentiewoning: als de woning compleet is */  /* Ontworpen: kruis · Gebouwd: kern · Bewoond: inrichting */
     var ph=Math.max(0,t-t0-lengte),zetL=4*q+.35*innerHeight;           /* scène Bewoond: foto's schuiven op, met een rustpunt per foto */
     var NF=fotos.length,kk=Math.min(NF,Math.floor(ph/zetL)),r=ph-kk*zetL;   /* foto's met telkens één tekstvak ertussen: eerste stap 3 vakken, daarna 4 */
-    var S=kk>=NF?3*q+4*q*(NF-1):(kk===0?Math.min(r,3*q):3*q+4*q*(kk-1)+Math.min(r,4*q));
+    var S=kk>=NF?3.5*q+4*q*(NF-1):(kk===0?Math.min(r,3.5*q):3.5*q+4*q*(kk-1)+Math.min(r,4*q));   /* foto stopt gecentreerd in de 4 rijen */
     fotoIn=ph>0;
     if(kin)kin.style.transform='translateY('+(-S).toFixed(1)+'px)';
     t3.style.transform=S>0?'translateY('+(-S).toFixed(1)+'px)':'';t3.style.clipPath=S>0?'inset('+S.toFixed(1)+'px 0 0 0)':'';   /* teksten schuiven als blok mee en verdwijnen bij het menu */
-    var bi=S<1.5*q?-1:Math.min(fotos.length-1,Math.round((S-3*q)/(4*q)));
+    var bi=S<1.5*q?-1:Math.min(fotos.length-1,Math.round((S-3.5*q)/(4*q)));
+    v.classList.toggle('o-klein',S>0);                                  /* plattegrond even hoog als de foto (kruis zonder uitbouw = 3 vakken), in het hart van de 4 rijen */
     var mod=bi>=0?fotos[bi].getAttribute('data-mod'):'';
     modR.forEach(function(r){r.classList.toggle('aan',r.getAttribute('data-mod')===mod)});
     if(bij)bij.textContent=bi>=0?fotos[bi].getAttribute('data-bij'):'';
