@@ -411,10 +411,9 @@ html{scroll-padding-top:0}
 .o-rail-b{opacity:clamp(0,calc(var(--rw,0) * 2 - 1),1)}
 
 /* scène 03 Bewoond: foto van 4 × 3 vakken op het raster; schuift van onderen in beeld en duwt de plattegrond omhoog */
-.o-foto-r{position:absolute;left:0;right:0;top:calc(var(--q) * .5);grid-template-rows:repeat(3,var(--q));z-index:4;pointer-events:none;visibility:hidden}
+.o-foto-r{grid-template-rows:repeat(3,var(--q))}  /* vast, in de normale stroom onder de plattegrond */
 .o-foto{grid-column:1 / 5;grid-row:1 / 4;margin:1px 0 0 1px;padding:0;overflow:hidden;background:var(--paper)}
 .o-foto img{display:block;width:100%;height:100%;object-fit:cover}
 .o-stap.o-bij-foto{transform:translateY(calc((3 - var(--rijen,4)) * var(--q)))}  /* tekst eindigt gelijk met de onderkant van de foto */
 @media (prefers-reduced-motion:reduce),(max-width:899px),(max-aspect-ratio:1/1){
-  .o-foto-r{position:static;visibility:visible;transform:none !important}
 }

@@ -7,7 +7,7 @@
 <title>XUNITZ — Compact modulair wonen</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=Instrument+Sans:wght@400;500;700&display=swap">
 <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("intro")</script>
-<link rel="stylesheet" href="css/style.css?v=20261202-1450">
+<link rel="stylesheet" href="css/style.css?v=20261202-1500">
 </head>
 <body>
 <main>
@@ -51,10 +51,6 @@
     <svg class="o-pl-vlak" viewBox="0 0 2500 2500" aria-hidden="true"><path d="M886 268H1609V889H2235V1607H1609V2229H886V1607H262V889H886Z"/></svg>
   </div>
 </div>
-<!-- scène 03 Bewoond: de foto schuift van onderen in beeld en duwt de plattegrond omhoog -->
-<div class="o-r o-foto-r">
-  <figure class="o-p o-foto"><img src="img/interieur/keuken-schuin.jpg" alt="Keuken van de referentiewoning: rvs kookeiland voor een spiegelwand, rechts een kastenwand van notenhout met doorkijk naar de slaapplek" loading="lazy" decoding="async"></figure>
-</div>
 <div class="o-r o-rij4">
   <div class="o-p o-t3">
     <div class="o-stap"><h2 class="o-wd">Ontworpen.</h2><p class="o-tx">Dagelijkse woonfuncties bepalen de indeling en geven richting aan de architectuur. Interieur, architectuur en techniek vormen één samenhangend ontwerp: een modulair woonsysteem van compacte, gestandaardiseerde bouwstenen.</p></div>
@@ -63,6 +59,10 @@
   </div>
 </div>
 </div>
+</div>
+<!-- scène 03 Bewoond: foto als vast element direct onder de plattegrond (4 × 3 vakken) -->
+<div class="o-r o-foto-r">
+  <figure class="o-p o-foto"><img src="img/interieur/keuken-schuin.jpg" alt="Keuken van de referentiewoning: rvs kookeiland voor een spiegelwand, rechts een kastenwand van notenhout met doorkijk naar de slaapplek" loading="lazy" decoding="async"></figure>
 </div>
 <!-- sectie 2b: zelfde raster 7 × 7, vakken grijs gevuld -->
 <div class="o-r o-leeg o-vol" aria-hidden="true"><i class="o-p o-grijs"></i><i class="o-p o-grijs"></i><i class="o-p o-grijs"></i><i class="o-p o-grijs"></i><i class="o-p o-grijs"></i><i class="o-p o-grijs"></i><i class="o-p o-grijs"></i><i class="o-p o-grijs"></i><i class="o-p o-grijs"></i><i class="o-p o-grijs"></i><i class="o-p o-grijs"></i><i class="o-p o-grijs"></i><i class="o-p o-grijs"></i><i class="o-p o-grijs"></i><i class="o-p o-grijs"></i><i class="o-p o-grijs"></i><i class="o-p o-grijs"></i><i class="o-p o-grijs"></i><i class="o-p o-grijs"></i><i class="o-p o-grijs"></i><i class="o-p o-grijs"></i><i class="o-p o-grijs"></i><i class="o-p o-grijs"></i><i class="o-p o-grijs"></i><i class="o-p o-grijs"></i><i class="o-p o-grijs"></i><i class="o-p o-grijs"></i><i class="o-p o-grijs"></i><i class="o-p o-grijs"></i><i class="o-p o-grijs"></i><i class="o-p o-grijs"></i><i class="o-p o-grijs"></i><i class="o-p o-grijs"></i><i class="o-p o-grijs"></i><i class="o-p o-grijs"></i><i class="o-p o-grijs"></i><i class="o-p o-grijs"></i><i class="o-p o-grijs"></i><i class="o-p o-grijs"></i><i class="o-p o-grijs"></i><i class="o-p o-grijs"></i><i class="o-p o-grijs"></i><i class="o-p o-grijs"></i><i class="o-p o-grijs"></i><i class="o-p o-grijs"></i><i class="o-p o-grijs"></i><i class="o-p o-grijs"></i><i class="o-p o-grijs"></i><i class="o-p o-grijs"></i></div>
@@ -305,7 +305,7 @@ if(/[?&]raster\b/.test(location.search))document.documentElement.classList.add('
   var stage=duo.querySelector('.o-stage'),over=duo.querySelector('.o-over'),v=duo.querySelector('.o-kruisvak'),hint=document.querySelector('.o-hint-t');
   var muren=v.querySelector('.o-pl-muren'),vlak=v.querySelector('.o-pl-vlak'),kern=v.querySelector('.o-pl-kern');
   var inr=['werken','slapen','wonen','buiten'].map(function(n){return v.querySelector('.o-pl-'+n)});
-  var fotoR=duo.querySelector('.o-foto-r'),regels=duo.querySelectorAll('.o-stap'),model=duo.querySelector('.o-model'),t3=duo.querySelector('.o-t3');
+  regels=duo.querySelectorAll('.o-stap'),model=duo.querySelector('.o-model'),t3=duo.querySelector('.o-t3');
   var gevels=[].slice.call(duo.querySelectorAll('.o-gevels,.o-strip')),rail=document.querySelector('.o-links');
   var stil=matchMedia('(prefers-reduced-motion: reduce)'),smal=matchMedia('(max-width:899px),(max-aspect-ratio:1/1)');
   var seg=function(p,a,b){return Math.min(1,Math.max(0,(p-a)/(b-a)))};
@@ -379,11 +379,11 @@ if(/[?&]raster\b/.test(location.search))document.documentElement.classList.add('
     var rijen=Math.min(4,Math.floor((vh-.5*q)/q+.001));                 /* tekst eindigt op de laagste zichtbare rasterlijn */
     duo.style.setProperty('--rijen',rijen);
     stage.style.top=top.toFixed(1)+'px';stage.style.height=(vh-top).toFixed(1)+'px';
-    duo.style.height=((Math.round((vh-top+3*q+1.5*vh+vh)/q-.5)+.5)*q).toFixed(1)+'px';   /* + één schermhoogte voor de foto */   /* (n + ½) vakken: de grijze rijen eronder beginnen op een rasterlijn */
+    duo.style.height=((Math.round((vh-top+3*q+1.5*vh)/q-.5)+.5)*q).toFixed(1)+'px';   /* (n + ½) vakken: de grijze rijen eronder beginnen op een rasterlijn */
   }
   function stap(){
     if(stil.matches||smal.matches){[].forEach.call(regels,function(r){r.classList.add('aan')});if(model)model.classList.add('aan');over.style.transform='';v.style.backgroundColor='';t3.style.opacity='';if(hint)hint.style.opacity='';
-      gevels.forEach(function(el){el.style.opacity='';el.style.visibility=''});stand(true,true,4);eetKop(true);fotoR.style.transform='';fotoR.style.visibility='';over.style.clipPath=over.style.webkitClipPath='';absorbeer(0,0,true);t3.style.setProperty('--zicht',3);if(rail)rail.style.setProperty('--rw','0');return}
+      gevels.forEach(function(el){el.style.opacity='';el.style.visibility=''});stand(true,true,4);eetKop(true);absorbeer(0,0,true);t3.style.setProperty('--zicht',3);if(rail)rail.style.setProperty('--rw','0');return}
     var q=parseFloat(getComputedStyle(over).gridAutoRows)||over.offsetHeight/4;
     var t=-duo.getBoundingClientRect().top;
     var start=-(parseFloat(getComputedStyle(stage).top)||0);           /* vanaf hier staat het beeld (raster) vast */
@@ -399,14 +399,9 @@ if(/[?&]raster\b/.test(location.search))document.documentElement.classList.add('
     var staat=schuif<=.5;                                         /* het kruis staat stil */
     v.style.backgroundColor=staat?'var(--paper)':'transparent'; eetKop(false);   /* daarna dekt het vak de rest van de kop af, zonder vervagen */     /* tijdens het schuiven gaat alleen het zwarte kruis over de tekst */
     absorbeer(schuif,q,false);
-    var vh=stage.offsetHeight,lengte=Math.max(1,duo.offsetHeight-stage.offsetHeight-3*q-vh);
-    var u=t-t0-lengte;                                                  /* scène Bewoond: foto komt van onderen (vanaf de onderrand van het scherm) */
-    var fotoTop=Math.max(.5*q,vh-Math.max(0,u)*1.15);                  /* eindigt op de eerste rasterlijn onder de menurij */
-    var duw=0;                                                          /* de plattegrond blijft staan; de foto schuift eroverheen */
-    fotoR.style.transform='translateY('+(fotoTop-.5*q).toFixed(1)+'px)';fotoR.style.visibility=u>0?'visible':'hidden';
-    over.style.transform='translateY('+(schuif+duw).toFixed(1)+'px)';
-    over.style.clipPath=over.style.webkitClipPath=duw<0?'inset('+(-duw).toFixed(1)+'px 0 0 0)':'';   /* de plattegrond verdwijnt onder de menurij, niet eroverheen */
-    var fotoIn=u>0&&fotoTop<4.5*q;
+    var lengte=Math.max(1,duo.offsetHeight-stage.offsetHeight-3*q);
+    over.style.transform='translateY('+schuif.toFixed(1)+'px)';
+    var fotoIn=false;
     var p=Math.min(1,Math.max(0,(t-t0)/lengte));
     var muur=p>=.12,n=drempels.filter(function(d){return p>=d}).length;
     stand(muur,p>=.30,n);
