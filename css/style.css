@@ -428,3 +428,7 @@ html{scroll-padding-top:0}
 .o-mz-tag{position:absolute;left:0;bottom:0;background:var(--paper);padding:3px 6px;font-size:max(9px,calc(var(--q) * .055));text-transform:uppercase;letter-spacing:.04em}
 .o-mz-wacht{opacity:0;transform:translateY(calc(var(--q) * .12));transition:opacity 1.1s ease,transform 1.1s cubic-bezier(.22,.7,.2,1)}
 .o-mz-wacht.o-mz-aan{opacity:1;transform:none}
+/* tekstvakken met kleur; voorlopige kleuren, definitief later */
+.o-mozaiek{--mz-k1:#e8c3b6;--mz-k2:#c9e2d3;--mz-k3:#d8b48a;--mz-k4:#c8c2dc}
+.o-mz-t{display:flex;align-items:flex-end;padding:calc(var(--q) * .1)}
+.o-mz-k1{background:var(--mz-k1)}.o-mz-k2{background:var(--mz-k2)}.o-mz-k3{background:var(--mz-k3)}.o-mz-k4{background:var(--mz-k4)}
