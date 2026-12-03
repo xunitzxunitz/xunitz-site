@@ -460,8 +460,8 @@ html{scroll-padding-top:0}
 .o-buiten-f img{display:block;width:100%;height:100%;object-fit:cover}
 /* ruimten in de kleuren van het sauswerk (XUNITZ-Schilderwerk 22-06-2025) */
 .o-stage{--k-kern:#ffdd69;--k-keuken:#ffcdcb;--k-slapen:#bee0b0;--k-wonen:#b78da1;--k-studio:#00bac1}
-.o-pl-mod rect[data-mod="kern"]{fill:var(--k-kern)}.o-pl-mod rect[data-mod="keuken"]{fill:var(--k-keuken)}.o-pl-mod rect[data-mod="slapen"]{fill:var(--k-slapen)}.o-pl-mod rect[data-mod="wonen"]{fill:var(--k-wonen)}.o-pl-mod rect[data-mod="studio"]{fill:var(--k-studio)}
-.o-pl-mod rect.aan{opacity:.75}
+.o-pl-mod rect[data-mod="kern"]{fill:var(--kz-kern)}.o-pl-mod rect[data-mod="keuken"]{fill:var(--kz-keuken)}.o-pl-mod rect[data-mod="slapen"]{fill:var(--kz-slapen)}.o-pl-mod rect[data-mod="wonen"]{fill:var(--kz-wonen)}.o-pl-mod rect[data-mod="studio"]{fill:var(--kz-studio)}  /* pasteltinten van het rechtervlak zijn leidend */
+.o-pl-mod rect.aan{opacity:1}
 .o-pl-lab{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;transition:opacity .5s ease}
 .o-pl-lab.aan{opacity:1}
 .o-pl-lab text{fill:#f4f2ec;font-family:inherit;font-size:40px;letter-spacing:.04em;text-anchor:middle;dominant-baseline:middle}
