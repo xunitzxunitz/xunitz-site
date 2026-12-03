@@ -230,7 +230,7 @@ html{scroll-padding-top:0}
    zodat afrondingen niet kunnen verschuiven en er nooit twee lijnen
    naast elkaar ontstaan. Elke lijn wordt maar één keer getekend.
    ========================================================= */
-.o-raster{--l:rgba(11,11,11,.07);position:absolute;inset:0;z-index:-1;pointer-events:none;
+.o-raster{--l:rgba(11,11,11,.13);position:absolute;inset:0;z-index:-1;pointer-events:none;
   background-image:
     /* 1 verticaal, elk vak */
     repeating-linear-gradient(to right,var(--l) 0 1px,transparent 1px var(--q)),
@@ -339,7 +339,7 @@ html{scroll-padding-top:0}
 .o-rij4{top:calc(var(--q) * .5);z-index:2;pointer-events:none}
 .o-t3{grid-column:5 / 8;grid-row:1 / 5;margin:1px 0 0 1px;background:var(--paper);opacity:0} /* vlak van 3 × 4 rechts van het kruis */
 /* vlak van 3 × 4: alleen de verticale rasterlijnen lopen door; de woorden staan er subtiel tegenaan, onderin uitgelijnd */
-.o-t3{padding:0;background-image:repeating-linear-gradient(to right,transparent 0 calc(var(--q) / 2 - 1px),rgba(11,11,11,.07) calc(var(--q) / 2 - 1px) calc(var(--q) / 2))} /* dezelfde halve vakken als de menurij */
+.o-t3{padding:0;background-image:repeating-linear-gradient(to right,transparent 0 calc(var(--q) / 2 - 1px),rgba(11,11,11,.13) calc(var(--q) / 2 - 1px) calc(var(--q) / 2))} /* dezelfde halve vakken als de menurij */
 .o-woorden{position:absolute;left:0;top:0;width:100%;height:calc(var(--q) * var(--rijen,4) - 1px);margin:0;font-weight:400;font-size:calc(var(--q) * .14);letter-spacing:.02em;line-height:1}
 .o-woorden span{position:absolute;bottom:calc(var(--q) * .06);writing-mode:vertical-rl;opacity:0;transform:translateY(.25em);transition:opacity .5s,transform .5s}
 .o-woorden span:nth-child(1){left:calc(var(--q) * .06)}
@@ -377,7 +377,7 @@ html{scroll-padding-top:0}
 .o-stap{
   position:relative;
   display:block;
-  border-top:1px solid rgba(11,11,11,.07);                 /* de kop staat boven de lijn, de tekst eronder; zelfde kleur als de rasterlijnen */
+  border-top:1px solid rgba(11,11,11,.13);                 /* de kop staat boven de lijn, de tekst eronder; zelfde kleur als de rasterlijnen */
   padding:calc(var(--q) * .08) calc(var(--q) * .1) 0 calc(var(--q) * .06);
   min-width:0;
   opacity:0;
@@ -400,7 +400,7 @@ html{scroll-padding-top:0}
   .o-t3{display:block;height:auto;align-self:auto}
   .o-stap{opacity:1;transform:none !important;transition:none;min-height:0;padding-bottom:1.2em;grid-template-columns:minmax(6.5em,28%) minmax(0,1fr);gap:0 1em}
   .o-wd{font-size:clamp(13px,3.4vw,18px);position:static;margin:0 0 .5em;white-space:normal}
-  .o-stap{border-top:0;border-bottom:1px solid rgba(11,11,11,.07)}
+  .o-stap{border-top:0;border-bottom:1px solid rgba(11,11,11,.13)}
   .o-tx{font-size:clamp(13px,3.2vw,16px)}
 }
 
@@ -448,7 +448,7 @@ html{scroll-padding-top:0}
 .o-onder-l{grid-column:1 / 5}.o-onder-r{grid-column:5 / 8}
 /* koppen onder de rasterlijn */
 .o-wd{position:static !important;margin:0 0 calc(var(--q) * .06) !important}
-.o-kolom-t{position:absolute;left:0;width:100%;height:calc(var(--q) * .5 - 1px);transition:opacity .4s;margin:0;padding:calc(var(--q) * .1) calc(var(--q) * .06);box-sizing:border-box;border-top:1px solid rgba(11,11,11,.07);font-size:max(10px,calc(var(--q) * .06));letter-spacing:.06em;text-transform:uppercase;background:var(--paper)}  /* leeg vak met tekst tussen de foto's */
+.o-kolom-t{position:absolute;left:0;width:100%;height:calc(var(--q) * .5 - 1px);transition:opacity .4s;margin:0;padding:calc(var(--q) * .1) calc(var(--q) * .06);box-sizing:border-box;border-top:1px solid rgba(11,11,11,.13);font-size:max(10px,calc(var(--q) * .06));letter-spacing:.06em;text-transform:uppercase;background:var(--paper)}  /* leeg vak met tekst tussen de foto's */
 /* rechtervlak (3 vakken breed) grijs: tekstvak en het vlak eronder */
 .o-t3,.o-onder-r,.o-kolom-t{background-color:var(--vlak-grijs) !important}
 .o-stage{--vlak-grijs:#d6d8d8}  /* rechtervlak lichtgrijs, vanaf het begin */
