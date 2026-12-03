@@ -7,7 +7,7 @@
 <title>XUNITZ — Compact modulair wonen</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=Instrument+Sans:wght@400;500;700&display=swap">
 <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("intro")</script>
-<link rel="stylesheet" href="css/style.css?v=20261204-0045">
+<link rel="stylesheet" href="css/style.css?v=20261204-0050">
 </head>
 <body>
 <main>
@@ -434,6 +434,8 @@ if(/[?&]raster\b/.test(location.search))document.documentElement.classList.add('
     [].forEach.call(regels,function(r,i){r.classList.toggle('aan',zet[i])});
     t3.classList.toggle('o-af',zet.every(Boolean));
     t3.style.setProperty('--op',0);                  /* met vier blokken schuift de stapel tot onder de menulijn */                      /* punten pas als alle teksten er staan */
+    if(fotoIn)t3.style.setProperty('background-color','var(--vlak-grijs)','important');else t3.style.removeProperty('background-color');
+    var gr=duo.querySelector('.o-grijs-r');if(gr)gr.style.top=fotoIn?'calc(var(--q) * .5)':'';   /* bij de foto's weer een doorlopend vlak boven de foto */   /* bij de foto's sluit het grijze vlak weer aan */
     t3.style.setProperty('--zicht',zet.filter(Boolean).length+(4-Math.max(1,Math.min(4,Math.floor((innerHeight-stage.getBoundingClientRect().top-.5*q+2)/q)))));   /* nieuwste blok onderaan in beeld, eerdere schuiven omhoog; aantal zichtbare blokken: het nieuwste staat onderaan, de eerdere schuiven een rij omhoog */
     if(gvl){var zz=4,gs=Math.max(0,zz-1)*q+(fotoIn?S:0);   /* gevels blijven staan en schuiven met de tekstkolom omhoog */
       gvl.style.transition=fotoIn?'none':'transform .8s cubic-bezier(.22,.7,.2,1),clip-path .8s cubic-bezier(.22,.7,.2,1)';
