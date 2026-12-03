@@ -7,7 +7,7 @@
 <title>XUNITZ — Compact modulair wonen</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=Instrument+Sans:wght@400;500;700&display=swap">
 <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("intro")</script>
-<link rel="stylesheet" href="css/style.css?v=20261204-0020">
+<link rel="stylesheet" href="css/style.css?v=20261204-0025">
 </head>
 <body>
 <main>
@@ -387,7 +387,7 @@ if(/[?&]raster\b/.test(location.search))document.documentElement.classList.add('
   v.addEventListener('click',function(){if(!kl.doel)return;var t=scrollY-kl.top,d=kl.doel.filter(function(x){return x>t+5})[0];if(d!=null)scrollTo({top:kl.top+d,behavior:'smooth'})});   /* klik op het kruis = naar de volgende scène, net als scrollen */
   function stap(){
     if(stil.matches||smal.matches){[].forEach.call(regels,function(r){r.classList.add('aan')});if(model)model.classList.add('aan');over.style.transform='';over.style.opacity='';v.style.backgroundColor='';t3.style.opacity='';if(hint)hint.style.opacity='';
-      gevels.forEach(function(el){el.style.opacity='';el.style.visibility=''});if(gvl){gvl.style.transform=gvl.style.clipPath=''}stand(true,true,4);eetKop(true);absorbeer(0,0,true);t3.style.setProperty('--zicht',3);t3.classList.add('o-af');if(rail)rail.style.setProperty('--rw','0');return}
+      gevels.forEach(function(el){el.style.opacity='';el.style.visibility=''});if(gvl){gvl.style.transform=gvl.style.clipPath=''}stand(true,true,4);eetKop(true);absorbeer(0,0,true);t3.style.setProperty('--zicht',4);t3.classList.add('o-af');if(rail)rail.style.setProperty('--rw','0');return}
     var q=parseFloat(getComputedStyle(over).gridAutoRows)||over.offsetHeight/4;
     var t=-duo.getBoundingClientRect().top;
     var start=-(parseFloat(getComputedStyle(stage).top)||0);           /* vanaf hier staat het beeld (raster) vast */
@@ -434,7 +434,7 @@ if(/[?&]raster\b/.test(location.search))document.documentElement.classList.add('
     [].forEach.call(regels,function(r,i){r.classList.toggle('aan',zet[i])});
     t3.classList.toggle('o-af',zet.every(Boolean));
     t3.style.setProperty('--op',0);                  /* met vier blokken schuift de stapel tot onder de menulijn */                      /* punten pas als alle teksten er staan */
-    t3.style.setProperty('--zicht',3);   /* aantal zichtbare blokken: het nieuwste staat onderaan, de eerdere schuiven een rij omhoog */
+    t3.style.setProperty('--zicht',4);   /* aantal zichtbare blokken: het nieuwste staat onderaan, de eerdere schuiven een rij omhoog */
     if(gvl){var zz=4,gs=Math.max(0,zz-1)*q+(fotoIn?S:0);   /* gevels blijven staan en schuiven met de tekstkolom omhoog */
       gvl.style.transition=fotoIn?'none':'transform .8s cubic-bezier(.22,.7,.2,1),clip-path .8s cubic-bezier(.22,.7,.2,1)';
       gvl.style.transform=gs>0?'translateY('+(-gs).toFixed(1)+'px)':'';gvl.style.clipPath=gs>0?'inset('+gs.toFixed(1)+'px 0 0 0)':''}
