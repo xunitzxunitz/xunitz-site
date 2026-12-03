@@ -467,6 +467,6 @@ html{scroll-padding-top:0}
 .o-pl-lab text{fill:#f4f2ec;font-family:inherit;font-size:40px;letter-spacing:.04em;text-anchor:middle;dominant-baseline:middle}
 @media (prefers-reduced-motion:reduce),(max-width:899px),(max-aspect-ratio:1/1){.o-pl-lab{display:none}}
 .o-grijs-r i,.o-kolom-t,.o-onder-r,.o-t3{transition:background-color .9s ease}
-.o-stage{--kz-kern:#f1e3b6;--kz-keuken:#f1ddd9;--kz-slapen:#dfe6d6;--kz-wonen:#e3d9dc;--kz-studio:#c9e2e0}  /* even lichte tinten van het sauswerk */
+.o-stage{--kz-kern:#f1e3b6;--kz-keuken:#f1ddd9;--kz-slapen:#dfe6d6;--kz-wonen:#e3d9dc;--kz-studio:#b9dbe6}  /* even lichte tinten van het sauswerk */
 .o-t3 .o-wd::after{content:"";}
 .o-t3.o-af .o-wd::after{content:"."}
