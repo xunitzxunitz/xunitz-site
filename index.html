@@ -7,7 +7,7 @@
 <title>XUNITZ — Compact modulair wonen</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=Instrument+Sans:wght@400;500;700&display=swap">
 <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("intro")</script>
-<link rel="stylesheet" href="css/style.css?v=20261203-1420">
+<link rel="stylesheet" href="css/style.css?v=20261203-1425">
 </head>
 <body>
 <main>
@@ -53,7 +53,7 @@
   </div>
 </div>
 <!-- scène 03 Bewoond: rechts een kolom foto's (3 × 3) die van onderen omhoog schuift; de teksten schuiven als blok mee en verdwijnen onder het menu -->
-<div class="o-r o-kolom" aria-label="Interieur van de referentiewoning"><div class="o-kolom-in"><img style="top:calc(var(--q) * 4.5 + 1px)" src="img/interieur/keuken.jpg" alt="Keuken met rvs kookeiland" data-mod="keuken" data-bij="Keuken" decoding="async"><p class="o-kolom-t mono" style="top:calc(var(--q) * 7.5 + 1px)">Keuken</p><img style="top:calc(var(--q) * 8.5 + 1px)" src="img/interieur/kastwand.jpg" alt="Kastwand van notenhout met doorkijk naar de slaapplek" data-mod="slapen" data-bij="Slaapkamer · kastwand met doorkijk" decoding="async"><p class="o-kolom-t mono" style="top:calc(var(--q) * 11.5 + 1px)">Slaapkamer · kastwand met doorkijk</p><img style="top:calc(var(--q) * 12.5 + 1px)" src="img/interieur/studio.jpg" alt="Studio met zitbank in het raam en zicht op het land" data-mod="wonen" data-bij="Woonkamer" decoding="async"><p class="o-kolom-t mono" style="top:calc(var(--q) * 15.5 + 1px)">Woonkamer</p><img style="top:calc(var(--q) * 16.5 + 1px)" src="img/interieur/werkplek.jpg" alt="Werkplek met verstelbaar bureau" data-mod="studio" data-bij="Studio" decoding="async"><p class="o-kolom-t mono" style="top:calc(var(--q) * 19.5 + 1px)">Studio</p><img style="top:calc(var(--q) * 20.5 + 1px)" src="img/interieur/douche.jpg" alt="Badkamer met toilet en douche" data-mod="kern" data-bij="Technische kern · badkamer" decoding="async"></div></div>
+<div class="o-r o-kolom" aria-label="Interieur van de referentiewoning"><div class="o-kolom-in"><img style="top:calc(var(--q) * 4.5 + 1px)" src="img/interieur/keuken.jpg" alt="Keuken met rvs kookeiland" data-mod="keuken" data-bij="Keuken" decoding="async"><p class="o-kolom-t mono" style="top:calc(var(--q) * 7.5 + 1px)">Keuken</p><img style="top:calc(var(--q) * 8.5 + 1px)" src="img/interieur/kastwand.jpg" alt="Kastwand van notenhout met doorkijk naar de slaapplek" data-mod="slapen" data-bij="Slaapkamer · kastwand met doorkijk" decoding="async"><p class="o-kolom-t mono" style="top:calc(var(--q) * 11.5 + 1px)">Slaapkamer · kastwand met doorkijk</p><img style="top:calc(var(--q) * 12.5 + 1px)" src="img/interieur/studio.jpg" alt="Studio met zitbank in het raam en zicht op het land" data-mod="wonen" data-bij="Woonkamer" decoding="async"><p class="o-kolom-t mono" style="top:calc(var(--q) * 15.5 + 1px)">Woonkamer</p><img style="top:calc(var(--q) * 16.5 + 1px)" src="img/interieur/werkplek.jpg" alt="Werkplek met verstelbaar bureau" data-mod="studio" data-bij="Studio" decoding="async"></div></div>
 <div class="o-r o-onder" aria-hidden="true"><i class="o-onder-l"></i><i class="o-onder-r"></i></div>
 <div class="o-r o-rij4">
   <div class="o-p o-t3">
@@ -383,7 +383,7 @@ if(/[?&]raster\b/.test(location.search))document.documentElement.classList.add('
     var rijen=Math.min(4,Math.floor((vh-.5*q)/q+.001));                 /* tekst eindigt op de laagste zichtbare rasterlijn */
     duo.style.setProperty('--rijen',rijen);
     stage.style.top=top.toFixed(1)+'px';stage.style.height=(vh-top).toFixed(1)+'px';
-    duo.style.height=(vh-top+Math.round((3*q+1.5*vh+(4*q+.35*vh)*5)/q)*q).toFixed(1)+'px';   /* + vijf fotostappen */
+    duo.style.height=(vh-top+Math.round((3*q+1.5*vh+(4*q+.35*vh)*4)/q)*q).toFixed(1)+'px';   /* + vijf fotostappen */
     var fr=document.querySelector('.o-buiten');if(fr)fr.style.marginTop=(4.5*q-(vh-top)).toFixed(1)+'px';   /* foto direct onder het vak van de plattegrond */   /* (n + ½) vakken: de grijze rijen eronder beginnen op een rasterlijn */
   }
   function stap(){
@@ -405,14 +405,14 @@ if(/[?&]raster\b/.test(location.search))document.documentElement.classList.add('
     if(kop)kop.style.visibility=staat?'hidden':'';                     /* kop is opgenomen: nergens meer zichtbaar, ook niet onder de plattegrond */                                         /* het kruis staat stil */
     v.style.backgroundColor=staat?'var(--paper)':'transparent'; eetKop(false);   /* daarna dekt het vak de rest van de kop af, zonder vervagen */     /* tijdens het schuiven gaat alleen het zwarte kruis over de tekst */
     absorbeer(schuif,q,false);
-    var lengte=Math.max(1,duo.offsetHeight-stage.offsetHeight-3*q-(4*q+.35*innerHeight)*5);
+    var lengte=Math.max(1,duo.offsetHeight-stage.offsetHeight-3*q-(4*q+.35*innerHeight)*4);
     over.style.transform='translateY('+schuif.toFixed(1)+'px)';
     var fotoIn=false;
     var p=Math.min(1,Math.max(0,(t-t0)/lengte));
     var muur=p>=.12,n=drempels.filter(function(d){return p>=d}).length;
     stand(muur,p>=.30,n);
     var lb=v.querySelector('.o-pl-lab');if(lb)lb.classList.toggle('aan',schuif<=.5&&!muur);   /* namen van de ruimten op het zwarte kruis */
-    var klaar=weg>=1,zet=[klaar,klaar&&muur,klaar&&p>=.30,klaar&&n>0];   /* Referentiewoning: kruis · Ontworpen: wanden · Gebouwd: kern · Bewoond: inrichting */  /* Referentiewoning: als de woning compleet is */  /* Ontworpen: kruis · Gebouwd: kern · Bewoond: inrichting */
+    var klaar=weg>=1,zet=[klaar,klaar,klaar,klaar];   /* de vier teksten verschijnen als één blok */   /* Referentiewoning: kruis · Ontworpen: wanden · Gebouwd: kern · Bewoond: inrichting */  /* Referentiewoning: als de woning compleet is */  /* Ontworpen: kruis · Gebouwd: kern · Bewoond: inrichting */
     var ph=Math.max(0,t-t0-lengte),zetL=4*q+.35*innerHeight;           /* scène Bewoond: foto's schuiven op, met een rustpunt per foto */
     var NF=fotos.length,kk=Math.min(NF,Math.floor(ph/zetL)),r=ph-kk*zetL;   /* foto's met telkens één tekstvak ertussen: eerste stap 3 vakken, daarna 4 */
     var S=Math.min(4*q*NF,kk*4*q+Math.min(r,4*q));   /* foto start onder de volledige onderste rij; stopt gecentreerd in de 4 rijen */   /* foto stopt gecentreerd in de 4 rijen */
