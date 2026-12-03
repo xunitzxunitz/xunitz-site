@@ -484,3 +484,4 @@ html{scroll-padding-top:0}
 .o-grijs-r{top:calc(var(--q) * 3.5)}  /* achter de gevels geen grijs; het grijs begint onder de gevels */
 .o-t3{background-color:transparent !important}               /* lege rij boven de teksten in achtergrondkleur */
 .o-t3 .o-stap{background-color:var(--vlak-grijs)}            /* alleen de tekstblokken grijs */
+.o-gevels{background:var(--paper)}   /* geen raster achter de gevelfoto's */
