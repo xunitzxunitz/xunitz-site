@@ -7,7 +7,7 @@
 <title>XUNITZ — Compact modulair wonen</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=Instrument+Sans:wght@400;500;700&display=swap">
 <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("intro")</script>
-<link rel="stylesheet" href="css/style.css?v=20261203-1405">
+<link rel="stylesheet" href="css/style.css?v=20261203-1410">
 </head>
 <body>
 <main>
@@ -57,9 +57,10 @@
 <div class="o-r o-onder" aria-hidden="true"><i class="o-onder-l"></i><i class="o-onder-r"></i></div>
 <div class="o-r o-rij4">
   <div class="o-p o-t3">
-    <div class="o-stap"><h2 class="o-wd">Ontworpen.</h2><p class="o-tx">Dagelijkse woonfuncties bepalen de indeling en geven richting aan de architectuur. Interieur, architectuur en techniek vormen één samenhangend ontwerp: een modulair woonsysteem van compacte, gestandaardiseerde bouwstenen.</p></div>
-    <div class="o-stap"><h2 class="o-wd">Gebouwd.</h2><p class="o-tx">Vijf modules van circa 10 m² vormen samen de referentiewoning: circa 50 m² in kruisvorm. De kruisvorm is een van de configuraties die het systeem mogelijk maakt. De gerealiseerde woning vormt het fysieke vertrekpunt voor de verdere ontwikkeling van XUNITZ.</p></div>
-    <div class="o-stap"><h2 class="o-wd">Bewoond.</h2><p class="o-tx">De referentiewoning wordt sinds 2025 dagelijks bewoond. De kwaliteit van daglicht, zichtlijnen, ruimtelijke verbindingen en het geïntegreerde interieur wordt ervaren in het dagelijks gebruik. Deze praktijkervaring vormt de basis voor verdere verfijning van het woonsysteem.</p></div>
+    <div class="o-stap"><h2 class="o-wd">Referentiewoning</h2><p class="o-tx">Een gerealiseerde woning op basis van het XUNITZ-systeem. Ze laat zien hoe ontwerp, bouw en dagelijks gebruik samenkomen in één woning van vijf modules.</p></div>
+    <div class="o-stap"><h2 class="o-wd">Ontworpen</h2><p class="o-tx">Dagelijkse woonfuncties bepalen de indeling en geven richting aan de architectuur. Interieur, architectuur en techniek vormen één samenhangend ontwerp: een modulair woonsysteem van compacte, gestandaardiseerde bouwstenen.</p></div>
+    <div class="o-stap"><h2 class="o-wd">Gebouwd</h2><p class="o-tx">Vijf modules van circa 10 m² vormen samen de referentiewoning: circa 50 m² in kruisvorm. De kruisvorm is een van de configuraties die het systeem mogelijk maakt. De gerealiseerde woning vormt het fysieke vertrekpunt voor de verdere ontwikkeling van XUNITZ.</p></div>
+    <div class="o-stap"><h2 class="o-wd">Bewoond</h2><p class="o-tx">De referentiewoning wordt sinds 2025 dagelijks bewoond. De kwaliteit van daglicht, zichtlijnen, ruimtelijke verbindingen en het geïntegreerde interieur wordt ervaren in het dagelijks gebruik. Deze praktijkervaring vormt de basis voor verdere verfijning van het woonsysteem.</p></div>
   </div>
 </div>
 </div>
@@ -387,7 +388,7 @@ if(/[?&]raster\b/.test(location.search))document.documentElement.classList.add('
   }
   function stap(){
     if(stil.matches||smal.matches){[].forEach.call(regels,function(r){r.classList.add('aan')});if(model)model.classList.add('aan');over.style.transform='';v.style.backgroundColor='';t3.style.opacity='';if(hint)hint.style.opacity='';
-      gevels.forEach(function(el){el.style.opacity='';el.style.visibility=''});if(gvl){gvl.style.transform=gvl.style.clipPath=''}stand(true,true,4);eetKop(true);absorbeer(0,0,true);t3.style.setProperty('--zicht',3);if(rail)rail.style.setProperty('--rw','0');return}
+      gevels.forEach(function(el){el.style.opacity='';el.style.visibility=''});if(gvl){gvl.style.transform=gvl.style.clipPath=''}stand(true,true,4);eetKop(true);absorbeer(0,0,true);t3.style.setProperty('--zicht',4);t3.classList.add('o-af');if(rail)rail.style.setProperty('--rw','0');return}
     var q=parseFloat(getComputedStyle(over).gridAutoRows)||over.offsetHeight/4;
     var t=-duo.getBoundingClientRect().top;
     var start=-(parseFloat(getComputedStyle(stage).top)||0);           /* vanaf hier staat het beeld (raster) vast */
@@ -411,7 +412,7 @@ if(/[?&]raster\b/.test(location.search))document.documentElement.classList.add('
     var muur=p>=.12,n=drempels.filter(function(d){return p>=d}).length;
     stand(muur,p>=.30,n);
     var lb=v.querySelector('.o-pl-lab');if(lb)lb.classList.toggle('aan',schuif<=.5&&!muur);   /* namen van de ruimten op het zwarte kruis */
-    var klaar=weg>=1,zet=[klaar,klaar&&p>=.30,klaar&&n>0,klaar&&n>=4];  /* Referentiewoning: als de woning compleet is */  /* Ontworpen: kruis · Gebouwd: kern · Bewoond: inrichting */
+    var klaar=weg>=1,zet=[klaar,klaar&&muur,klaar&&p>=.30,klaar&&n>0];   /* Referentiewoning: kruis · Ontworpen: wanden · Gebouwd: kern · Bewoond: inrichting */  /* Referentiewoning: als de woning compleet is */  /* Ontworpen: kruis · Gebouwd: kern · Bewoond: inrichting */
     var ph=Math.max(0,t-t0-lengte),zetL=4*q+.35*innerHeight;           /* scène Bewoond: foto's schuiven op, met een rustpunt per foto */
     var NF=fotos.length,kk=Math.min(NF,Math.floor(ph/zetL)),r=ph-kk*zetL;   /* foto's met telkens één tekstvak ertussen: eerste stap 3 vakken, daarna 4 */
     var S=kk>=NF?3.5*q+4*q*(NF-1):(kk===0?Math.min(r,3.5*q):3.5*q+4*q*(kk-1)+Math.min(r,4*q));   /* foto stopt gecentreerd in de 4 rijen */
@@ -425,10 +426,11 @@ if(/[?&]raster\b/.test(location.search))document.documentElement.classList.add('
     stage.style.setProperty('--vlak-grijs',mod?'var(--kz-'+mod+')':'');   /* rechtervlak kleurt mee met de ruimte van de foto */
     modR.forEach(function(r){r.classList.toggle('aan',r.getAttribute('data-mod')===mod)});
     if(bij)bij.textContent=bi>=0?fotos[bi].getAttribute('data-bij'):'';
-    if(fotoIn){zet[0]=zet[1]=zet[2]=true}
+    if(fotoIn){zet[0]=zet[1]=zet[2]=zet[3]=true}
     [].forEach.call(regels,function(r,i){r.classList.toggle('aan',zet[i])});
-    t3.style.setProperty('--zicht',fotoIn?3:(zet[0]?1:0)+(zet[1]?1:0)+(zet[2]?1:0));   /* aantal zichtbare blokken: stuurt de verschuiving omhoog */
-    if(gvl){var zz=fotoIn?3:(zet[0]?1:0)+(zet[1]?1:0)+(zet[2]?1:0),gs=Math.max(0,zz-1)*q+(fotoIn?S:0);   /* gevels blijven staan en schuiven met de tekstkolom omhoog */
+    t3.classList.toggle('o-af',zet.every(Boolean));                      /* punten pas als alle teksten er staan */
+    t3.style.setProperty('--zicht',fotoIn?4:(zet[0]?1:0)+(zet[1]?1:0)+(zet[2]?1:0)+(zet[3]?1:0));   /* aantal zichtbare blokken: stuurt de verschuiving omhoog */
+    if(gvl){var zz=fotoIn?4:(zet[0]?1:0)+(zet[1]?1:0)+(zet[2]?1:0)+(zet[3]?1:0),gs=Math.max(0,zz-1)*q+(fotoIn?S:0);   /* gevels blijven staan en schuiven met de tekstkolom omhoog */
       gvl.style.transition=fotoIn?'none':'transform .8s cubic-bezier(.22,.7,.2,1),clip-path .8s cubic-bezier(.22,.7,.2,1)';
       gvl.style.transform=gs>0?'translateY('+(-gs).toFixed(1)+'px)':'';gvl.style.clipPath=gs>0?'inset('+gs.toFixed(1)+'px 0 0 0)':''}
     if(model)model.classList.toggle('aan',klaar&&n>=4);
