@@ -470,3 +470,4 @@ html{scroll-padding-top:0}
 .o-stage{--kz-kern:#f1e3b6;--kz-keuken:#f1ddd9;--kz-slapen:#dfe6d6;--kz-wonen:#e3d9dc;--kz-studio:#c9e2e0}  /* even lichte tinten van het sauswerk */
 .o-t3 .o-wd::after{content:"";}
 .o-t3.o-af .o-wd::after{content:"."}
+.o-kolom-bg{position:absolute;left:0;width:100%;top:calc(var(--q) * 4 + 1px);height:calc(var(--q) * 4);background:var(--kz-keuken)}  /* vlak onder de teksten al roze, voor de keukenfoto */
