@@ -470,3 +470,8 @@ html{scroll-padding-top:0}
 .o-stage{--kz-kern:#f1e3b6;--kz-keuken:#f1ddd9;--kz-slapen:#dfe6d6;--kz-wonen:#e3d9dc;--kz-studio:#b9dbe6}  /* even lichte tinten van het sauswerk */
 .o-t3 .o-wd::after{content:"";}
 .o-t3.o-af .o-wd::after{content:"."}
+
+/* scrollpijl: dun, in het grijze vlak onder de eerste tekst; beweegt rustig op en neer */
+.o-pijl{position:absolute;left:50%;bottom:calc(var(--q) * .05);width:calc(var(--q) * .17);height:calc(var(--q) * .34);margin-left:calc(var(--q) * -.085);color:var(--ink);pointer-events:none;z-index:2;animation:o-pijl 2.4s ease-in-out infinite}
+@keyframes o-pijl{0%,100%{transform:translateY(0)}50%{transform:translateY(calc(var(--q) * .06))}}
+@media (prefers-reduced-motion:reduce),(max-width:899px),(max-aspect-ratio:1/1){.o-pijl{display:none}}
