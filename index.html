@@ -7,7 +7,7 @@
 <title>XUNITZ — Compact modulair wonen</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=Instrument+Sans:wght@400;500;700&display=swap">
 <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("intro")</script>
-<link rel="stylesheet" href="css/style.css?v=20261203-1510bb">
+<link rel="stylesheet" href="css/style.css?v=20261203-1535">
 </head>
 <body>
 <main>
@@ -416,7 +416,7 @@ if(/[?&]raster\b/.test(location.search))document.documentElement.classList.add('
     var ph=Math.max(0,t-t0-lengte),zetL=4*q+.35*innerHeight;           /* scène Bewoond: foto's schuiven op, met een rustpunt per foto */
     var NF=fotos.length,kk=Math.min(NF,Math.floor(ph/zetL)),r=ph-kk*zetL;   /* foto's met telkens één tekstvak ertussen: eerste stap 3 vakken, daarna 4 */
     var S=Math.min(4*q+3.5*q*(NF-1),kk===0?Math.min(r,4*q):4*q+3.5*q*(kk-1)+Math.min(r,3.5*q));   /* volgende foto hangt een half vak onder de vorige; stopt telkens gecentreerd */
-    var ci=kk===0?-1:Math.min(NF-1,(r>0&&kk<NF)?kk:kk-1);               /* kleur en naam wisselen zodra de volgende foto gaat schuiven */
+    var ci=S<4*q-1?-1:Math.min(NF-1,Math.max(0,Math.ceil((S-4*q)/(3.5*q)-.001)));               /* kleur en naam wisselen zodra de volgende foto gaat schuiven */
     [].forEach.call(duo.querySelectorAll('.o-kolom-t'),function(t,i){t.style.opacity=i===ci?1:0});   /* foto stopt gecentreerd in de 4 rijen */
     fotoIn=ph>0;
     if(kin)kin.style.transform='translateY('+(-S).toFixed(1)+'px)';
