@@ -7,7 +7,7 @@
 <title>XUNITZ — Compact modulair wonen</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=Instrument+Sans:wght@400;500;700&display=swap">
 <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("intro")</script>
-<link rel="stylesheet" href="css/style.css?v=20261203-1945">
+<link rel="stylesheet" href="css/style.css?v=20261203-1955">
 </head>
 <body>
 <main>
@@ -27,7 +27,6 @@
   <a class="o-p o-menu o-m2" href="#indelingen"><span class="o-mv"><span class="mute">05</span> <b>Indelingen</b></span></a>
   <a class="o-p o-menu o-m3" href="#contact"><span class="o-mv"><span class="mute">07</span> <b>Contact</b></span></a>
   <section class="o-p o-t1">
-    <p class="o-hint mono o-in" style="--d:2.80s" aria-hidden="true"><span class="o-hint-t">Klik op een gevel →</span></p>
     <h1 class="o-kop"><span class="o-in" style="--d:0s">Bouw minder,</span><span class="o-in" style="--d:.15s">Maak meer</span><span class="o-in" style="--d:.30s">mogelijk.</span></h1>
     <div class="o-groot" id="o-groot" hidden><img alt=""><button class="o-sluit" type="button" aria-label="Foto sluiten">×</button></div>
   </section>
@@ -397,7 +396,7 @@ if(/[?&]raster\b/.test(location.search))document.documentElement.classList.add('
     if(hint)hint.style.opacity=(1-seg(t,.5*q,1.5*q)).toFixed(3);       /* klikhulp verdwijnt */
     var weg=seg(t,t0-q,t0);
     if(rail)rail.style.setProperty('--rw',weg.toFixed(3));                                             /* gevels en kop vloeien weg, tekst komt op */
-    gevels.forEach(function(el){el.style.opacity=(1-weg).toFixed(3);el.style.visibility=weg>=1?'hidden':''});
+    gevels.forEach(function(el){el.style.opacity='';el.style.visibility=weg>=1?'hidden':''});   /* gevels faden niet; het grijze tekstvlak schuift eroverheen */
     t3.style.opacity='1';                                               /* teksten staan er vanaf het begin, onder de gevels */
     var staat=schuif<=.5;
     if(kop)kop.style.visibility=staat?'hidden':'';                     /* kop is opgenomen: nergens meer zichtbaar, ook niet onder de plattegrond */                                         /* het kruis staat stil */
