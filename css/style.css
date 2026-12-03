@@ -477,3 +477,6 @@ html{scroll-padding-top:0}
 @media (prefers-reduced-motion:reduce),(max-width:899px),(max-aspect-ratio:1/1){.o-pijl{display:none}}
 .o-t3{position:relative}   /* de pijl staat in het tekstvlak, los van de blokken */
 .o-pijl{top:calc(var(--q) * .62);bottom:auto}
+/* klik op het kruis = verder; teksten komen op na het kruis */
+.o-kruisvak{pointer-events:auto}
+.o-t3{transition:opacity .6s ease}

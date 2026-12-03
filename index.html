@@ -7,7 +7,7 @@
 <title>XUNITZ — Compact modulair wonen</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=Instrument+Sans:wght@400;500;700&display=swap">
 <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("intro")</script>
-<link rel="stylesheet" href="css/style.css?v=20261203-2355">
+<link rel="stylesheet" href="css/style.css?v=20261204-0010">
 </head>
 <body>
 <main>
@@ -384,6 +384,8 @@ if(/[?&]raster\b/.test(location.search))document.documentElement.classList.add('
     duo.style.height=(vh-top+Math.round((3*q+1.5*vh+(4*q+.35*vh)*6)/q)*q).toFixed(1)+'px';   /* + vijf fotostappen */
     var fr=document.querySelector('.o-buiten');if(fr)fr.style.marginTop=(4.5*q-(vh-top)).toFixed(1)+'px';   /* foto direct onder het vak van de plattegrond */   /* (n + ½) vakken: de grijze rijen eronder beginnen op een rasterlijn */
   }
+  var kl={};
+  v.addEventListener('click',function(){if(kl.len)scrollTo({top:kl.top+kl.t0+.06*kl.len,behavior:'smooth'})});   /* klik op het kruis = verder */
   function stap(){
     if(stil.matches||smal.matches){[].forEach.call(regels,function(r){r.classList.add('aan')});if(model)model.classList.add('aan');over.style.transform='';over.style.opacity='';v.style.backgroundColor='';t3.style.opacity='';if(hint)hint.style.opacity='';
       gevels.forEach(function(el){el.style.opacity='';el.style.visibility=''});if(gvl){gvl.style.transform=gvl.style.clipPath=''}stand(true,true,4);eetKop(true);absorbeer(0,0,true);t3.style.setProperty('--zicht',4);t3.classList.add('o-af');if(rail)rail.style.setProperty('--rw','0');return}
@@ -399,8 +401,6 @@ if(/[?&]raster\b/.test(location.search))document.documentElement.classList.add('
     var pijl=document.querySelector('.o-pijl');if(pijl)pijl.style.opacity=(1-seg(t,.5*q,1.5*q)).toFixed(3);   /* scrollpijl verdwijnt zodra er gescrold wordt */
     var weg=seg(t,t0-q,t0);
     if(rail)rail.style.setProperty('--rw',weg.toFixed(3));                                             /* gevels en kop vloeien weg, tekst komt op */
-    gevels.forEach(function(el){el.style.opacity='';el.style.visibility=weg>=1?'hidden':''});   /* gevels faden niet; het grijze tekstvlak schuift eroverheen */
-    t3.style.opacity='1';                                               /* teksten staan er vanaf het begin, onder de gevels */
     var staat=schuif<=.5;
     if(kop)kop.style.visibility=staat?'hidden':'';                     /* kop is opgenomen: nergens meer zichtbaar, ook niet onder de plattegrond */                                         /* het kruis staat stil */
     v.style.backgroundColor=staat?'var(--paper)':'transparent'; eetKop(false);   /* daarna dekt het vak de rest van de kop af, zonder vervagen */     /* tijdens het schuiven gaat alleen het zwarte kruis over de tekst */
@@ -409,10 +409,13 @@ if(/[?&]raster\b/.test(location.search))document.documentElement.classList.add('
     over.style.transform='translateY('+schuif.toFixed(1)+'px)';
     var fotoIn=false;
     var p=Math.min(1,Math.max(0,(t-t0)/lengte));
+    var na=p>=.05;                                                       /* na het kruis: gevels weg, teksten op (scrollen of klik op het kruis) */
+    gevels.forEach(function(el){el.style.opacity='';el.style.visibility=na?'hidden':''});
+    kl.t0=t0;kl.len=lengte;kl.top=duo.getBoundingClientRect().top+scrollY;v.style.cursor=(staat&&!na)?'pointer':'';
     var muur=p>=.22,                                                     /* zwart kruis blijft staan tot de teksten er zijn */n=drempels.filter(function(d){return p>=d}).length;
     stand(muur,p>=.30,n);
     var lb=v.querySelector('.o-pl-lab');if(lb)lb.classList.toggle('aan',schuif<=.5&&!muur);   /* namen van de ruimten op het zwarte kruis */
-    var klaar=true,sc=schuif<3*q-2,zet=[sc,schuif<=.5,muur,n>0];   /* bij het openen geen tekst: alles komt op zodra er gescrold wordt */   /* Referentiewoning staat er al; de rest komt op zodra er gescrold wordt */   /* de vier teksten verschijnen als één blok */   /* Referentiewoning: kruis · Ontworpen: wanden · Gebouwd: kern · Bewoond: inrichting */  /* Referentiewoning: als de woning compleet is */  /* Ontworpen: kruis · Gebouwd: kern · Bewoond: inrichting */
+    var klaar=true,sc=schuif<3*q-2,zet=[na,na,na,na];   /* bij het openen geen tekst: alles komt op zodra er gescrold wordt */   /* Referentiewoning staat er al; de rest komt op zodra er gescrold wordt */   /* de vier teksten verschijnen als één blok */   /* Referentiewoning: kruis · Ontworpen: wanden · Gebouwd: kern · Bewoond: inrichting */  /* Referentiewoning: als de woning compleet is */  /* Ontworpen: kruis · Gebouwd: kern · Bewoond: inrichting */
     var ph=Math.max(0,t-t0-lengte),zetL=4*q+.35*innerHeight;           /* scène Bewoond: foto's schuiven op, met een rustpunt per foto */
     var NF=fotos.length,kk=Math.min(NF,Math.floor(ph/zetL)),r=ph-kk*zetL;   /* foto's met telkens één tekstvak ertussen: eerste stap 3 vakken, daarna 4 */
     var S=Math.min(4*q+3.5*q*(NF-1),kk===0?Math.min(r,4*q):4*q+3.5*q*(kk-1)+Math.min(r,3.5*q));   /* volgende foto hangt een half vak onder de vorige; stopt telkens gecentreerd */
@@ -421,7 +424,7 @@ if(/[?&]raster\b/.test(location.search))document.documentElement.classList.add('
     fotoIn=ph>0;
     if(kin)kin.style.transform='translateY('+(-S).toFixed(1)+'px)';
     if(kin)kin.style.visibility=(klaar&&n>=4)?'':'hidden';               /* de foto's verschijnen pas als de woning compleet is */
-    t3.style.transform='translateY('+(schuif-S).toFixed(1)+'px)';       /* teksten schuiven tegelijk met het kruis omhoog */t3.style.clipPath=S>0?'inset('+S.toFixed(1)+'px 0 0 0)':'';   /* teksten schuiven als blok mee en verdwijnen bij het menu */
+    t3.style.transform=S>0?'translateY('+(-S).toFixed(1)+'px)':'';t3.style.opacity=na?'1':'0';       /* teksten schuiven tegelijk met het kruis omhoog */t3.style.clipPath=S>0?'inset('+S.toFixed(1)+'px 0 0 0)':'';   /* teksten schuiven als blok mee en verdwijnen bij het menu */
     t3.style.opacity=S>0?(1-seg(S,3.1*q,3.9*q)).toFixed(3):t3.style.opacity;   /* tekst is weg zodra de eerste foto stilstaat */
     var bi=ci;
     var mod=bi>=0?fotos[bi].getAttribute('data-mod'):'';
@@ -432,7 +435,7 @@ if(/[?&]raster\b/.test(location.search))document.documentElement.classList.add('
     [].forEach.call(regels,function(r,i){r.classList.toggle('aan',zet[i])});
     t3.classList.toggle('o-af',zet.every(Boolean));
     t3.style.setProperty('--op',zet.every(Boolean)?1:0);                  /* met vier blokken schuift de stapel tot onder de menulijn */                      /* punten pas als alle teksten er staan */
-    t3.style.setProperty('--zicht',zet.filter(Boolean).length);   /* aantal zichtbare blokken: het nieuwste staat onderaan, de eerdere schuiven een rij omhoog */
+    t3.style.setProperty('--zicht',4);   /* aantal zichtbare blokken: het nieuwste staat onderaan, de eerdere schuiven een rij omhoog */
     if(gvl){var zz=4,gs=Math.max(0,zz-1)*q+(fotoIn?S:0);   /* gevels blijven staan en schuiven met de tekstkolom omhoog */
       gvl.style.transition=fotoIn?'none':'transform .8s cubic-bezier(.22,.7,.2,1),clip-path .8s cubic-bezier(.22,.7,.2,1)';
       gvl.style.transform=gs>0?'translateY('+(-gs).toFixed(1)+'px)':'';gvl.style.clipPath=gs>0?'inset('+gs.toFixed(1)+'px 0 0 0)':''}
