@@ -7,7 +7,7 @@
 <title>XUNITZ — Compact modulair wonen</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=Instrument+Sans:wght@400;500;700&display=swap">
 <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("intro")</script>
-<link rel="stylesheet" href="css/style.css?v=20261204-0040">
+<link rel="stylesheet" href="css/style.css?v=20261204-0045">
 </head>
 <body>
 <main>
@@ -414,7 +414,7 @@ if(/[?&]raster\b/.test(location.search))document.documentElement.classList.add('
     var muur=p>=.22,                                                     /* zwart kruis blijft staan tot de teksten er zijn */n=drempels.filter(function(d){return p>=d}).length;
     stand(muur,p>=.30,n);
     var lb=v.querySelector('.o-pl-lab');if(lb)lb.classList.toggle('aan',schuif<=.5&&!muur);   /* namen van de ruimten op het zwarte kruis */
-    var klaar=true,sc=schuif<3*q-2,zet=[na,na,na];   /* bij het openen geen tekst: alles komt op zodra er gescrold wordt */   /* Referentiewoning staat er al; de rest komt op zodra er gescrold wordt */   /* de vier teksten verschijnen als één blok */   /* Referentiewoning: kruis · Ontworpen: wanden · Gebouwd: kern · Bewoond: inrichting */  /* Referentiewoning: als de woning compleet is */  /* Ontworpen: kruis · Gebouwd: kern · Bewoond: inrichting */
+    var klaar=true,sc=schuif<3*q-2,zet=[na,na&&p>=.30,na&&n>0];   /* Ontworpen · Gebouwd bij de technische kern · Bewoond bij de inrichting */   /* bij het openen geen tekst: alles komt op zodra er gescrold wordt */   /* Referentiewoning staat er al; de rest komt op zodra er gescrold wordt */   /* de vier teksten verschijnen als één blok */   /* Referentiewoning: kruis · Ontworpen: wanden · Gebouwd: kern · Bewoond: inrichting */  /* Referentiewoning: als de woning compleet is */  /* Ontworpen: kruis · Gebouwd: kern · Bewoond: inrichting */
     var ph=Math.max(0,t-t0-lengte),zetL=4*q+.35*innerHeight;           /* scène Bewoond: foto's schuiven op, met een rustpunt per foto */
     var NF=fotos.length,kk=Math.min(NF,Math.floor(ph/zetL)),r=ph-kk*zetL;   /* foto's met telkens één tekstvak ertussen: eerste stap 3 vakken, daarna 4 */
     var S=Math.min(4*q+3.5*q*(NF-1),kk===0?Math.min(r,4*q):4*q+3.5*q*(kk-1)+Math.min(r,3.5*q));   /* volgende foto hangt een half vak onder de vorige; stopt telkens gecentreerd */
@@ -434,7 +434,7 @@ if(/[?&]raster\b/.test(location.search))document.documentElement.classList.add('
     [].forEach.call(regels,function(r,i){r.classList.toggle('aan',zet[i])});
     t3.classList.toggle('o-af',zet.every(Boolean));
     t3.style.setProperty('--op',0);                  /* met vier blokken schuift de stapel tot onder de menulijn */                      /* punten pas als alle teksten er staan */
-    t3.style.setProperty('--zicht',4);   /* aantal zichtbare blokken: het nieuwste staat onderaan, de eerdere schuiven een rij omhoog */
+    t3.style.setProperty('--zicht',zet.filter(Boolean).length+(4-Math.max(1,Math.min(4,Math.floor((innerHeight-stage.getBoundingClientRect().top-.5*q+2)/q)))));   /* nieuwste blok onderaan in beeld, eerdere schuiven omhoog; aantal zichtbare blokken: het nieuwste staat onderaan, de eerdere schuiven een rij omhoog */
     if(gvl){var zz=4,gs=Math.max(0,zz-1)*q+(fotoIn?S:0);   /* gevels blijven staan en schuiven met de tekstkolom omhoog */
       gvl.style.transition=fotoIn?'none':'transform .8s cubic-bezier(.22,.7,.2,1),clip-path .8s cubic-bezier(.22,.7,.2,1)';
       gvl.style.transform=gs>0?'translateY('+(-gs).toFixed(1)+'px)':'';gvl.style.clipPath=gs>0?'inset('+gs.toFixed(1)+'px 0 0 0)':''}
