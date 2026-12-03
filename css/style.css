@@ -475,3 +475,5 @@ html{scroll-padding-top:0}
 .o-pijl{position:absolute;left:50%;bottom:calc(var(--q) * .05);width:calc(var(--q) * .17);height:calc(var(--q) * .34);margin-left:calc(var(--q) * -.085);color:var(--ink);pointer-events:none;z-index:2;animation:o-pijl 2.4s ease-in-out infinite}
 @keyframes o-pijl{0%,100%{transform:translateY(0)}50%{transform:translateY(calc(var(--q) * .06))}}
 @media (prefers-reduced-motion:reduce),(max-width:899px),(max-aspect-ratio:1/1){.o-pijl{display:none}}
+.o-t3{position:relative}   /* de pijl staat in het tekstvlak, los van de blokken */
+.o-pijl{top:calc(var(--q) * .62);bottom:auto}
