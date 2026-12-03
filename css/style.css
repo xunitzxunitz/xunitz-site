@@ -381,7 +381,7 @@ html{scroll-padding-top:0}
   padding:calc(var(--q) * .08) calc(var(--q) * .1) 0 calc(var(--q) * .06);
   min-width:0;
   opacity:0;
-  transform:translateY(calc((4 - var(--zicht,0)) * var(--q)));   /* de stapel bouwt van onderaf: de nieuwste staat op de onderste rasterlijn, de eerdere schuiven een rij omhoog */
+  transform:translateY(calc((4 - var(--zicht,0)) * var(--q) - var(--op,0) * .33 * var(--q)));   /* de stapel bouwt van onderaf: de nieuwste staat op de onderste rasterlijn, de eerdere schuiven een rij omhoog */
   transition:opacity .6s ease,transform .8s cubic-bezier(.22,.7,.2,1);
 }
 .o-stap.aan{opacity:1}
