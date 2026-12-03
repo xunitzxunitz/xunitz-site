@@ -466,3 +466,4 @@ html{scroll-padding-top:0}
 .o-pl-lab.aan{opacity:1}
 .o-pl-lab text{fill:#f4f2ec;font-family:inherit;font-size:62px;letter-spacing:.06em;text-anchor:middle;dominant-baseline:middle}
 @media (prefers-reduced-motion:reduce),(max-width:899px),(max-aspect-ratio:1/1){.o-pl-lab{display:none}}
+.o-grijs-r i,.o-kolom-t,.o-onder-r,.o-t3{transition:background-color .9s ease}
