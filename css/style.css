@@ -480,3 +480,5 @@ html{scroll-padding-top:0}
 /* klik op het kruis = verder; teksten komen op na het kruis */
 .o-kruisvak{pointer-events:auto}
 .o-t3{transition:opacity .6s ease}
+.o-onder-l{background:transparent}   /* rasterlijnen lopen door onder het blok van de kop */
+.o-grijs-r{top:calc(var(--q) * 3.5)}  /* achter de gevels geen grijs; het grijs begint onder de gevels */
