@@ -448,7 +448,7 @@ html{scroll-padding-top:0}
 .o-onder-l{grid-column:1 / 5}.o-onder-r{grid-column:5 / 8}
 /* koppen onder de rasterlijn */
 .o-wd{position:static !important;margin:0 0 calc(var(--q) * .06) !important}
-.o-kolom-t{position:absolute;left:0;width:100%;height:calc(var(--q) * .5 - 1px);transition:opacity .4s;margin:0;padding:calc(var(--q) * .1) calc(var(--q) * .06);box-sizing:border-box;border-top:1px solid rgba(11,11,11,.2);font-size:max(10px,calc(var(--q) * .06));letter-spacing:.06em;text-transform:uppercase;background:var(--paper)}  /* leeg vak met tekst tussen de foto's */
+.o-kolom-t{position:absolute;left:0;width:100%;height:calc(var(--q) * 1 - 1px);transition:opacity .4s;margin:0;padding:calc(var(--q) * .1) calc(var(--q) * .06);box-sizing:border-box;border-top:1px solid rgba(11,11,11,.2);font-size:max(10px,calc(var(--q) * .06));letter-spacing:.06em;text-transform:uppercase;background:var(--paper)}  /* leeg vak met tekst tussen de foto's */
 /* rechtervlak (3 vakken breed) grijs: tekstvak en het vlak eronder */
 .o-t3,.o-onder-r,.o-kolom-t{background-color:var(--vlak-grijs) !important}
 .o-stage{--vlak-grijs:#d6d8d8}  /* rechtervlak lichtgrijs, vanaf het begin */
