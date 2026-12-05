@@ -443,7 +443,7 @@ html{scroll-padding-top:0}
 .o-kolom{clip-path:inset(0 0 -200vh 0)}   /* niets boven de menulijn */
 .o-kolom-in img{position:absolute;left:0;width:100%;height:calc(var(--q) * 3 - 1px);object-fit:cover}
 /* onder de plattegrond: het raster verdeeld in twee vlakken, 4 en 3 vakken breed */
-.o-onder{position:absolute;left:0;right:0;top:calc(var(--q) * 4.5);height:calc(100vh);grid-template-rows:100%;z-index:1;pointer-events:none}
+.o-onder{position:absolute;left:0;right:0;top:calc(var(--q) * (var(--rijen,4) + .5));height:calc(100vh);grid-template-rows:100%;z-index:1;pointer-events:none}
 .o-onder-l,.o-onder-r{display:block;background:var(--paper);margin:1px 0 0 1px;height:100%}
 .o-onder-l{grid-column:1 / 5}.o-onder-r{grid-column:5 / 8}
 /* koppen onder de rasterlijn */
