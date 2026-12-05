@@ -487,3 +487,7 @@ html{scroll-padding-top:0}
 .o-gevels{background:var(--paper)}   /* geen raster achter de gevelfoto's */
 
 .o-kolom-t{display:flex;align-items:flex-end;padding-bottom:calc(var(--q) * .08)}   /* naam onderaan het vak */
+
+/* Referentiewoning: bijschrift in de kleine mono-letter; de vette kop is voorbehouden aan Ontworpen, Gebouwd en Bewoond */
+.o-t3 .o-wd.o-kap{font-family:var(--mono);font-weight:400;font-size:max(10px,calc(var(--q) * .06));letter-spacing:.06em;line-height:1.2}
+.o-t3 .o-wd.o-kap::after,.o-t3.o-af .o-wd.o-kap::after{content:none}
