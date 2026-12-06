@@ -1,0 +1,3 @@
+[build]
+  command = "unzip -o constructiestudie-v3/XUNITZ-Constructiestudie-V3.zip -d constructiestudie-v3"
+  publish = "constructiestudie-v3"
