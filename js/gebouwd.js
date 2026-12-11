@@ -31,8 +31,12 @@
     }
     kaders.forEach(function(k){
       var s=+k.getAttribute('data-stap'),t=ease(Math.min(1,Math.max(0,pr-s)));
-      k.style.opacity=t;
-      k.style.transform='translateX('+((1-t)*250)+'%)';
+      if(k.getAttribute('data-van')==='achter'){   // van achter het model: één vak naar rechts, zonder vervagen
+        k.style.transform='translateX('+(-(1-t)*100)+'%)';
+      }else{                                        // van rechts binnen
+        k.style.opacity=t;
+        k.style.transform='translateX('+((1-t)*250)+'%)';
+      }
     });
     // naam van het onderdeel dat er het laatst bij kwam
     var cur=pr<=0.02?-1:Math.min(N-1,Math.ceil(pr)-1);
