@@ -44,6 +44,13 @@
     0 0,
     var(--pad) 0}
 
+/* verticale teksten in de marges, zoals .o-links en .o-strip in sectie 1.
+   Ze staan tegen de buitenste rasterlijn en lopen over de vier volle rijen. */
+.g-links,.g-strip{grid-row:2 / 6;margin:calc(var(--q) * .14) 0 calc(var(--g) / 2);writing-mode:vertical-rl;white-space:nowrap}
+.g-links{grid-column:1;justify-self:start;align-self:start;transform:translateX(calc(-100% - 6px))}
+.g-strip{grid-column:7;justify-self:end;display:flex;justify-content:space-between;transform:translateX(calc(100% + 6px))}
+
 @media (max-width:899px),(max-aspect-ratio:1/1){
   .gebouwd{--cols:4}
+  .g-strip{grid-column:4}
 }
