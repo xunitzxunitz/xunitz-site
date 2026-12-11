@@ -36,6 +36,11 @@
     mod(var(--pad), var(--q)) 0,
     0 0}
 
+/* kop en subtekst per fase: kolom 1–4, rij 1 (zelfde letter en maat als de kop van sectie 1) */
+.g-kop{grid-column:1 / 5;grid-row:1;margin:0;padding:calc(var(--q) * .14) calc(var(--q) * .14) calc(var(--q) * .12) calc(var(--q) * .2086);display:flex;flex-direction:column;justify-content:flex-end}
+.g-kop h2{margin:0;font-family:var(--display);font-weight:700;font-feature-settings:"ss05" 1,"ss06" 1,"ss07" 1,"ss08" 1;text-transform:uppercase;letter-spacing:-.06em;line-height:.9;white-space:nowrap;font-size:calc(var(--q) * .42)}
+.g-kop p{margin:calc(var(--q) * .08) 0 0;max-width:calc(var(--q) * 3.4);font-weight:500;font-size:max(13px,calc(var(--q) * .1));line-height:1.25;letter-spacing:-.01em;text-wrap:balance}
+
 /* verticale teksten in de marges, zoals .o-links en .o-strip in sectie 1.
    Ze staan tegen de buitenste rasterlijn en lopen over de vier volle rijen. */
 .g-links,.g-strip{grid-row:1 / 6;margin:calc(var(--q) * .14) 0 calc(var(--g) / 2);writing-mode:vertical-rl;white-space:nowrap}
@@ -45,7 +50,7 @@
 /* versielabel linksboven (alleen werkpagina). De css zet er zijn eigen versie achter:
    staan er twee verschillende nummers, dan laadt de browser nog een oude css. */
 .g-versie{position:fixed;left:8px;top:8px;z-index:50;margin:0;padding:3px 6px;background:var(--paper);color:var(--mute);border:1px solid rgba(11,11,11,.2);font-size:10px;line-height:1.2}
-.g-versie::after{content:" · css 05"}
+.g-versie::after{content:" · css 06"}
 
 @media (max-width:899px),(max-aspect-ratio:1/1){
   .gebouwd{--cols:4}
