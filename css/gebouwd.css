@@ -49,7 +49,10 @@
 .g-model{grid-column:2 / 5;grid-row:2 / 5;margin:0;position:relative;background:var(--paper);border:1px solid var(--ink);overflow:hidden}
 .g-box{position:absolute;inset:4%}
 .g-box img{position:absolute;inset:0;width:100%;height:100%;opacity:0;will-change:transform,opacity;pointer-events:none;user-select:none}
-.g-tag{position:absolute;left:calc(var(--q) * .1);bottom:calc(var(--q) * .08);margin:0}
+/* onderdeelnaam: kolom 1, rij 4, linksonder in het vak */
+.g-onderdeel{grid-column:1;grid-row:4;align-self:end;margin:0;padding:calc(var(--q) * .14);display:flex;flex-direction:column;gap:calc(var(--q) * .04)}
+.g-visu{grid-column:5;grid-row:2;justify-self:start;align-self:start;margin:calc(var(--q) * .14) 0 0 6px;padding:0;writing-mode:vertical-rl;white-space:nowrap}
+.g-on-naam{text-transform:uppercase;font-family:var(--display);font-weight:400;font-feature-settings:"ss05" 1,"ss06" 1,"ss07" 1,"ss08" 1;letter-spacing:-.03em;line-height:1;font-size:max(13px,calc(var(--q) * .11))}
 
 /* verticale teksten in de marges, zoals .o-links en .o-strip in sectie 1.
    Ze staan tegen de buitenste rasterlijn en lopen over de vier volle rijen. */
@@ -60,7 +63,7 @@
 /* versielabel linksboven (alleen werkpagina). De css zet er zijn eigen versie achter:
    staan er twee verschillende nummers, dan laadt de browser nog een oude css. */
 .g-versie{position:fixed;left:8px;top:8px;z-index:50;margin:0;padding:3px 6px;background:var(--paper);color:var(--mute);border:1px solid rgba(11,11,11,.2);font-size:10px;line-height:1.2}
-.g-versie::after{content:" · css 07"}
+.g-versie::after{content:" · css 10"}
 
 @media (max-width:899px),(max-aspect-ratio:1/1){
   .gebouwd{--cols:4}

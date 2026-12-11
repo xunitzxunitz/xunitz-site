@@ -5,16 +5,17 @@
   if(!track||!box)return;
   // k = bestand, z = laag (hoger = voor), dx/dy = herkomst in % van het vierkant
   var P=[
-    {k:'010',z:2, dx:0,  dy:30},   // vloer
-    {k:'020',z:3, dx:0,  dy:-25},  // vloerregels
-    {k:'030',z:4, dx:0,  dy:-30},  // hoeken
-    {k:'040',z:5, dx:-25,dy:-8},   // wand
-    {k:'050',z:6, dx:-12,dy:22},   // wand met opening
-    {k:'060',z:8, dx:25, dy:0},    // wand
-    {k:'070',z:9, dx:0,  dy:-25},  // dakregels
-    {k:'080',z:10,dx:0,  dy:-35}   // dak
+    {k:'010',z:2, dx:0,  dy:30,  n:'Vloer (SIP)'},
+    {k:'020',z:3, dx:0,  dy:-25, n:'Vloerregels'},
+    {k:'030',z:4, dx:0,  dy:-30, n:'Hoeken'},
+    {k:'040',z:5, dx:-25,dy:-8,  n:'Wand'},
+    {k:'050',z:6, dx:-12,dy:22,  n:'Wand met opening'},
+    {k:'060',z:8, dx:25, dy:0,   n:'Wand'},
+    {k:'070',z:9, dx:0,  dy:-25, n:'Dakregels'},
+    {k:'080',z:10,dx:0,  dy:-35, n:'Dak (SIP)'}
   ];
   var els=P.map(function(p){var i=new Image();i.src='img/gebouwd/'+p.k+'.webp';i.alt='';i.decoding='async';i.style.zIndex=p.z;box.appendChild(i);return i});
+  var nr=document.getElementById('g-nr'),naam=document.getElementById('g-naam'),last=-2;
   var N=P.length,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,ticking=false;
   function ease(t){return 1-Math.pow(1-t,3)}
   function draw(){
@@ -26,6 +27,11 @@
       els[i].style.opacity=t;
       els[i].style.transform='translate('+(P[i].dx*(1-t))+'%,'+(P[i].dy*(1-t))+'%)';
     }
+    // naam van het onderdeel dat er het laatst bij kwam
+    var cur=pr<=0.02?-1:Math.min(N-1,Math.ceil(pr)-1);
+    if(cur!==last){last=cur;
+      nr.textContent=cur<0?'':String(cur+1).padStart(2,'0')+' / '+String(N).padStart(2,'0');
+      naam.textContent=cur<0?'':P[cur].n;}
   }
   addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(draw)}},{passive:true});
   addEventListener('resize',draw);
