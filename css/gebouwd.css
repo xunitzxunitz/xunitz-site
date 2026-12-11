@@ -64,6 +64,11 @@
 #g-k2 img{object-position:0 0}
 .g-k-foto figcaption{position:absolute;left:0;right:0;bottom:0;margin:0;background:var(--paper);padding:calc(var(--q) * .04) calc(var(--q) * .06)}
 
+/* 2×2-blok materialen: 3 × 3 vakken in k5–7; begint één rij hoger, in rij 5 van GEBOUWD, en ligt daar overheen */
+.g-mat{grid-column:5 / 8;grid-row:1;align-self:start;height:calc(var(--q) * 3);margin-top:calc(var(--q) * -1);position:relative;z-index:2;
+  display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}
+.g-mat img{display:block;width:100%;height:100%;object-fit:cover}
+
 /* onderdeelnaam: kolom 1, rij 4, linksonder in het vak */
 .g-onderdeel{grid-column:1;grid-row:4;align-self:stretch;justify-content:flex-end;margin:0;background:#d6d8d8;  /* lichtgrijs van het rechtervlak in sectie 1; het model ligt erboven, zodat zijn rand zichtbaar blijft */
   padding:calc(var(--q) * .14);display:flex;flex-direction:column;gap:calc(var(--q) * .04)}
@@ -88,7 +93,7 @@
 /* versielabel linksboven (alleen werkpagina). De css zet er zijn eigen versie achter:
    staan er twee verschillende nummers, dan laadt de browser nog een oude css. */
 .g-versie{position:fixed;left:8px;top:8px;z-index:50;margin:0;padding:3px 6px;background:var(--paper);color:var(--mute);border:1px solid rgba(11,11,11,.2);font-size:10px;line-height:1.2}
-.g-versie::after{content:" · css 21"}
+.g-versie::after{content:" · css 22"}
 
 @media (max-width:899px),(max-aspect-ratio:1/1){
   .gebouwd{--cols:4}
