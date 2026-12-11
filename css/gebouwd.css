@@ -22,7 +22,7 @@
 .g-p{margin:calc(var(--g) / 2);padding:calc(var(--q) * .14);position:relative;min-width:0}
 
 /* fasemarkering linksboven in het bovenste vak */
-.g-merk{grid-column:1 / 3;grid-row:1;align-self:start;justify-self:start;margin:0;padding:calc(var(--q) * .14)}
+.g-merk{grid-column:1 / 3;grid-row:1;align-self:start;justify-self:start;margin:0;position:relative;z-index:2;padding:calc(var(--q) * .14)}
 
 /* raster: dezelfde lijnen als sectie 1 (.o-raster in style.css), over de volle breedte.
    Verticaal elk vak (ook in de marges), horizontaal elk vak. Elke lijn één keer getekend. */
@@ -55,15 +55,29 @@
 .g-k{position:relative;z-index:2;margin:0 -1px -1px 0;border:1px solid var(--ink);background:var(--paper);display:flex;flex-direction:column;justify-content:space-between;padding:calc(var(--q) * .08);opacity:0;will-change:transform,opacity}
 .g-k-n{font-family:var(--display);font-weight:700;font-feature-settings:"ss05" 1,"ss06" 1,"ss07" 1,"ss08" 1;letter-spacing:-.02em;line-height:.8;font-size:calc(var(--q) * .36)}
 .g-k-l{font-size:max(8px,calc(var(--q) * .048))}
+.g-k-n small{font-size:.32em;letter-spacing:0;font-weight:500;margin-left:.12em}
+.g-lc{text-transform:none}
 .g-k-achter{z-index:0;opacity:1}   /* ligt onder het model en komt er rechts onderuit */
 .g-k-foto{padding:0;overflow:hidden}
 .g-k-foto img{position:absolute;left:0;top:0;width:100%;height:78%;object-fit:contain;object-position:50% 60%;mix-blend-mode:multiply}
-.g-k-foto figcaption{position:absolute;left:0;right:0;bottom:0;margin:0;background:var(--paper);border-top:1px solid var(--ink);padding:calc(var(--q) * .04) calc(var(--q) * .06)}
+/* detail vloer/wand: tekening bijgesneden tot de doorsnede; vloer loopt door tot de linkerrand, wand tot de bovenrand */
+#g-k2 img{object-position:0 0}
+.g-k-foto figcaption{position:absolute;left:0;right:0;bottom:0;margin:0;background:var(--paper);padding:calc(var(--q) * .04) calc(var(--q) * .06)}
 
 /* onderdeelnaam: kolom 1, rij 4, linksonder in het vak */
-.g-onderdeel{grid-column:1;grid-row:4;align-self:end;margin:0;padding:calc(var(--q) * .14);display:flex;flex-direction:column;gap:calc(var(--q) * .04)}
+.g-onderdeel{grid-column:1;grid-row:4;align-self:stretch;justify-content:flex-end;margin:0;background:#d6d8d8;  /* lichtgrijs van het rechtervlak in sectie 1; het model ligt erboven, zodat zijn rand zichtbaar blijft */
+  padding:calc(var(--q) * .14);display:flex;flex-direction:column;gap:calc(var(--q) * .04)}
 .g-visu{grid-column:4;grid-row:2;justify-self:end;align-self:start;position:relative;z-index:2;margin:calc(var(--q) * .14) 6px 0 0;padding:0;writing-mode:vertical-rl;white-space:nowrap}
 .g-on-naam{text-transform:uppercase;font-family:var(--display);font-weight:400;font-feature-settings:"ss05" 1,"ss06" 1,"ss07" 1,"ss08" 1;letter-spacing:-.03em;line-height:1;font-size:max(13px,calc(var(--q) * .11))}
+
+/* g-open: haalt de rasterlijnen binnen een gebied weg en laat de buitenrand staan.
+   Zet de klasse op een element dat met grid-column/grid-row een gebied beslaat,
+   bv. <div class="g-open" style="grid-column:1 / 5;grid-row:1"></div>, of op de inhoud zelf.
+   Werking: een papiervlak dat 1 px rechts van de linkerlijn en 1 px onder de bovenlijn begint;
+   de rechter- en onderlijn horen bij het volgende vak en blijven dus zichtbaar.
+   g-open-grijs: hetzelfde, met het lichtgrijs van sectie 1. */
+.g-open{margin:1px 0 0 1px;background:var(--paper)}
+.g-open-grijs{margin:1px 0 0 1px;background:#d6d8d8}
 
 /* verticale teksten in de marges, zoals .o-links en .o-strip in sectie 1.
    Ze staan tegen de buitenste rasterlijn en lopen over de vier volle rijen. */
@@ -74,7 +88,7 @@
 /* versielabel linksboven (alleen werkpagina). De css zet er zijn eigen versie achter:
    staan er twee verschillende nummers, dan laadt de browser nog een oude css. */
 .g-versie{position:fixed;left:8px;top:8px;z-index:50;margin:0;padding:3px 6px;background:var(--paper);color:var(--mute);border:1px solid rgba(11,11,11,.2);font-size:10px;line-height:1.2}
-.g-versie::after{content:" · css 16"}
+.g-versie::after{content:" · css 21"}
 
 @media (max-width:899px),(max-aspect-ratio:1/1){
   .gebouwd{--cols:4}
