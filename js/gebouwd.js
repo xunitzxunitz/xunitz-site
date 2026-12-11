@@ -15,6 +15,8 @@
     {k:'080',z:10,dx:0,  dy:-35, n:'Dak (SIP)'}
   ];
   var els=P.map(function(p){var i=new Image();i.src='img/gebouwd/'+p.k+'.webp';i.alt='';i.decoding='async';i.style.zIndex=p.z;box.appendChild(i);return i});
+  // kaders: verschijnen bij de opbouwstap in data-stap en schuiven van rechts naar hun vak
+  var kaders=[].slice.call(document.querySelectorAll('.g-k[data-stap]'));
   var nr=document.getElementById('g-nr'),naam=document.getElementById('g-naam'),last=-2;
   var N=P.length,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,ticking=false;
   function ease(t){return 1-Math.pow(1-t,3)}
@@ -27,6 +29,11 @@
       els[i].style.opacity=t;
       els[i].style.transform='translate('+(P[i].dx*(1-t))+'%,'+(P[i].dy*(1-t))+'%)';
     }
+    kaders.forEach(function(k){
+      var s=+k.getAttribute('data-stap'),t=ease(Math.min(1,Math.max(0,pr-s)));
+      k.style.opacity=t;
+      k.style.transform='translateX('+((1-t)*250)+'%)';
+    });
     // naam van het onderdeel dat er het laatst bij kwam
     var cur=pr<=0.02?-1:Math.min(N-1,Math.ceil(pr)-1);
     if(cur!==last){last=cur;

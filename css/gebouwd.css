@@ -5,7 +5,7 @@
    Per fase 5 rijen van volle vakken (versie 05: halve kopregel vervallen).
    Alle klassen beginnen met g- zodat niets botst met sectie 1 (o-).
    ========================================================= */
-.gebouwd{position:relative;z-index:0;
+.gebouwd{position:relative;z-index:0;overflow-x:clip;
   --cols:7;--pad0:clamp(20px,3vw,48px);
   --q:min(calc((100vw - 2 * var(--pad0)) / var(--cols)),calc(100vh / 4.5));
   --q:min(calc((100vw - 2 * var(--pad0)) / var(--cols)),calc(100svh / 4.5));
@@ -49,9 +49,14 @@
 .g-model{grid-column:2 / 5;grid-row:2 / 5;margin:0;position:relative;background:var(--paper);border:1px solid var(--ink);overflow:hidden}
 .g-box{position:absolute;inset:4%}
 .g-box img{position:absolute;inset:0;width:100%;height:100%;opacity:0;will-change:transform,opacity;pointer-events:none;user-select:none}
+/* kaders van één vak (kolom 6): zoals in het ontwerp "Gebouwd, constructie" */
+.g-k{position:relative;z-index:2;margin:0;border:1px solid var(--ink);background:var(--paper);display:flex;flex-direction:column;justify-content:space-between;padding:calc(var(--q) * .08);opacity:0;will-change:transform,opacity}
+.g-k-n{font-family:var(--display);font-weight:700;font-feature-settings:"ss05" 1,"ss06" 1,"ss07" 1,"ss08" 1;letter-spacing:-.02em;line-height:.8;font-size:calc(var(--q) * .36)}
+.g-k-l{font-size:max(8px,calc(var(--q) * .048))}
+
 /* onderdeelnaam: kolom 1, rij 4, linksonder in het vak */
 .g-onderdeel{grid-column:1;grid-row:4;align-self:end;margin:0;padding:calc(var(--q) * .14);display:flex;flex-direction:column;gap:calc(var(--q) * .04)}
-.g-visu{grid-column:5;grid-row:2;justify-self:start;align-self:start;margin:calc(var(--q) * .14) 0 0 6px;padding:0;writing-mode:vertical-rl;white-space:nowrap}
+.g-visu{grid-column:4;grid-row:2;justify-self:end;align-self:start;position:relative;z-index:2;margin:calc(var(--q) * .14) 6px 0 0;padding:0;writing-mode:vertical-rl;white-space:nowrap}
 .g-on-naam{text-transform:uppercase;font-family:var(--display);font-weight:400;font-feature-settings:"ss05" 1,"ss06" 1,"ss07" 1,"ss08" 1;letter-spacing:-.03em;line-height:1;font-size:max(13px,calc(var(--q) * .11))}
 
 /* verticale teksten in de marges, zoals .o-links en .o-strip in sectie 1.
@@ -63,7 +68,7 @@
 /* versielabel linksboven (alleen werkpagina). De css zet er zijn eigen versie achter:
    staan er twee verschillende nummers, dan laadt de browser nog een oude css. */
 .g-versie{position:fixed;left:8px;top:8px;z-index:50;margin:0;padding:3px 6px;background:var(--paper);color:var(--mute);border:1px solid rgba(11,11,11,.2);font-size:10px;line-height:1.2}
-.g-versie::after{content:" · css 10"}
+.g-versie::after{content:" · css 12"}
 
 @media (max-width:899px),(max-aspect-ratio:1/1){
   .gebouwd{--cols:4}
