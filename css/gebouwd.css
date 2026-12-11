@@ -2,8 +2,7 @@
    02 GEBOUWD — Gebouwd · Bekleed · Afgewerkt
    Zelfde raster als sectie 1 (.opening): --cols vakken breed
    (7; 4 op smalle schermen), --q = één vierkant vak.
-   Per fase 5 rijen: rij 1 = halve rij (kopregel), rij 2–5 = volle vakken,
-   samen 4,5 × --q = één schermhoogte, net als sectie 1.
+   Per fase 5 rijen van volle vakken (versie 05: halve kopregel vervallen).
    Alle klassen beginnen met g- zodat niets botst met sectie 1 (o-).
    ========================================================= */
 .gebouwd{position:relative;z-index:0;
@@ -15,45 +14,38 @@
 
 /* één fase = 7 × 5 raster */
 .g-fase{display:grid;grid-template-columns:repeat(var(--cols),var(--q));
-  grid-template-rows:calc(var(--q) * .5) repeat(4,var(--q));padding:0 var(--pad);position:relative}
+  grid-template-rows:repeat(5,var(--q));padding:0 var(--pad);position:relative}
 
 /* vak op het raster: plaats met style="grid-column:… ; grid-row:…" */
 .g-p{margin:calc(var(--g) / 2);padding:calc(var(--q) * .14);position:relative;min-width:0}
 
-/* kopregel (rij 1): alleen een markering welke fase dit is */
-.g-merk{grid-column:1 / -1;grid-row:1;align-self:end;justify-self:start;margin:0 0 calc(var(--q) * .06) 1px;padding:2px calc(var(--q) * .05);background:var(--paper)}
+/* fasemarkering linksboven in het bovenste vak */
+.g-merk{grid-column:1 / 3;grid-row:1;align-self:start;justify-self:start;margin:0;padding:calc(var(--q) * .14)}
 
 /* raster: dezelfde lijnen als sectie 1 (.o-raster in style.css), over de volle breedte.
-   Verticaal elk vak (ook in de marges), horizontaal elk vak vanaf de halve kopregel,
-   bovenrand, en in de kopregel de halve vakken. Elke lijn één keer getekend. */
+   Verticaal elk vak (ook in de marges), horizontaal elk vak. Elke lijn één keer getekend. */
 .g-fase::before{content:"";--l:rgba(11,11,11,.2);position:absolute;inset:0;z-index:-1;pointer-events:none;
   background-image:
     repeating-linear-gradient(to right,var(--l) 0 1px,transparent 1px var(--q)),
-    repeating-linear-gradient(to bottom,var(--l) 0 1px,transparent 1px var(--q)),
-    linear-gradient(var(--l),var(--l)),
-    repeating-linear-gradient(to right,transparent 0 calc(var(--q) / 2),var(--l) calc(var(--q) / 2) calc(var(--q) / 2 + 1px),transparent calc(var(--q) / 2 + 1px) var(--q));
+    repeating-linear-gradient(to bottom,var(--l) 0 1px,transparent 1px var(--q));
   background-repeat:no-repeat;
   background-size:
     calc(100% - mod(var(--pad), var(--q))) 100%,
-    100% calc(100% - var(--q) * .5),
-    100% 1px,
-    calc(100% - var(--pad)) calc(var(--q) * .5);
+    100% 100%;
   background-position:
     mod(var(--pad), var(--q)) 0,
-    0 calc(var(--q) * .5),
-    0 0,
-    var(--pad) 0}
+    0 0}
 
 /* verticale teksten in de marges, zoals .o-links en .o-strip in sectie 1.
    Ze staan tegen de buitenste rasterlijn en lopen over de vier volle rijen. */
-.g-links,.g-strip{grid-row:2 / 6;margin:calc(var(--q) * .14) 0 calc(var(--g) / 2);writing-mode:vertical-rl;white-space:nowrap}
+.g-links,.g-strip{grid-row:1 / 6;margin:calc(var(--q) * .14) 0 calc(var(--g) / 2);writing-mode:vertical-rl;white-space:nowrap}
 .g-links{grid-column:1;justify-self:start;align-self:start;transform:translateX(calc(-100% - 6px))}
 .g-strip{grid-column:7;justify-self:end;display:flex;justify-content:space-between;transform:translateX(calc(100% + 6px))}
 
 /* versielabel linksboven (alleen werkpagina). De css zet er zijn eigen versie achter:
    staan er twee verschillende nummers, dan laadt de browser nog een oude css. */
 .g-versie{position:fixed;left:8px;top:8px;z-index:50;margin:0;padding:3px 6px;background:var(--paper);color:var(--mute);border:1px solid rgba(11,11,11,.2);font-size:10px;line-height:1.2}
-.g-versie::after{content:" · css 04"}
+.g-versie::after{content:" · css 05"}
 
 @media (max-width:899px),(max-aspect-ratio:1/1){
   .gebouwd{--cols:4}
