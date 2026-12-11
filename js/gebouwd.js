@@ -16,27 +16,31 @@
   ];
   var els=P.map(function(p){var i=new Image();i.src='img/gebouwd/'+p.k+'.webp';i.alt='';i.decoding='async';i.style.zIndex=p.z;box.appendChild(i);return i});
   // kaders: verschijnen bij de opbouwstap in data-stap en schuiven van rechts naar hun vak
-  var kaders=[].slice.call(document.querySelectorAll('.g-k[data-stap]'));
+  var kaders=[].slice.call(document.querySelectorAll('[data-stap]'));
   var nr=document.getElementById('g-nr'),naam=document.getElementById('g-naam'),last=-2;
+  var S=parseFloat(track.style.getPropertyValue('--stappen'))||P.length;   // scrollstappen, ook die zonder onderdeel
   var N=P.length,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,ticking=false;
   function ease(t){return 1-Math.pow(1-t,3)}
   function draw(){
     ticking=false;
     var r=track.getBoundingClientRect(),run=Math.max(1,track.offsetHeight-innerHeight);
-    var pr=reduce?N:Math.min(N,Math.max(0,(-r.top/run)*N*1.08));
+    var pr=reduce?S:Math.min(S,Math.max(0,(-r.top/run)*S*1.08));
     for(var i=0;i<N;i++){
       var t=ease(Math.min(1,Math.max(0,pr-i)));
       els[i].style.opacity=t;
       els[i].style.transform='translate('+(P[i].dx*(1-t))+'%,'+(P[i].dy*(1-t))+'%)';
     }
     kaders.forEach(function(k){
-      var s=+k.getAttribute('data-stap'),t=ease(Math.min(1,Math.max(0,pr-s)));
-      if(k.getAttribute('data-van')==='achter'){   // van achter het model: één vak naar rechts, zonder vervagen
-        k.style.transform='translateX('+(-(1-t)*100)+'%)';
-      }else{                                        // van rechts binnen
-        k.style.opacity=t;
-        k.style.transform='translateX('+((1-t)*250)+'%)';
+      var s=+k.getAttribute('data-stap'),t=ease(Math.min(1,Math.max(0,pr-s))),van=k.getAttribute('data-van');
+      var x=0,y=0;
+      if(van==='achter'){x=-(1-t)*100}                 // één vak onder het model vandaan
+      else if(van==='onder'){y=(1-t)*110}              // van onderen omhoog
+      else{x=(1-t)*250;k.style.opacity=t}              // van rechts binnen
+      if(k.hasAttribute('data-op')){                   // daarna nog een verschuiving omhoog, in vakken
+        var t2=ease(Math.min(1,Math.max(0,pr-(+k.getAttribute('data-op')))));
+        y+=(1-t2)*(+k.getAttribute('data-dy'))*100;
       }
+      k.style.transform='translate('+x+'%,'+y+'%)';
     });
     // naam van het onderdeel dat er het laatst bij kwam
     var cur=pr<=0.02?-1:Math.min(N-1,Math.ceil(pr)-1);
