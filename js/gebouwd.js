@@ -5,7 +5,7 @@
   if(!track||!box)return;
   // k = bestand, z = laag (hoger = voor), dx/dy = herkomst in % van het vierkant
   var P=[
-    {k:'010',z:2, dx:0,  dy:30,  n:'Vloer (SIP)'},
+    {k:'010',z:2, dx:-35,dy:0,   n:'Vloer (SIP)'},
     {k:'020',z:3, dx:0,  dy:-25, n:'Vloerregels'},
     {k:'030',z:4, dx:0,  dy:-30, n:'Hoeken'},
     {k:'040',z:5, dx:-25,dy:-8,  n:'Wand'},
@@ -61,14 +61,14 @@
   }
   function draw(pr){
     for(var i=0;i<N;i++){
-      var t=i===0?1:ease(Math.min(1,Math.max(0,pr-i)));   // de vloer (010) staat er bij het startbeeld al
+      var t=ease(Math.min(1,Math.max(0,pr-i)));
       els[i].style.opacity=t;
       els[i].style.transform='translate('+(P[i].dx*(1-t))+'%,'+(P[i].dy*(1-t))+'%)';
     }
     kaders.forEach(function(k){
       var s=+k.getAttribute('data-stap'),t=ease(Math.min(1,Math.max(0,pr-s))),van=k.getAttribute('data-van');
       var x=0,y=0;
-      if(van==='achter'){x=-(1-t)*100}                 // één vak onder het model vandaan
+      if(van==='achter'){x=-(1-t)*100*(+k.getAttribute('data-ver')||1)}   // onder het model vandaan; data-ver = aantal vakken
       else if(van==='onder'){y=(1-t)*110;k.style.opacity=t}   // van onderen omhoog; onzichtbaar tot de stap
       else if(van==='boven'){y=-(1-t)*100;k.style.opacity=t}  // van één vak hoger naar beneden
       else{x=(1-t)*250;k.style.opacity=t}              // van rechts binnen
@@ -86,7 +86,7 @@
       r.style.opacity=ease(Math.min(1,Math.max(0,pr-(+r.getAttribute('data-toon')))));
     });
     // naam van het onderdeel dat er het laatst bij kwam
-    var cur=Math.max(0,Math.min(N-1,Math.ceil(pr)-1));   // startbeeld: 01 Vloer
+    var cur=pr<=0.02?-1:Math.min(N-1,Math.ceil(pr)-1);
     var f=cur>=0&&P[cur].f?P[cur].f:0;
     if(f!==fase){fase=f;fasen.forEach(function(el){el.classList.toggle('on',+el.getAttribute('data-fase')===f)})}
     if(cur!==last){last=cur;
