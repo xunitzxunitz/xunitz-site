@@ -80,7 +80,7 @@ html{overscroll-behavior-y:none}
 .g-mat img{display:block;width:100%;height:100%;object-fit:cover}
 
 /* onderdeelnaam: kolom 1, rij 4, linksonder in het vak */
-.g-onderdeel{grid-column:1;grid-row:4;align-self:stretch;justify-content:flex-end;margin:0;background:#d6d8d8;  /* lichtgrijs van het rechtervlak in sectie 1; het model ligt erboven, zodat zijn rand zichtbaar blijft */
+.g-onderdeel{grid-column:1;grid-row:4;align-self:stretch;justify-content:flex-end;margin:0 -1px -1px 0;border:1px solid var(--ink);  /* kader als SIPS: rand op de rasterlijnen, geen grijs vlak meer (v35) */
   padding:calc(var(--q) * .14);display:flex;flex-direction:column;gap:calc(var(--q) * .04)}
 .g-visu{grid-column:4;grid-row:2;justify-self:end;align-self:start;position:relative;z-index:2;margin:calc(var(--q) * .14) 6px 0 0;padding:0;writing-mode:vertical-rl;white-space:nowrap}
 .g-on-naam{text-transform:uppercase;hyphens:manual;overflow-wrap:normal;font-family:var(--display);font-weight:400;font-feature-settings:"ss05" 1,"ss06" 1,"ss07" 1,"ss08" 1;letter-spacing:-.03em;line-height:1;font-size:max(13px,calc(var(--q) * .11))}
@@ -115,7 +115,7 @@ html{overscroll-behavior-y:none}
 /* versielabel linksboven (alleen werkpagina). De css zet er zijn eigen versie achter:
    staan er twee verschillende nummers, dan laadt de browser nog een oude css. */
 .g-versie{position:fixed;left:8px;top:8px;z-index:50;margin:0;padding:3px 6px;background:var(--paper);color:var(--mute);border:1px solid rgba(11,11,11,.2);font-size:10px;line-height:1.2}
-.g-versie::after{content:" · css 34"}
+.g-versie::after{content:" · css 35"}
 
 @media (max-width:899px),(max-aspect-ratio:1/1){
   .gebouwd{--cols:4}

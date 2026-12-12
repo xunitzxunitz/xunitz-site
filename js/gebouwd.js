@@ -70,6 +70,7 @@
       var x=0,y=0;
       if(van==='achter'){x=-(1-t)*100}                 // één vak onder het model vandaan
       else if(van==='onder'){y=(1-t)*110;k.style.opacity=t}   // van onderen omhoog; onzichtbaar tot de stap
+      else if(van==='boven'){y=-(1-t)*100;k.style.opacity=t}  // van één vak hoger naar beneden
       else{x=(1-t)*250;k.style.opacity=t}              // van rechts binnen
       if(k.hasAttribute('data-op')){                   // daarna nog een verschuiving omhoog, in vakken
         var t2=ease(Math.min(1,Math.max(0,pr-(+k.getAttribute('data-op')))));
