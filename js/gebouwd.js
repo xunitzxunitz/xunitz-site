@@ -41,7 +41,7 @@
     else{i.style.zIndex=p.z;box.appendChild(i)}
     return i});
   // kaders: verschijnen bij de opbouwstap in data-stap en schuiven van rechts naar hun vak
-  var kaders=[].slice.call(document.querySelectorAll('[data-stap]'));
+  var kaders=[].slice.call(document.querySelectorAll('[data-stap],[data-weg]'));
   // doorsnede die groeit: eerst alleen de SIP-panelen, daarna komt de gevelbekleding erbij (rechterstrook)
   var groei=[].slice.call(document.querySelectorAll('[data-groei]'));
   // regels die pas bij een latere stap verschijnen (bv. Rc wanden bij de gevelbekleding)
@@ -80,9 +80,10 @@
     var mat=document.getElementById('g-mat'),matOp=9;
     if(mat){var tm=ease(Math.min(1,Math.max(0,pr-(+mat.getAttribute('data-stap')))));matOp=(1-tm)*2.2}
     kaders.forEach(function(k){
-      var s=+k.getAttribute('data-stap'),t=ease(Math.min(1,Math.max(0,pr-s))),van=k.getAttribute('data-van');
+      var heeftStap=k.hasAttribute('data-stap'),s=+k.getAttribute('data-stap'),t=heeftStap?ease(Math.min(1,Math.max(0,pr-s))):1,van=k.getAttribute('data-van');
       var x=0,y=0;
-      if(van==='achter'){x=-(1-t)*100*(+k.getAttribute('data-ver')||1)}   // onder het model vandaan; data-ver = aantal vakken
+      if(!heeftStap){}                                 // staat er vanaf het begin (bv. SIPS)
+      else if(van==='achter'){x=-(1-t)*100*(+k.getAttribute('data-ver')||1)}   // onder het model vandaan; data-ver = aantal vakken
       else if(van==='onder'){y=(1-t)*110;k.style.opacity=t}   // van onderen omhoog; onzichtbaar tot de stap
       else if(van==='boven'){y=-(1-t)*100;k.style.opacity=t}  // van één vak hoger naar beneden
       else if(van==='links'){x=-(1-t)*100;k.style.opacity=t}  // van één vak links binnen
@@ -94,6 +95,14 @@
       // Rc wordt door de gevelbekleding één vak omhoog geduwd; in px van precies één rastervak,
       // want het kader is 1 px hoger dan het vak (rand op de rasterlijn) en -100% zou 1 px te ver gaan
       var duw=k.hasAttribute('data-duw')?-Math.min(1,Math.max(0,1-matOp))*qpx:0;
+      // data-weg: vanaf die stap schuift het kader één vak omhoog en verdwijnt
+      if(k.hasAttribute('data-weg')){
+        var tw=ease(Math.min(1,Math.max(0,pr-(+k.getAttribute('data-weg')))));
+        duw-=tw*qpx;
+        var basis=(!heeftStap||van==='achter')?1:t;
+        k.style.opacity=basis*(1-tw);
+        k.style.visibility=tw>=0.999?'hidden':'';
+      }
       k.style.transform='translate('+x+'%,'+y+'%)'+(duw?' translateY('+duw.toFixed(2)+'px)':'');
     });
     groei.forEach(function(g){
