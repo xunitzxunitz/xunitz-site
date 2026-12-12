@@ -1,4 +1,4 @@
-/* XUNITZ sectie 2 — GEBOUWD: de module bouwt zich op tijdens het scrollen.
+/* XUNITZ sectie 2 — GEBOUWD → BEKLEED: de module bouwt zich op tijdens het scrollen; bij het regelwerk en bij het kozijn wisselt de kop.
    Elk onderdeel krijgt één stap scroll; het raster blijft staan (sticky). */
 (function(){
   var track=document.getElementById('g-track'),box=document.getElementById('g-box');
@@ -12,9 +12,23 @@
     {k:'050',z:6, dx:-12,dy:22,  n:'Wand met opening'},
     {k:'060',z:8, dx:25, dy:0,   n:'Wand'},
     {k:'070',z:9, dx:0,  dy:-25, n:'Dakregels'},
-    {k:'080',z:10,dx:0,  dy:-35, n:'Dak (SIP)'}
+    {k:'080',z:10,dx:0,  dy:-35, n:'Dak (SIP)'},
+    {k:'090',z:11,dx:20, dy:12,  n:'Regelwerk',      f:1},   // vanaf hier BEKLEED
+    {k:'100',z:12,dx:-15,dy:18,  n:'Gevel\u00ADbekleding', f:1},
+    {k:'110',z:13,dx:25, dy:0,   n:'Gevel\u00ADbekleding', f:1},
+    {k:'120',z:14,dx:0,  dy:-30, n:'Dak\u00ADafwerking',   f:1},
+    {k:'055',z:7, dx:-12,dy:22,  n:'Kozijn',         f:2},   // vanaf hier AFGEWERKT
+    {k:'130',z:15,dx:0,  dy:-20, n:'Zetwerk',        f:2},
+    {k:'145',z:1, dx:-20,dy:-15, n:'Kader',          f:2},   // achterkader, laag onder alles
+    {k:'150',z:16,dx:-15,dy:20,  n:'Kader',          f:2},
+    {k:'160',z:5, dx:-14,dy:-20, n:'Binnen\u00ADafwerking', f:2, m:1}  // m:1 = binnen het silhouet (masker)
   ];
-  var els=P.map(function(p){var i=new Image();i.src='img/gebouwd/'+p.k+'.webp';i.alt='';i.decoding='async';i.style.zIndex=p.z;box.appendChild(i);return i});
+  // teksten die per fase wisselen (kop, fasemarkering, margetekst)
+  var fasen=[].slice.call(document.querySelectorAll('[data-fase]')),fase=-1;
+  var els=P.map(function(p){var i=new Image();i.src='img/gebouwd/'+p.k+'.webp';i.alt='';i.decoding='async';
+    if(p.m){var w=document.createElement('div');w.className='g-msk';w.style.zIndex=p.z;w.appendChild(i);box.appendChild(w)}
+    else{i.style.zIndex=p.z;box.appendChild(i)}
+    return i});
   // kaders: verschijnen bij de opbouwstap in data-stap en schuiven van rechts naar hun vak
   var kaders=[].slice.call(document.querySelectorAll('[data-stap]'));
   // doorsnede die groeit: eerst alleen de SIP-panelen, daarna komt de gevelbekleding erbij (rechterstrook)
@@ -55,6 +69,8 @@
     });
     // naam van het onderdeel dat er het laatst bij kwam
     var cur=pr<=0.02?-1:Math.min(N-1,Math.ceil(pr)-1);
+    var f=cur>=0&&P[cur].f?P[cur].f:0;
+    if(f!==fase){fase=f;fasen.forEach(function(el){el.classList.toggle('on',+el.getAttribute('data-fase')===f)})}
     if(cur!==last){last=cur;
       nr.textContent=cur<0?'':String(cur+1).padStart(2,'0')+' / '+String(N).padStart(2,'0');
       naam.textContent=cur<0?'':P[cur].n;}

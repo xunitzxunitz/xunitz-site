@@ -39,7 +39,7 @@
     0 0}
 
 /* kop en subtekst per fase: kolom 1–4, rij 1 (zelfde letter en maat als de kop van sectie 1) */
-.g-kop{grid-column:1 / 5;grid-row:1;margin:0;padding:calc(var(--q) * .14) calc(var(--q) * .14) calc(var(--q) * .12) calc(var(--q) * .2086);display:flex;flex-direction:column;justify-content:flex-end}
+.g-kop{grid-column:1 / 5;grid-row:1;margin:0;padding:calc(var(--q) * .14) calc(var(--q) * .14) calc(var(--q) * .07) calc(var(--q) * .2086);display:flex;flex-direction:column;justify-content:flex-end}
 .g-kop h2{margin:0;font-family:var(--display);font-weight:700;font-feature-settings:"ss05" 1,"ss06" 1,"ss07" 1,"ss08" 1;text-transform:uppercase;letter-spacing:-.06em;line-height:.9;white-space:nowrap;font-size:calc(var(--q) * .42)}
 .g-kop p{margin:calc(var(--q) * .08) 0 0;max-width:calc(var(--q) * 3.4);font-weight:500;font-size:max(13px,calc(var(--q) * .1));line-height:1.25;letter-spacing:-.01em;text-wrap:balance}
 
@@ -50,6 +50,8 @@
 /* model: 3 × 3 vakken, 1 vak van links en 1 vak van onder (kolom 2–4, rij 2–4) */
 .g-model{grid-column:2 / 5;grid-row:2 / 5;margin:0 -1px -1px 0;position:relative;z-index:1;background:var(--paper);border:1px solid var(--ink);overflow:hidden}
 .g-box{position:absolute;inset:4%}
+/* masker: binnenafwerking alleen zichtbaar binnen het silhouet van de module (schuift er van achteren in) */
+.g-msk{position:absolute;inset:0;-webkit-mask:url(../img/gebouwd/masker.webp) center/100% 100% no-repeat;mask:url(../img/gebouwd/masker.webp) center/100% 100% no-repeat}
 .g-box img{position:absolute;inset:0;width:100%;height:100%;opacity:0;will-change:transform,opacity;pointer-events:none;user-select:none}
 /* kaders van één vak (kolom 6): zoals in het ontwerp "Gebouwd, constructie" */
 .g-k{position:relative;z-index:2;margin:0 -1px -1px 0;border:1px solid var(--ink);background:var(--paper);display:flex;flex-direction:column;justify-content:space-between;padding:calc(var(--q) * .08);opacity:0;will-change:transform,opacity}
@@ -78,7 +80,7 @@
 .g-onderdeel{grid-column:1;grid-row:4;align-self:stretch;justify-content:flex-end;margin:0;background:#d6d8d8;  /* lichtgrijs van het rechtervlak in sectie 1; het model ligt erboven, zodat zijn rand zichtbaar blijft */
   padding:calc(var(--q) * .14);display:flex;flex-direction:column;gap:calc(var(--q) * .04)}
 .g-visu{grid-column:4;grid-row:2;justify-self:end;align-self:start;position:relative;z-index:2;margin:calc(var(--q) * .14) 6px 0 0;padding:0;writing-mode:vertical-rl;white-space:nowrap}
-.g-on-naam{text-transform:uppercase;font-family:var(--display);font-weight:400;font-feature-settings:"ss05" 1,"ss06" 1,"ss07" 1,"ss08" 1;letter-spacing:-.03em;line-height:1;font-size:max(13px,calc(var(--q) * .11))}
+.g-on-naam{text-transform:uppercase;hyphens:manual;overflow-wrap:normal;font-family:var(--display);font-weight:400;font-feature-settings:"ss05" 1,"ss06" 1,"ss07" 1,"ss08" 1;letter-spacing:-.03em;line-height:1;font-size:max(13px,calc(var(--q) * .11))}
 
 /* g-open: haalt de rasterlijnen binnen een gebied weg en laat de buitenrand staan.
    Zet de klasse op een element dat met grid-column/grid-row een gebied beslaat,
@@ -89,6 +91,18 @@
 .g-open{margin:1px 0 0 1px;background:var(--paper)}
 .g-open-grijs{margin:1px 0 0 1px;background:#d6d8d8}
 
+/* wisselende teksten per fase: alle varianten liggen op dezelfde plek, alleen de actieve (.on) is zichtbaar */
+.g-wissel{display:grid}
+.g-wissel>*{grid-area:1 / 1;transition:opacity .35s,transform .35s}
+.g-wissel>:not(.on){opacity:0;transform:translateY(20%);pointer-events:none}
+.g-kopblok{align-self:end}
+.g-kop .g-ot{margin-top:calc(var(--q) * .04);font-family:var(--display);font-weight:700;font-feature-settings:"ss05" 1,"ss06" 1,"ss07" 1,"ss08" 1;letter-spacing:-.02em;font-size:max(14px,calc(var(--q) * .11))}
+.g-kop .g-ot+p{margin-top:calc(var(--q) * .03)}
+.g-kopblok p{max-width:none;text-wrap:pretty}
+.g-strip{transition:opacity .35s}
+.g-strip:not(.on){opacity:0}
+@media (prefers-reduced-motion:reduce){.g-wissel>*,.g-strip{transition:none}}
+
 /* verticale teksten in de marges, zoals .o-links en .o-strip in sectie 1.
    Ze staan tegen de buitenste rasterlijn en lopen over de vier volle rijen. */
 .g-links,.g-strip{grid-row:1 / 6;margin:calc(var(--q) * .14) 0 calc(var(--g) / 2);writing-mode:vertical-rl;white-space:nowrap}
@@ -98,7 +112,7 @@
 /* versielabel linksboven (alleen werkpagina). De css zet er zijn eigen versie achter:
    staan er twee verschillende nummers, dan laadt de browser nog een oude css. */
 .g-versie{position:fixed;left:8px;top:8px;z-index:50;margin:0;padding:3px 6px;background:var(--paper);color:var(--mute);border:1px solid rgba(11,11,11,.2);font-size:10px;line-height:1.2}
-.g-versie::after{content:" · css 28"}
+.g-versie::after{content:" · css 31"}
 
 @media (max-width:899px),(max-aspect-ratio:1/1){
   .gebouwd{--cols:4}
