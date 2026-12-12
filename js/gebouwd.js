@@ -3,6 +3,11 @@
 (function(){
   var track=document.getElementById('g-track'),box=document.getElementById('g-box');
   if(!track||!box)return;
+  // lettermaat = werkelijke kolombreedte van het raster, in px (zie --qf in gebouwd.css)
+  var sectie=track.closest('.gebouwd'),fase0=document.getElementById('g-gebouwd');
+  var qpx=0;
+  function zetQ(){var w=parseFloat(getComputedStyle(fase0).gridTemplateColumns);if(w>0){qpx=w;sectie.style.setProperty('--qf',w+'px')}}
+  zetQ();addEventListener('resize',zetQ);
   // k = bestand, z = laag (hoger = voor), dx/dy = herkomst in % van het vierkant
   var P=[
     {k:'010',z:2, dx:-35,dy:0,   n:'Vloer (SIP)'},
@@ -81,8 +86,10 @@
         var t2=ease(Math.min(1,Math.max(0,pr-(+k.getAttribute('data-op')))));
         y+=(1-t2)*(+k.getAttribute('data-dy'))*100;
       }
-      if(k.hasAttribute('data-duw')){y-=Math.min(1,Math.max(0,1-matOp))*100}   // Rc wordt door de gevelbekleding één vak omhoog geduwd
-      k.style.transform='translate('+x+'%,'+y+'%)';
+      // Rc wordt door de gevelbekleding één vak omhoog geduwd; in px van precies één rastervak,
+      // want het kader is 1 px hoger dan het vak (rand op de rasterlijn) en -100% zou 1 px te ver gaan
+      var duw=k.hasAttribute('data-duw')?-Math.min(1,Math.max(0,1-matOp))*qpx:0;
+      k.style.transform='translate('+x+'%,'+y+'%)'+(duw?' translateY('+duw.toFixed(2)+'px)':'');
     });
     groei.forEach(function(g){
       var t=ease(Math.min(1,Math.max(0,pr-(+g.getAttribute('data-groei')))));
