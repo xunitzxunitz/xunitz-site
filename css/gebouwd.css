@@ -117,7 +117,7 @@ html{overscroll-behavior-y:none}
 /* versielabel linksboven (alleen werkpagina). De css zet er zijn eigen versie achter:
    staan er twee verschillende nummers, dan laadt de browser nog een oude css. */
 .g-versie{position:fixed;left:8px;top:8px;z-index:50;margin:0;padding:3px 6px;background:var(--paper);color:var(--mute);border:1px solid rgba(11,11,11,.2);font-size:10px;line-height:1.2}
-.g-versie::after{content:" · css 45"}
+.g-versie::after{content:" · css 46"}
 
 @media (max-width:899px),(max-aspect-ratio:1/1){
   .gebouwd{--cols:4}
@@ -130,3 +130,11 @@ html{overscroll-behavior-y:none}
 .g-laag{grid-area:1 / 1;display:flex;flex-direction:column;justify-content:space-between;padding:calc(var(--q) * .08);transition:opacity .35s,transform .35s}
 .g-laag:not(.on){opacity:0;transform:translateY(12%);pointer-events:none}
 @media (prefers-reduced-motion:reduce){.g-laag{transition:none}}
+
+/* gevelmaterialen: per vak twee lagen, zonder en met kader (v46) */
+.g-mat-v{position:relative;overflow:hidden}
+.g-mat-v img{position:absolute;inset:0}
+.g-mat-v img+img{opacity:0}
+/* hoekdetail afwatering (k1, r2) */
+.g-hoek{padding:0;margin:0 -1px -1px 0;overflow:hidden}
+.g-hoek img{display:block;width:100%;height:100%;object-fit:cover;mix-blend-mode:multiply}   /* wit van de render valt weg tegen het papier */

@@ -8,13 +8,13 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=Instrument+Sans:wght@400;500;700&display=swap">
 <!-- zelfde basis als de site; style.css wordt alleen gelezen, niet aangepast -->
 <link rel="stylesheet" href="css/style.css?v=20261205-1345">
-<link rel="stylesheet" href="css/gebouwd.css?v=45">
+<link rel="stylesheet" href="css/gebouwd.css?v=46">
 </head>
 <body>
 <main>
 
 <!-- versielabel voor de werkpagina; niet meenemen naar index.html -->
-<p class="g-versie mono" aria-hidden="true">Versie 45</p>
+<p class="g-versie mono" aria-hidden="true">Versie 46</p>
 
 <!-- 02 — GEBOUWD: Gebouwd · Bekleed · Afgewerkt (blanco opzet, 7 × 5 vakken per fase)
      Na goedkeuring: dit hele <section>-blok onder sectie 1 in index.html plakken
@@ -39,6 +39,8 @@
     </figure>
     <!-- in het modelvak: kolom 4, rij 2, rechts, verticaal, 6 px van de rand -->
     <p class="g-visu mono mute">Visualisatie</p>
+    <!-- hoekdetail afwatering: k1, r2; komt bij zetwerk 130 (stap 14) van links binnen -->
+    <figure class="g-k g-hoek" id="g-hoek" data-stap="13" data-van="links" style="grid-column:1;grid-row:2"><img src="img/gebouwd/hoek-afwatering.webp" alt="Hoekdetail: zetwerk voert het water af tussen gevel en kader"></figure>
     <!-- kader 1: kolom 5, rij 2; staat er vanaf het startbeeld (geen data-stap) -->
     <div class="g-k" id="g-k1" style="grid-column:5;grid-row:2;opacity:1"><div class="g-k-n">SIPS</div><div class="g-k-l mono"><span lang="en">Structural<br>insulated<br>panel<br>system</span></div></div>
     <!-- kader 2: detail vloer/wand; komt als wand 060 staat (stap 06) van achter het model naar k5, r3 en schuift bij gevelbekleding 110 (stap 11) naar k5, r4 -->
@@ -57,8 +59,9 @@
     <!-- gevelbekleding: komt na het regelwerk (stap 10) van onderen in k6–7, r3–4; materiaal zonder getekende kaders. Duwt Rc één vak omhoog. -->
     <div class="g-mat" id="g-mat" data-stap="9" data-van="onder" role="img" aria-label="Vier gevelmaterialen van de referentiewoning: houten delen, aluminium, gevelplaten, gymzaalvloer">
       <!-- volgorde: houten delen, aluminium, gevelplaten, gymzaalvloer -->
-      <img src="img/gebouwd/gevel-3.webp" alt=""><img src="img/gebouwd/gevel-4.webp" alt="">
-      <img src="img/gebouwd/gevel-1.webp" alt=""><img src="img/gebouwd/gevel-2.webp" alt="">
+      <!-- bij kader achter 145 (stap 16) krijgen de materialen hun kader: de ingekaderde versie vloeit eroverheen -->
+      <span class="g-mat-v"><img src="img/gebouwd/gevel-3.webp" alt=""><img src="img/gebouwd/materiaal-3.webp" alt="" data-toon="15"></span><span class="g-mat-v"><img src="img/gebouwd/gevel-4.webp" alt=""><img src="img/gebouwd/materiaal-4.webp" alt="" data-toon="15"></span>
+      <span class="g-mat-v"><img src="img/gebouwd/gevel-1.webp" alt=""><img src="img/gebouwd/materiaal-1.webp" alt="" data-toon="15"></span><span class="g-mat-v"><img src="img/gebouwd/gevel-2.webp" alt=""><img src="img/gebouwd/materiaal-2.webp" alt="" data-toon="15"></span>
     </div>
     <!-- naam van het onderdeel dat wordt toegevoegd: kolom 1, rij 4, linksonder in de hoek -->
     <p class="g-onderdeel" aria-live="polite"><span class="g-on-nr mono mute" id="g-nr"></span><span class="g-on-naam" id="g-naam"></span></p>
@@ -67,6 +70,6 @@
 </section>
 
 </main>
-<script src="js/gebouwd.js?v=45" defer></script>
+<script src="js/gebouwd.js?v=46" defer></script>
 </body>
 </html>

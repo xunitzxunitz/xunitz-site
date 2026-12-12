@@ -81,6 +81,7 @@
       if(van==='achter'){x=-(1-t)*100*(+k.getAttribute('data-ver')||1)}   // onder het model vandaan; data-ver = aantal vakken
       else if(van==='onder'){y=(1-t)*110;k.style.opacity=t}   // van onderen omhoog; onzichtbaar tot de stap
       else if(van==='boven'){y=-(1-t)*100;k.style.opacity=t}  // van één vak hoger naar beneden
+      else if(van==='links'){x=-(1-t)*100;k.style.opacity=t}  // van één vak links binnen
       else{x=(1-t)*250;k.style.opacity=t}              // van rechts binnen
       if(k.hasAttribute('data-op')){                   // daarna nog een verschuiving omhoog, in vakken
         var t2=ease(Math.min(1,Math.max(0,pr-(+k.getAttribute('data-op')))));
