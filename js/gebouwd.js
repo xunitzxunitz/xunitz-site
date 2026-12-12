@@ -65,6 +65,9 @@
       els[i].style.opacity=t;
       els[i].style.transform='translate('+(P[i].dx*(1-t))+'%,'+(P[i].dy*(1-t))+'%)';
     }
+    // bovenkant van de gevelbekleding (g-mat, 2 vakken hoog) t.o.v. zijn eindplek, in vakken
+    var mat=document.getElementById('g-mat'),matOp=9;
+    if(mat){var tm=ease(Math.min(1,Math.max(0,pr-(+mat.getAttribute('data-stap')))));matOp=(1-tm)*2.2}
     kaders.forEach(function(k){
       var s=+k.getAttribute('data-stap'),t=ease(Math.min(1,Math.max(0,pr-s))),van=k.getAttribute('data-van');
       var x=0,y=0;
@@ -76,6 +79,7 @@
         var t2=ease(Math.min(1,Math.max(0,pr-(+k.getAttribute('data-op')))));
         y+=(1-t2)*(+k.getAttribute('data-dy'))*100;
       }
+      if(k.hasAttribute('data-duw')){y-=Math.min(1,Math.max(0,1-matOp))*100}   // Rc wordt door de gevelbekleding één vak omhoog geduwd
       k.style.transform='translate('+x+'%,'+y+'%)';
     });
     groei.forEach(function(g){
