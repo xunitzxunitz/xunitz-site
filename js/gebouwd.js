@@ -32,6 +32,7 @@
   var fasen=[].slice.call(document.querySelectorAll('[data-fase]')),fase=-1;
   // kaders die van inhoud wisselen vanaf een stap (data-wissel = stap waarop de nieuwe laag verschijnt)
   var wissels=[].slice.call(document.querySelectorAll('[data-wissel]'));
+  var hwa=document.getElementById('g-hwa'),hwaStap=hwa?+hwa.closest('[data-stap]').getAttribute('data-stap'):0,hwaGespeeld=false;
   var els=P.map(function(p){var i=new Image();i.src='img/gebouwd/'+p.k+'.webp';i.alt='';i.decoding='async';
     if(p.m){var w=document.createElement('div');w.className='g-msk';w.style.zIndex=p.z;w.appendChild(i);box.appendChild(w)}
     else{i.style.zIndex=p.z;box.appendChild(i)}
@@ -99,6 +100,12 @@
     regels.forEach(function(r){
       r.style.opacity=ease(Math.min(1,Math.max(0,pr-(+r.getAttribute('data-toon')))));
     });
+    // hemelwaterafvoer: speelt af zodra het vak op zijn plek staat; bij terugscrollen terug naar het begin
+    if(hwa&&!reduce){   // bij 'minder beweging' blijft het stilstaande beeld staan
+      var hAan=pr>=hwaStap+1-0.02;
+      if(hAan&&!hwaGespeeld){hwaGespeeld=true;hwa.currentTime=0;var pl=hwa.play();if(pl&&pl.catch)pl.catch(function(){})}
+      else if(!hAan&&hwaGespeeld&&pr<hwaStap+0.5){hwaGespeeld=false;hwa.pause();hwa.currentTime=0}
+    }
     wissels.forEach(function(w){
       var aan=pr>=+w.getAttribute('data-wissel')-0.02,l=w.querySelectorAll('.g-laag');
       if(l[1].classList.contains('on')!==aan){l[0].classList.toggle('on',!aan);l[1].classList.toggle('on',aan)}
