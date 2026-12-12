@@ -117,7 +117,7 @@ html{overscroll-behavior-y:none}
 /* versielabel linksboven (alleen werkpagina). De css zet er zijn eigen versie achter:
    staan er twee verschillende nummers, dan laadt de browser nog een oude css. */
 .g-versie{position:fixed;left:8px;top:8px;z-index:50;margin:0;padding:3px 6px;background:var(--paper);color:var(--mute);border:1px solid rgba(11,11,11,.2);font-size:10px;line-height:1.2}
-.g-versie::after{content:" · css 57"}
+.g-versie::after{content:" · css 59"}
 
 @media (max-width:899px),(max-aspect-ratio:1/1){
   .gebouwd{--cols:4}
@@ -139,3 +139,4 @@ html{overscroll-behavior-y:none}
 .g-hoek{padding:0;margin:0 -1px -1px 0;overflow:hidden}
 .g-hoek img{display:block;width:100%;height:100%;object-fit:cover;mix-blend-mode:multiply}
 /* doorsneden: het zetwerk verschijnt pas bij kader achter 145 (tweede laag met data-toon) */
+.g-hoek figcaption{position:absolute;left:0;bottom:0;margin:0;padding:calc(var(--q) * .06) calc(var(--q) * .08)}   /* onderschrift onder de HWA-animatie */
