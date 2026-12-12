@@ -5,6 +5,9 @@
    Per fase 5 rijen van volle vakken (versie 05: halve kopregel vervallen).
    Alle klassen beginnen met g- zodat niets botst met sectie 1 (o-).
    ========================================================= */
+/* geen verend doorschieten (macOS/iOS) aan begin en eind van de pagina: het raster blijft stil staan */
+html{overscroll-behavior-y:none}
+
 .gebouwd{position:relative;z-index:0;overflow-x:clip;
   --cols:7;--pad0:clamp(20px,3vw,48px);
   --q:min(calc((100vw - 2 * var(--pad0)) / var(--cols)),calc(100vh / 4.5));
@@ -112,7 +115,7 @@
 /* versielabel linksboven (alleen werkpagina). De css zet er zijn eigen versie achter:
    staan er twee verschillende nummers, dan laadt de browser nog een oude css. */
 .g-versie{position:fixed;left:8px;top:8px;z-index:50;margin:0;padding:3px 6px;background:var(--paper);color:var(--mute);border:1px solid rgba(11,11,11,.2);font-size:10px;line-height:1.2}
-.g-versie::after{content:" · css 32"}
+.g-versie::after{content:" · css 34"}
 
 @media (max-width:899px),(max-aspect-ratio:1/1){
   .gebouwd{--cols:4}

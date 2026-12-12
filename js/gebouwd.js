@@ -37,12 +37,29 @@
   var regels=[].slice.call(document.querySelectorAll('[data-toon]'));
   var nr=document.getElementById('g-nr'),naam=document.getElementById('g-naam'),last=-2;
   var S=parseFloat(track.style.getPropertyValue('--stappen'))||P.length;   // scrollstappen, ook die zonder onderdeel
-  var N=P.length,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,ticking=false;
+  var N=P.length,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   function ease(t){return 1-Math.pow(1-t,3)}
-  function draw(){
-    ticking=false;
+  // doel = de stand die bij de scrollpositie hoort; sp = de getoonde stand.
+  // sp volgt het doel met een korte demping (tijdgebaseerd, ook op 120 Hz-schermen gelijk),
+  // zodat het model vloeiend beweegt in plaats van mee te springen met elke scrolltik.
+  var sp=-1,doel=0,tVorig=0,loopt=false,TAU=110;
+  function meet(){
     var r=track.getBoundingClientRect(),run=Math.max(1,track.offsetHeight-innerHeight);
-    var pr=reduce?S:Math.min(S,Math.max(0,(-r.top/run)*S*1.08));
+    return reduce?S:Math.min(S,Math.max(0,(-r.top/run)*S*1.08));
+  }
+  function stap(nu){
+    var dt=tVorig?Math.min(64,nu-tVorig):16;tVorig=nu;
+    sp+=(doel-sp)*(1-Math.exp(-dt/TAU));
+    if(Math.abs(doel-sp)<0.002){sp=doel;loopt=false;tVorig=0}
+    draw(sp);
+    if(loopt)requestAnimationFrame(stap);
+  }
+  function volg(){
+    doel=meet();
+    if(sp<0||reduce){sp=doel;draw(sp);return}   // eerste beeld en 'minder beweging': direct
+    if(!loopt){loopt=true;requestAnimationFrame(stap)}
+  }
+  function draw(pr){
     for(var i=0;i<N;i++){
       var t=i===0?1:ease(Math.min(1,Math.max(0,pr-i)));   // de vloer (010) staat er bij het startbeeld al
       els[i].style.opacity=t;
@@ -75,7 +92,7 @@
       nr.textContent=cur<0?'':String(cur+1).padStart(2,'0')+' / '+String(N).padStart(2,'0');
       naam.textContent=cur<0?'':P[cur].n;}
   }
-  addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(draw)}},{passive:true});
-  addEventListener('resize',draw);
-  draw();
+  addEventListener('scroll',volg,{passive:true});
+  addEventListener('resize',function(){sp=-1;volg()});
+  volg();
 })();

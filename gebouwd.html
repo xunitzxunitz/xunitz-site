@@ -8,13 +8,13 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=Instrument+Sans:wght@400;500;700&display=swap">
 <!-- zelfde basis als de site; style.css wordt alleen gelezen, niet aangepast -->
 <link rel="stylesheet" href="css/style.css?v=20261205-1345">
-<link rel="stylesheet" href="css/gebouwd.css?v=32">
+<link rel="stylesheet" href="css/gebouwd.css?v=34">
 </head>
 <body>
 <main>
 
 <!-- versielabel voor de werkpagina; niet meenemen naar index.html -->
-<p class="g-versie mono" aria-hidden="true">Versie 32</p>
+<p class="g-versie mono" aria-hidden="true">Versie 34</p>
 
 <!-- 02 — GEBOUWD: Gebouwd · Bekleed · Afgewerkt (blanco opzet, 7 × 5 vakken per fase)
      Na goedkeuring: dit hele <section>-blok onder sectie 1 in index.html plakken
@@ -39,8 +39,8 @@
     </figure>
     <!-- in het modelvak: kolom 4, rij 2, rechts, verticaal, 6 px van de rand -->
     <p class="g-visu mono mute">Visualisatie</p>
-    <!-- kader 1: kolom 6, rij 2; schuift tijdens het scrollen van rechts binnen -->
-    <div class="g-k" id="g-k1" data-stap="0" style="grid-column:6;grid-row:2"><div class="g-k-n">SIPS</div><div class="g-k-l mono"><span lang="en">Structural<br>insulated<br>panel<br>system</span></div></div>
+    <!-- kader 1: kolom 5, rij 2; staat er vanaf het startbeeld (geen data-stap) -->
+    <div class="g-k" id="g-k1" style="grid-column:5;grid-row:2;opacity:1"><div class="g-k-n">SIPS</div><div class="g-k-l mono"><span lang="en">Structural<br>insulated<br>panel<br>system</span></div></div>
     <!-- kader 2: kolom 5, rij 3; schuift van achter het model (kolom 4) naar rechts, bij de eerste wand -->
     <figure class="g-k g-k-foto g-k-achter" id="g-k2" data-stap="3" data-van="achter" style="grid-column:5;grid-row:3"><img src="img/gebouwd/detail-vloer-wand.webp" data-groei="9" alt="Doorsnede vloer en wand: SIP-panelen, bij de materialen aangevuld met regelwerk en gevelbekleding"><figcaption class="g-k-l mono">Detail<br>vloer<br>wand</figcaption></figure>
     <!-- kader 5: detail dak / wand, k5 r2, boven het detail vloer / wand; komt bij de gevelbekleding (stap 10) van achter het model vandaan -->
@@ -62,6 +62,6 @@
 </section>
 
 </main>
-<script src="js/gebouwd.js?v=32" defer></script>
+<script src="js/gebouwd.js?v=34" defer></script>
 </body>
 </html>
