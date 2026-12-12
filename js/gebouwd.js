@@ -44,7 +44,7 @@
     var r=track.getBoundingClientRect(),run=Math.max(1,track.offsetHeight-innerHeight);
     var pr=reduce?S:Math.min(S,Math.max(0,(-r.top/run)*S*1.08));
     for(var i=0;i<N;i++){
-      var t=ease(Math.min(1,Math.max(0,pr-i)));
+      var t=i===0?1:ease(Math.min(1,Math.max(0,pr-i)));   // de vloer (010) staat er bij het startbeeld al
       els[i].style.opacity=t;
       els[i].style.transform='translate('+(P[i].dx*(1-t))+'%,'+(P[i].dy*(1-t))+'%)';
     }
@@ -52,7 +52,7 @@
       var s=+k.getAttribute('data-stap'),t=ease(Math.min(1,Math.max(0,pr-s))),van=k.getAttribute('data-van');
       var x=0,y=0;
       if(van==='achter'){x=-(1-t)*100}                 // één vak onder het model vandaan
-      else if(van==='onder'){y=(1-t)*110}              // van onderen omhoog
+      else if(van==='onder'){y=(1-t)*110;k.style.opacity=t}   // van onderen omhoog; onzichtbaar tot de stap
       else{x=(1-t)*250;k.style.opacity=t}              // van rechts binnen
       if(k.hasAttribute('data-op')){                   // daarna nog een verschuiving omhoog, in vakken
         var t2=ease(Math.min(1,Math.max(0,pr-(+k.getAttribute('data-op')))));
@@ -68,7 +68,7 @@
       r.style.opacity=ease(Math.min(1,Math.max(0,pr-(+r.getAttribute('data-toon')))));
     });
     // naam van het onderdeel dat er het laatst bij kwam
-    var cur=pr<=0.02?-1:Math.min(N-1,Math.ceil(pr)-1);
+    var cur=Math.max(0,Math.min(N-1,Math.ceil(pr)-1));   // startbeeld: 01 Vloer
     var f=cur>=0&&P[cur].f?P[cur].f:0;
     if(f!==fase){fase=f;fasen.forEach(function(el){el.classList.toggle('on',+el.getAttribute('data-fase')===f)})}
     if(cur!==last){last=cur;
