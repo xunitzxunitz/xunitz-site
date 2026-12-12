@@ -25,8 +25,7 @@
     {k:'055',z:7, dx:-12,dy:22,  n:'Kozijn',         f:2},   // vanaf hier AFGEWERKT
     {k:'130',z:15,dx:0,  dy:-20, n:'Zetwerk',        f:2},
     {k:'145',z:1, dx:-20,dy:-15, n:'Kader',          f:2},   // achterkader, laag onder alles
-    {k:'150',z:16,dx:-15,dy:20,  n:'Kader',          f:2},
-    {k:'160',z:5, dx:-14,dy:-20, n:'Binnen\u00ADafwerking', f:2, m:1}  // m:1 = binnen het silhouet (masker)
+    {k:'150',z:16,dx:-15,dy:20,  n:'Kader',          f:2}
   ];
   // teksten die per fase wisselen (kop, fasemarkering, margetekst)
   var fasen=[].slice.call(document.querySelectorAll('[data-fase]')),fase=-1;
