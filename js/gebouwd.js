@@ -25,6 +25,8 @@
   ];
   // teksten die per fase wisselen (kop, fasemarkering, margetekst)
   var fasen=[].slice.call(document.querySelectorAll('[data-fase]')),fase=-1;
+  // kaders die van inhoud wisselen vanaf een stap (data-wissel = stap waarop de nieuwe laag verschijnt)
+  var wissels=[].slice.call(document.querySelectorAll('[data-wissel]'));
   var els=P.map(function(p){var i=new Image();i.src='img/gebouwd/'+p.k+'.webp';i.alt='';i.decoding='async';
     if(p.m){var w=document.createElement('div');w.className='g-msk';w.style.zIndex=p.z;w.appendChild(i);box.appendChild(w)}
     else{i.style.zIndex=p.z;box.appendChild(i)}
@@ -88,6 +90,10 @@
     });
     regels.forEach(function(r){
       r.style.opacity=ease(Math.min(1,Math.max(0,pr-(+r.getAttribute('data-toon')))));
+    });
+    wissels.forEach(function(w){
+      var aan=pr>=+w.getAttribute('data-wissel')-0.02,l=w.querySelectorAll('.g-laag');
+      if(l[1].classList.contains('on')!==aan){l[0].classList.toggle('on',!aan);l[1].classList.toggle('on',aan)}
     });
     // naam van het onderdeel dat er het laatst bij kwam
     var cur=pr<=0.02?-1:Math.min(N-1,Math.ceil(pr)-1);
