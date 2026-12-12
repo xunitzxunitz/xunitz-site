@@ -17,6 +17,10 @@
   var els=P.map(function(p){var i=new Image();i.src='img/gebouwd/'+p.k+'.webp';i.alt='';i.decoding='async';i.style.zIndex=p.z;box.appendChild(i);return i});
   // kaders: verschijnen bij de opbouwstap in data-stap en schuiven van rechts naar hun vak
   var kaders=[].slice.call(document.querySelectorAll('[data-stap]'));
+  // doorsnede die groeit: eerst alleen de SIP-panelen, daarna komt de gevelbekleding erbij (rechterstrook)
+  var groei=[].slice.call(document.querySelectorAll('[data-groei]'));
+  // regels die pas bij een latere stap verschijnen (bv. Rc wanden bij de gevelbekleding)
+  var regels=[].slice.call(document.querySelectorAll('[data-toon]'));
   var nr=document.getElementById('g-nr'),naam=document.getElementById('g-naam'),last=-2;
   var S=parseFloat(track.style.getPropertyValue('--stappen'))||P.length;   // scrollstappen, ook die zonder onderdeel
   var N=P.length,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,ticking=false;
@@ -41,6 +45,13 @@
         y+=(1-t2)*(+k.getAttribute('data-dy'))*100;
       }
       k.style.transform='translate('+x+'%,'+y+'%)';
+    });
+    groei.forEach(function(g){
+      var t=ease(Math.min(1,Math.max(0,pr-(+g.getAttribute('data-groei')))));
+      g.style.clipPath='inset(0 '+((1-t)*11.8).toFixed(2)+'% 0 0)';
+    });
+    regels.forEach(function(r){
+      r.style.opacity=ease(Math.min(1,Math.max(0,pr-(+r.getAttribute('data-toon')))));
     });
     // naam van het onderdeel dat er het laatst bij kwam
     var cur=pr<=0.02?-1:Math.min(N-1,Math.ceil(pr)-1);
