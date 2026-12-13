@@ -54,9 +54,13 @@ html{overscroll-behavior-y:none}
 
 /* model: 3 × 3 vakken, 1 vak van links en 1 vak van onder (kolom 2–4, rij 2–4) */
 .g-model{grid-column:2 / 5;grid-row:2 / 5;margin:0 -1px -1px 0;position:relative;z-index:1;background:var(--paper);border:1px solid var(--ink);overflow:hidden}
-.g-box{position:absolute;inset:4%}
+.g-box{position:absolute;inset:4%;transform:translate(12.3%,-3.5%) scale(1.15)}   /* model 15% groter en in het midden van het vak (v62); de schaduw valt rechts */
 /* masker: binnenafwerking alleen zichtbaar binnen het silhouet van de module (schuift er van achteren in) */
 .g-msk{position:absolute;inset:0;-webkit-mask:url(../img/gebouwd/masker.webp) center/100% 100% no-repeat;mask:url(../img/gebouwd/masker.webp) center/100% 100% no-repeat}
+.g-box .g-schaduw{z-index:0}
+/* schetslijnen: de grondribben doorgetrokken, dun en uitlopend; onder het model */
+.g-lijnen{position:absolute;inset:0;width:100%;height:100%;z-index:0;opacity:0;pointer-events:none;overflow:visible}
+.g-lijnen line{stroke-width:7;stroke-linecap:round}
 .g-box img{position:absolute;inset:0;width:100%;height:100%;opacity:0;will-change:transform,opacity;pointer-events:none;user-select:none}
 /* kaders van één vak (kolom 6): zoals in het ontwerp "Gebouwd, constructie" */
 .g-k{position:relative;z-index:2;margin:0 -1px -1px 0;border:1px solid var(--ink);background:var(--paper);display:flex;flex-direction:column;justify-content:space-between;padding:calc(var(--q) * .08);opacity:0;will-change:transform,opacity}
@@ -117,7 +121,7 @@ html{overscroll-behavior-y:none}
 /* versielabel linksboven (alleen werkpagina). De css zet er zijn eigen versie achter:
    staan er twee verschillende nummers, dan laadt de browser nog een oude css. */
 .g-versie{position:fixed;left:8px;top:8px;z-index:50;margin:0;padding:3px 6px;background:var(--paper);color:var(--mute);border:1px solid rgba(11,11,11,.2);font-size:10px;line-height:1.2}
-.g-versie::after{content:" · css 60"}
+.g-versie::after{content:" · css 65"}
 
 @media (max-width:899px),(max-aspect-ratio:1/1){
   .gebouwd{--cols:4}

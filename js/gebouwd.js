@@ -8,25 +8,28 @@
   var qpx=0;
   function zetQ(){var w=parseFloat(getComputedStyle(fase0).gridTemplateColumns);if(w>0){qpx=w;sectie.style.setProperty('--qf',w+'px')}}
   zetQ();addEventListener('resize',zetQ);
-  // k = bestand, z = laag (hoger = voor), dx/dy = herkomst in % van het vierkant
+  // l = lagen [bestand, z] die samen bewegen (z hoger = voor); dx/dy = herkomst in % van het vierkant.
+  // Beelden uit één SketchUp-scène (v61). Onderdelen die in het eindbeeld deels verborgen zijn, zijn gesplitst:
+  // "-achter" = wat in het eindbeeld bedekt is (lage z), zonder achtervoegsel = wat zichtbaar blijft (hoge z).
   var P=[
-    {k:'010',z:2, dx:-35,dy:0,   n:'Vloer (SIP)'},
-    {k:'020',z:3, dx:0,  dy:-25, n:'Vloerregels'},
-    {k:'030',z:4, dx:0,  dy:-30, n:'Hoeken'},
-    {k:'040',z:5, dx:-25,dy:-8,  n:'Wand'},
-    {k:'050',z:6, dx:-12,dy:22,  n:'Wand met opening'},
-    {k:'060',z:8, dx:25, dy:0,   n:'Wand'},
-    {k:'070',z:9, dx:0,  dy:-25, n:'Dakregels'},
-    {k:'080',z:10,dx:0,  dy:-35, n:'Dak (SIP)'},
-    {k:'090',z:11,dx:20, dy:12,  n:'Regelwerk',      f:1},   // vanaf hier BEKLEED
-    {k:'100',z:12,dx:-15,dy:18,  n:'Gevel\u00ADbekleding', f:1},
-    {k:'110',z:13,dx:25, dy:0,   n:'Gevel\u00ADbekleding', f:1},
-    {k:'120',z:14,dx:0,  dy:-30, n:'Dak\u00ADafwerking',   f:1},
-    {k:'055',z:7, dx:-12,dy:22,  n:'Kozijn',         f:2},   // vanaf hier AFGEWERKT
-    {k:'130',z:15,dx:0,  dy:-20, n:'Zetwerk',        f:2},
-    {k:'145',z:1, dx:-20,dy:-15, n:'Kader',          f:2},   // achterkader, laag onder alles
-    {k:'150',z:16,dx:-15,dy:20,  n:'Kader',          f:2}
+    {l:[['010',3]],                 dx:-35,dy:0,   n:'Vloer (SIP)'},
+    {l:[['020',4]],                 dx:0,  dy:-25, n:'Vloerregels'},
+    {l:[['030',5],['034',9],['036',10]], dx:0,dy:-30, n:'Hoeken'},   // 034/036: voorste kolommen, vóór de wanden
+    {l:[['040',6]],                 dx:-25,dy:-8,  n:'Wand'},
+    {l:[['050',7]],                 dx:-12,dy:22,  n:'Wand met opening'},
+    {l:[['060',8]],                 dx:25, dy:0,   n:'Wand'},
+    {l:[['070',11]],                dx:0,  dy:-25, n:'Dakregels'},
+    {l:[['080',12]],                dx:0,  dy:-35, n:'Dak (SIP)'},
+    {l:[['090-achter',13],['090',20]], dx:20, dy:12,  n:'Regelwerk',      f:1},   // vanaf hier BEKLEED
+    {l:[['100-achter',14],['100',21]], dx:-15,dy:18,  n:'Gevel\u00ADbekleding', f:1},
+    {l:[['110-achter',15],['110',22]], dx:25, dy:0,   n:'Gevel\u00ADbekleding', f:1},
+    {l:[['120-achter',16],['120',23]], dx:0,  dy:-30, n:'Dak\u00ADafwerking',   f:1},
+    {l:[['055-achter',17],['055',24]], dx:-12,dy:22,  n:'Kozijn',         f:2},   // vanaf hier AFGEWERKT
+    {l:[['130-achter',2],['130',25]],  dx:0,  dy:-20, n:'Zetwerk',        f:2},
+    {l:[['150-achter',1]],          dx:0,  dy:0,   n:'Kader',          f:2},   // achterste delen van het kader, onder alles
+    {l:[['150',26]],                dx:-15,dy:20,  n:'Kader',          f:2}
   ];
+  var SCHADUW=7.85,LIJNEN=15;   // grondschaduw zodra het dak (080) ligt; schetslijnen met het kader (150)
   // teksten die per fase wisselen (kop, fasemarkering, margetekst)
   var fasen=[].slice.call(document.querySelectorAll('[data-fase]')),fase=-1;
   // kaders die van inhoud wisselen vanaf een stap (data-wissel = stap waarop de nieuwe laag verschijnt)
@@ -35,10 +38,33 @@
   var hwa=document.getElementById('g-hwa'),hwaStap=hwa?+hwa.closest('[data-stap]').getAttribute('data-stap'):0,hwaGespeeld=false,hwaBlob=null,hwaUrl=null,hwaStil=hwa?hwa.getAttribute('src'):'';
   if(hwa&&window.fetch){fetch(hwa.getAttribute('data-anim')).then(function(r){return r.ok?r.blob():null}).then(function(b){hwaBlob=b;if(b&&sp>=0)draw(sp)}).catch(function(){})}
   function hwaStart(){if(!hwaBlob)return false;if(hwaUrl)URL.revokeObjectURL(hwaUrl);hwaUrl=URL.createObjectURL(hwaBlob);hwa.src=hwaUrl;return true}
-  var els=P.map(function(p){var i=new Image();i.src='img/gebouwd/'+p.k+'.webp';i.alt='';i.decoding='async';
-    if(p.m){var w=document.createElement('div');w.className='g-msk';w.style.zIndex=p.z;w.appendChild(i);box.appendChild(w)}
-    else{i.style.zIndex=p.z;box.appendChild(i)}
-    return i});
+  var els=P.map(function(p){return p.l.map(function(l){var i=new Image();i.src='img/gebouwd/'+l[0]+'.webp?v=65';i.alt='';i.decoding='async';
+    i.style.zIndex=l[1];box.appendChild(i);return i})});
+  // grondschaduw (uit de export met en zonder schaduw) en schetslijnen onder de kubus, beide onder het model
+  var sch=new Image();sch.src='img/gebouwd/schaduw.webp?v=65';sch.alt='';sch.className='g-schaduw';box.appendChild(sch);
+  var lijnen=document.createElementNS('http://www.w3.org/2000/svg','svg');lijnen.setAttribute('class','g-lijnen');lijnen.setAttribute('viewBox','0 0 5000 5000');lijnen.setAttribute('aria-hidden','true');
+  (function(){   // schetslijnen onder het model: de grondribben doorgetrokken voorbij de drie zichtbare onderhoeken
+    // (B links voor, C voor, D rechts achter), in het 5000-raster van de export; elke lijn loopt vanaf de hoek uit naar transparant
+    var B=[676,3769],C=[2811,4194],D=[3385,3156],NS='http://www.w3.org/2000/svg',defs=document.createElementNS(NS,'defs'),n=0;
+    function r(p,q){var dx=q[0]-p[0],dy=q[1]-p[1],l=Math.hypot(dx,dy);return [dx/l,dy/l]}
+    var bc=r(B,C),cd=r(C,D);
+    // [hoek, richting naar buiten, lengte]; de verborgen ribben bij B en D in perspectief, gemeten aan de vloerplaat (010):
+    // linkerrib (achter-links → voor-links) en achterrib (achter-links → achter-rechts)
+    var li=r([1661,2802],[728,3649]),ac=r([1661,2802],[3348,3055]);
+    [[B,[-bc[0],-bc[1]],620],[B,li,520],
+     [C,bc,620],[C,[-cd[0],-cd[1]],560],
+     [D,cd,520],[D,ac,620]].forEach(function(e){
+      var p=e[0],u=e[1],x1=p[0]-u[0]*40,y1=p[1]-u[1]*40,x2=p[0]+u[0]*e[2],y2=p[1]+u[1]*e[2],id='g-sl'+(n++);
+      var g=document.createElementNS(NS,'linearGradient');g.id=id;g.setAttribute('gradientUnits','userSpaceOnUse');
+      g.setAttribute('x1',x1);g.setAttribute('y1',y1);g.setAttribute('x2',x2);g.setAttribute('y2',y2);
+      g.innerHTML='<stop offset="0" stop-color="#0b0b0b" stop-opacity=".7"/><stop offset="1" stop-color="#0b0b0b" stop-opacity="0"/>';
+      defs.appendChild(g);
+      var ln=document.createElementNS(NS,'line');ln.setAttribute('x1',x1);ln.setAttribute('y1',y1);ln.setAttribute('x2',x2);ln.setAttribute('y2',y2);
+      ln.setAttribute('stroke','url(#'+id+')');lijnen.appendChild(ln);
+    });
+    lijnen.insertBefore(defs,lijnen.firstChild);
+  })();
+  box.appendChild(lijnen);;
   // kaders: verschijnen bij de opbouwstap in data-stap en schuiven van rechts naar hun vak
   var kaders=[].slice.call(document.querySelectorAll('[data-stap],[data-weg]'));
   // doorsnede die groeit: eerst alleen de SIP-panelen, daarna komt de gevelbekleding erbij (rechterstrook)
@@ -71,10 +97,11 @@
   }
   function draw(pr){
     for(var i=0;i<N;i++){
-      var t=ease(Math.min(1,Math.max(0,pr-i)));
-      els[i].style.opacity=t;
-      els[i].style.transform='translate('+(P[i].dx*(1-t))+'%,'+(P[i].dy*(1-t))+'%)';
+      var t=ease(Math.min(1,Math.max(0,pr-i))),tr='translate('+(P[i].dx*(1-t))+'%,'+(P[i].dy*(1-t))+'%)';
+      for(var j=0;j<els[i].length;j++){els[i][j].style.opacity=t;els[i][j].style.transform=tr}
     }
+    sch.style.opacity=ease(Math.min(1,Math.max(0,(pr-SCHADUW)/0.6)));
+    lijnen.style.opacity=ease(Math.min(1,Math.max(0,(pr-LIJNEN-0.6)/0.4)));
     // bovenkant van de gevelbekleding (g-mat, 2 vakken hoog) t.o.v. zijn eindplek, in vakken
     var mat=document.getElementById('g-mat'),matOp=9;
     if(mat){var tm=ease(Math.min(1,Math.max(0,pr-(+mat.getAttribute('data-stap')))));matOp=(1-tm)*2.2}
