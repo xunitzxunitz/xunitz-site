@@ -12,3 +12,7 @@
 ## Lettertypes
 - Instrument Sans komt alleen uit eigen bestanden in `css/fonts/` (400, 500, 700; licentie in `css/fonts/OFL.txt`). Niet via Google Fonts laden.
 - IBM Plex Mono komt via Google Fonts.
+
+## Open punten
+- iPhone: kop "GEBOUWD." valt bij openen deels buiten beeld (pas oppakken als de rest klaar is).
+- Labels te klein (8–10,5 px) en grijs `--mute` te weinig contrast (≈4,0:1, norm 4,5:1).
