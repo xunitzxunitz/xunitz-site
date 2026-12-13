@@ -29,7 +29,7 @@
     {l:[['150-achter',1]],          dx:0,  dy:0,   n:'Kader',          f:2},   // achterste delen van het kader, onder alles
     {l:[['150',26]],                dx:-15,dy:20,  n:'Kader',          f:2}
   ];
-  var SCHADUW=7.85,LIJNEN=15;   // grondschaduw zodra het dak (080) ligt; schetslijnen met het kader (150)
+  var SCHADUW=7.85,LIJNEN=15,KADER=15;   // grondschaduw zodra het dak (080) ligt; schetslijnen met het kader (150)
   // teksten die per fase wisselen (kop, fasemarkering, margetekst)
   var fasen=[].slice.call(document.querySelectorAll('[data-fase]')),fase=-1;
   // kaders die van inhoud wisselen vanaf een stap (data-wissel = stap waarop de nieuwe laag verschijnt)
@@ -38,10 +38,10 @@
   var hwa=document.getElementById('g-hwa'),hwaStap=hwa?+hwa.closest('[data-stap]').getAttribute('data-stap'):0,hwaGespeeld=false,hwaBlob=null,hwaUrl=null,hwaStil=hwa?hwa.getAttribute('src'):'';
   if(hwa&&window.fetch){fetch(hwa.getAttribute('data-anim')).then(function(r){return r.ok?r.blob():null}).then(function(b){hwaBlob=b;if(b&&sp>=0)draw(sp)}).catch(function(){})}
   function hwaStart(){if(!hwaBlob)return false;if(hwaUrl)URL.revokeObjectURL(hwaUrl);hwaUrl=URL.createObjectURL(hwaBlob);hwa.src=hwaUrl;return true}
-  var els=P.map(function(p){return p.l.map(function(l){var i=new Image();i.src='img/gebouwd/'+l[0]+'.webp?v=73';i.alt='';i.decoding='async';
+  var els=P.map(function(p){return p.l.map(function(l){var i=new Image();i.src='img/gebouwd/'+l[0]+'.webp?v=74';i.alt='';i.decoding='async';
     i.style.zIndex=l[1];box.appendChild(i);return i})});
   // grondschaduw (uit de export met en zonder schaduw) en schetslijnen onder de kubus, beide onder het model
-  var sch=new Image();sch.src='img/gebouwd/schaduw.webp?v=73';sch.alt='';sch.className='g-schaduw';box.appendChild(sch);
+  var sch=new Image();sch.src='img/gebouwd/schaduw.webp?v=74';sch.alt='';sch.className='g-schaduw';box.appendChild(sch);
   var lijnen=document.createElementNS('http://www.w3.org/2000/svg','svg');lijnen.setAttribute('class','g-lijnen');lijnen.setAttribute('viewBox','0 0 5000 5000');lijnen.setAttribute('aria-hidden','true');
   (function(){   // schetslijnen onder het model: de grondribben doorgetrokken voorbij de drie zichtbare onderhoeken
     // (B links voor, C voor, D rechts achter), in het 5000-raster van de export; elke lijn loopt vanaf de hoek uit naar transparant
@@ -144,10 +144,18 @@
       if(hAan&&!hwaGespeeld){hwaGespeeld=hwaStart()}
       else if(!hAan&&hwaGespeeld&&pr<hwaStap+0.5){hwaGespeeld=false;hwa.src=hwaStil}
     }
+    // data-wissel="10,15": laag 1 vanaf stap 10, laag 2 vanaf stap 15
     wissels.forEach(function(w){
-      var aan=pr>=+w.getAttribute('data-wissel')-0.02,l=w.querySelectorAll('.g-laag');
-      if(l[1].classList.contains('on')!==aan){l[0].classList.toggle('on',!aan);l[1].classList.toggle('on',aan)}
+      var n=0,l=w.querySelectorAll('.g-laag');
+      w.getAttribute('data-wissel').split(',').forEach(function(s){if(pr>=+s-0.02)n++});
+      for(var j=0;j<l.length;j++){if(l[j].classList.contains('on')!==(j===n))l[j].classList.toggle('on',j===n)}
     });
+    // bij het kader (stap 16): de houten gevel schuift één vak omhoog naar de plek van Rc, de andere drie gevels verdwijnen
+    if(mat){var tk=ease(Math.min(1,Math.max(0,pr-KADER))),mv=mat.querySelectorAll('.g-mat-v');
+      for(var j=0;j<mv.length;j++){
+        if(j===0)mv[j].style.transform=tk?'translateY('+(-tk*qpx).toFixed(2)+'px)':'';
+        else mv[j].style.opacity=1-tk;
+      }}
     // naam van het onderdeel dat er het laatst bij kwam
     var cur=pr<=0.02?-1:Math.min(N-1,Math.ceil(pr)-1);
     var f=cur>=0&&P[cur].f?P[cur].f:0;
