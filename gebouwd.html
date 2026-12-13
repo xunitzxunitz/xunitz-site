@@ -8,13 +8,13 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&display=swap">
 <!-- zelfde basis als de site; style.css wordt alleen gelezen, niet aangepast -->
 <link rel="stylesheet" href="css/style.css?v=20261213-0900">
-<link rel="stylesheet" href="css/gebouwd.css?v=76">
+<link rel="stylesheet" href="css/gebouwd.css?v=78">
 </head>
 <body>
 <main>
 
 <!-- versielabel voor de werkpagina; niet meenemen naar index.html -->
-<p class="g-versie mono" aria-hidden="true">Versie 76</p>
+<p class="g-versie mono" aria-hidden="true">Versie 78</p>
 
 <!-- 02 — GEBOUWD: Gebouwd · Bekleed · Afgewerkt (blanco opzet, 7 × 5 vakken per fase)
      Na goedkeuring: dit hele <section>-blok onder sectie 1 in index.html plakken
@@ -42,13 +42,13 @@
         <!-- HWA-detail: verschijnt alleen bij het kader (stap 16), groot in het 2×2-vak k6–7, r3–4 (waar de gevels verdwijnen) -->
     <figure class="g-k g-hoek g-hoek-groot" id="g-hoek2" style="grid-column:6 / 8;grid-row:3 / 5"><img src="img/gebouwd/hwa-afwatering.svg" alt="Detail hemelwaterafvoer: het water loopt van het dak via het zetwerk in de hoek naar beneden"><figcaption class="g-k-l mono">Detail<br>hemelwaterafvoer</figcaption></figure>
     <!-- kader 1: kolom 5, rij 2; staat er vanaf het startbeeld (geen data-stap) -->
-    <div class="g-k" id="g-k1" style="grid-column:5;grid-row:2;opacity:1"><div class="g-k-n">SIPS</div><div class="g-k-l mono"><span lang="en">Structural<br>insulated<br>panel<br>system</span></div></div>
+    <div class="g-k" id="g-k1" data-uit="15" style="grid-column:5;grid-row:2;opacity:1"><div class="g-k-n">SIPS</div><div class="g-k-l mono"><span lang="en">Structural<br>insulated<br>panel<br>system</span></div></div>
     <!-- kader 2: detail vloer/wand; komt als wand 060 staat (stap 06) van achter het model naar k5, r3 en schuift bij gevelbekleding 110 (stap 11) naar k5, r4 -->
-    <figure class="g-k g-k-foto g-k-achter" id="g-k2" data-stap="5" data-van="achter" data-op="10" data-dy="-1" style="grid-column:5;grid-row:4"><img src="img/gebouwd/detail-vloer-wand-zonder-zetwerk.webp" data-groei="9" alt="Doorsnede vloer en wand: SIP-panelen, bij de materialen aangevuld met regelwerk en gevelbekleding"><img src="img/gebouwd/detail-vloer-wand.webp" data-groei="9" data-toon="15" alt=""><figcaption class="g-k-l mono">Detail<br>vloer<br>wand</figcaption></figure>
+    <figure class="g-k g-k-foto g-k-achter" id="g-k2" data-uit="15" data-stap="5" data-van="achter" data-op="10" data-dy="-1" style="grid-column:5;grid-row:4"><img src="img/gebouwd/detail-vloer-wand-zonder-zetwerk.webp" data-groei="9" alt="Doorsnede vloer en wand: SIP-panelen, bij de materialen aangevuld met regelwerk en gevelbekleding"><img src="img/gebouwd/detail-vloer-wand.webp" data-groei="9" data-toon="14" alt=""><figcaption class="g-k-l mono">Detail<br>vloer<br>wand</figcaption></figure>
     <!-- kader 5: detail dak / wand, k5 r3, boven het detail vloer / wand; komt bij de dakafwerking 120 (stap 12) van boven, achter SIPS langs -->
-    <figure class="g-k g-k-foto g-k-achter" id="g-k5" data-stap="11" data-van="boven" style="grid-column:5;grid-row:3"><img src="img/gebouwd/detail-dak-wand-zonder-zetwerk.webp" alt="Doorsnede dak en wand met gevelbekleding"><img src="img/gebouwd/detail-dak-wand.webp" data-toon="15" alt=""><figcaption class="g-k-l mono">Detail<br>dak<br>wand</figcaption></figure>
+    <figure class="g-k g-k-foto g-k-achter" id="g-k5" data-uit="15" data-stap="11" data-van="boven" style="grid-column:5;grid-row:3"><img src="img/gebouwd/detail-dak-wand-zonder-zetwerk.webp" alt="Doorsnede dak en wand met gevelbekleding"><img src="img/gebouwd/detail-dak-wand.webp" data-toon="14" alt=""><figcaption class="g-k-l mono">Detail<br>dak<br>wand</figcaption></figure>
     <!-- kader 3: komt bij de eerste wand (040) van boven in k7 naar k7, r2; wisselt van 172 mm naar GEVEL zodra de gevelmaterialen staan en bij het kader naar HWA (data-wissel="10,15") -->
-    <div class="g-k g-k-lagen" id="g-k3" data-stap="3" data-van="boven" data-wissel="10,15" style="grid-column:7;grid-row:2">
+    <div class="g-k g-k-lagen" id="g-k3" data-stap="3" data-van="boven" data-wissel="10,15" data-naar="15" data-naar-x="-2" data-naar-y="1" style="grid-column:7;grid-row:2">
       <div class="g-laag on"><div class="g-k-n">172<small>mm</small></div><div class="g-k-l mono">Samenstelling:<br>OSB 15&nbsp;<span class="g-lc">mm</span><br>PUR 142&nbsp;<span class="g-lc">mm</span><br>OSB 15&nbsp;<span class="g-lc">mm</span></div></div>
       <div class="g-laag"><div class="g-k-n">GEVEL</div><div class="g-k-l mono">Referentiewoning:<br>Houten delen<br>Aluminium<br>Gevelplaten<br>Gymzaalvloer</div></div>
       <div class="g-laag"><div class="g-k-n">HWA</div><div class="g-k-l mono">Afwatering<br>in hoeken</div></div>
@@ -61,8 +61,8 @@
     <div class="g-mat" id="g-mat" data-stap="9" data-van="onder" role="img" aria-label="Vier gevelmaterialen van de referentiewoning: houten delen, aluminium, gevelplaten, gymzaalvloer">
       <!-- volgorde: houten delen, aluminium, gevelplaten, gymzaalvloer -->
       <!-- bij kader achter 145 (stap 16) krijgen de materialen hun kader: de ingekaderde versie vloeit eroverheen -->
-      <span class="g-mat-v"><img src="img/gebouwd/gevel-3.webp" alt=""><img src="img/gebouwd/materiaal-3.webp" alt="" data-toon="15"></span><span class="g-mat-v"><img src="img/gebouwd/gevel-4.webp" alt=""><img src="img/gebouwd/materiaal-4.webp" alt="" data-toon="15"></span>
-      <span class="g-mat-v"><img src="img/gebouwd/gevel-1.webp" alt=""><img src="img/gebouwd/materiaal-1.webp" alt="" data-toon="15"></span><span class="g-mat-v"><img src="img/gebouwd/gevel-2.webp" alt=""><img src="img/gebouwd/materiaal-2.webp" alt="" data-toon="15"></span>
+      <span class="g-mat-v"><img src="img/gebouwd/gevel-3.webp" alt=""><img src="img/gebouwd/materiaal-3.webp" alt="" data-toon="14"></span><span class="g-mat-v"><img src="img/gebouwd/gevel-4.webp" alt=""><img src="img/gebouwd/materiaal-4.webp" alt="" data-toon="14"></span>
+      <span class="g-mat-v"><img src="img/gebouwd/gevel-1.webp" alt=""><img src="img/gebouwd/materiaal-1.webp" alt="" data-toon="14"></span><span class="g-mat-v"><img src="img/gebouwd/gevel-2.webp" alt=""><img src="img/gebouwd/materiaal-2.webp" alt="" data-toon="14"></span>
     </div>
     <!-- naam van het onderdeel dat wordt toegevoegd: kolom 1, rij 4, linksonder in de hoek -->
     <p class="g-onderdeel" aria-live="polite"><span class="g-on-nr mono mute" id="g-nr"></span><span class="g-on-naam" id="g-naam"></span></p>
@@ -71,6 +71,6 @@
 </section>
 
 </main>
-<script src="js/gebouwd.js?v=76" defer></script>
+<script src="js/gebouwd.js?v=78" defer></script>
 </body>
 </html>
