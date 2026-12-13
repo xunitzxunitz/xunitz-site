@@ -89,8 +89,17 @@ html{overscroll-behavior-y:none}
 .g-mat img{display:block;width:100%;height:100%;object-fit:cover}
 
 /* onderdeelnaam: kolom 1, rij 4, linksonder in het vak */
-.g-onderdeel{grid-column:1;grid-row:4;align-self:stretch;justify-content:flex-end;margin:0 -1px -1px 0;border:1px solid var(--ink);  /* kader als SIPS: rand op de rasterlijnen, geen grijs vlak meer (v35) */
-  padding:calc(var(--q) * .14);display:flex;flex-direction:column;gap:calc(var(--q) * .04)}
+.g-onderdeel{grid-column:1;grid-row:4;align-self:stretch;position:relative;margin:0 -1px -1px 0;border:1px solid var(--ink);
+  padding:calc(var(--qf) * .08);display:flex;flex-direction:column;justify-content:flex-start}   /* stappenvak (v82): 4 × 4 vulling van onderen, mono */
+.g-vul{position:absolute;inset:0;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(4,1fr);pointer-events:none}
+.g-vul i{background:#dcd9d2;opacity:0;transition:opacity .3s}
+.g-vul i.on{opacity:1}
+.g-on-fase,.g-on-nr,.g-onderdeel .g-on-naam{position:relative;text-transform:uppercase}
+.g-on-fase,.g-on-nr{font-size:max(8px,calc(var(--qf) * .048));letter-spacing:.06em}
+.g-on-fase::before{content:"";display:inline-block;width:.62em;height:.62em;background:var(--ink);margin-right:.5em;vertical-align:.02em}
+.g-on-fase:empty::before{display:none}
+.g-onderdeel .g-on-naam{margin-top:auto;font-family:"IBM Plex Mono",ui-monospace,monospace;font-weight:500;letter-spacing:0;line-height:1.05;font-size:max(12px,calc(var(--qf) * .095))}
+.g-on-nr{margin-top:calc(var(--qf) * .03);color:var(--mute)}
 .g-visu{grid-column:4;grid-row:2;justify-self:end;align-self:start;position:relative;z-index:2;margin:calc(var(--q) * .14) 6px 0 0;padding:0;writing-mode:vertical-rl;white-space:nowrap}
 .g-on-naam{text-transform:uppercase;hyphens:manual;overflow-wrap:normal;font-family:var(--display);font-weight:400;font-feature-settings:"ss05" 1,"ss06" 1,"ss07" 1,"ss08" 1;letter-spacing:-.03em;line-height:1;font-size:max(13px,calc(var(--qf) * .11))}
 
@@ -126,7 +135,7 @@ html{overscroll-behavior-y:none}
 /* versielabel linksboven (alleen werkpagina). De css zet er zijn eigen versie achter:
    staan er twee verschillende nummers, dan laadt de browser nog een oude css. */
 .g-versie{position:fixed;left:8px;top:8px;z-index:50;margin:0;padding:3px 6px;background:var(--paper);color:var(--mute);border:1px solid rgba(11,11,11,.2);font-size:10px;line-height:1.2}
-.g-versie::after{content:" · css 80"}
+.g-versie::after{content:" · css 82"}
 
 @media (max-width:899px),(max-aspect-ratio:1/1){
   .gebouwd{--cols:4}

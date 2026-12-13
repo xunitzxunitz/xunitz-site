@@ -38,10 +38,10 @@
   var hwa=document.getElementById('g-hwa'),hwaStap=hwa?+hwa.closest('[data-stap]').getAttribute('data-stap'):0,hwaGespeeld=false,hwaBlob=null,hwaUrl=null,hwaStil=hwa?hwa.getAttribute('src'):'';
   if(hwa&&window.fetch){fetch(hwa.getAttribute('data-anim')).then(function(r){return r.ok?r.blob():null}).then(function(b){hwaBlob=b;if(b&&sp>=0)draw(sp)}).catch(function(){})}
   function hwaStart(){if(!hwaBlob)return false;if(hwaUrl)URL.revokeObjectURL(hwaUrl);hwaUrl=URL.createObjectURL(hwaBlob);hwa.src=hwaUrl;return true}
-  var els=P.map(function(p){return p.l.map(function(l){var i=new Image();i.src='img/gebouwd/'+l[0]+'.webp?v=80';i.alt='';i.decoding='async';
+  var els=P.map(function(p){return p.l.map(function(l){var i=new Image();i.src='img/gebouwd/'+l[0]+'.webp?v=82';i.alt='';i.decoding='async';
     i.style.zIndex=l[1];box.appendChild(i);return i})});
   // grondschaduw (uit de export met en zonder schaduw) en schetslijnen onder de kubus, beide onder het model
-  var sch=new Image();sch.src='img/gebouwd/schaduw.webp?v=80';sch.alt='';sch.className='g-schaduw';box.appendChild(sch);
+  var sch=new Image();sch.src='img/gebouwd/schaduw.webp?v=82';sch.alt='';sch.className='g-schaduw';box.appendChild(sch);
   var lijnen=document.createElementNS('http://www.w3.org/2000/svg','svg');lijnen.setAttribute('class','g-lijnen');lijnen.setAttribute('viewBox','0 0 5000 5000');lijnen.setAttribute('aria-hidden','true');
   (function(){   // schetslijnen onder het model: de grondribben doorgetrokken voorbij de drie zichtbare onderhoeken
     // (B links voor, C voor, D rechts achter), in het 5000-raster van de export; elke lijn loopt vanaf de hoek uit naar transparant
@@ -75,6 +75,10 @@
   // regels die pas bij een latere stap verschijnen (bv. Rc wanden bij de gevelbekleding)
   var regels=[].slice.call(document.querySelectorAll('[data-toon]'));
   var nr=document.getElementById('g-nr'),naam=document.getElementById('g-naam'),last=-2;
+  // stappenvak: 16 vierkanten (4 × 4), gevuld van onderen: onderste rij links → rechts, dan de rij erboven
+  var vul=document.getElementById('g-vul'),vak=[],faseNm=document.getElementById('g-fase'),FN=['Gebouwd','Bekleed','Afgewerkt'];
+  if(vul)for(var b=0;b<16;b++){var c=document.createElement('i');vul.appendChild(c)}
+  if(vul)for(var b=0;b<P.length;b++){var r=3-Math.floor(b/4),k=b%4;vak.push(vul.children[r*4+k])}
   var S=parseFloat(track.style.getPropertyValue('--stappen'))||P.length;   // scrollstappen, ook die zonder onderdeel
   var N=P.length,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   function ease(t){return 1-Math.pow(1-t,3)}
@@ -180,8 +184,10 @@
     var f=cur>=0&&P[cur].f?P[cur].f:0;
     if(f!==fase){fase=f;fasen.forEach(function(el){el.classList.toggle('on',+el.getAttribute('data-fase')===f)})}
     if(cur!==last){last=cur;
-      nr.textContent=cur<0?'':String(cur+1).padStart(2,'0')+' / '+String(N).padStart(2,'0');
-      naam.textContent=cur<0?'':P[cur].n;}
+      nr.textContent=cur<0?'':'Stap '+String(cur+1).padStart(2,'0')+' / '+String(N).padStart(2,'0');
+      naam.textContent=cur<0?'':P[cur].n;
+      if(faseNm)faseNm.textContent=cur<0?'':FN[f];
+      for(var j=0;j<vak.length;j++)vak[j].classList.toggle('on',j<=cur);}
   }
   addEventListener('scroll',volg,{passive:true});
   addEventListener('resize',function(){sp=-1;volg()});
