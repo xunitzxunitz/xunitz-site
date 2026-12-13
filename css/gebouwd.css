@@ -92,8 +92,11 @@ html{overscroll-behavior-y:none}
 .g-onderdeel{grid-column:1;grid-row:4;align-self:stretch;position:relative;margin:0 -1px -1px 0;border:1px solid var(--ink);
   padding:calc(var(--qf) * .08);display:flex;flex-direction:column;justify-content:flex-start}   /* stappenvak (v82): 4 × 4 vulling van onderen, mono */
 .g-vul{position:absolute;inset:0;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(4,1fr);pointer-events:none}
-.g-vul i{background:#dcd9d2;opacity:0;transition:opacity .3s}
-.g-vul i.on{opacity:1}
+.g-vul i{position:relative;border-right:1px solid rgba(11,11,11,.14);border-bottom:1px solid rgba(11,11,11,.14)}   /* zichtbaar 4 × 4 raster (v83) */
+.g-vul i:nth-child(4n){border-right:0}
+.g-vul i:nth-child(n+13){border-bottom:0}
+.g-vul i::after{content:"";position:absolute;inset:0;background:#dcd9d2;opacity:0;transition:opacity .3s}
+.g-vul i.on::after{opacity:1}
 .g-on-fase,.g-on-nr,.g-onderdeel .g-on-naam{position:relative;text-transform:uppercase}
 .g-on-fase,.g-on-nr{font-size:max(8px,calc(var(--qf) * .048));letter-spacing:.06em}
 .g-on-fase::before{content:"";display:inline-block;width:.62em;height:.62em;background:var(--ink);margin-right:.5em;vertical-align:.02em}
@@ -135,7 +138,7 @@ html{overscroll-behavior-y:none}
 /* versielabel linksboven (alleen werkpagina). De css zet er zijn eigen versie achter:
    staan er twee verschillende nummers, dan laadt de browser nog een oude css. */
 .g-versie{position:fixed;left:8px;top:8px;z-index:50;margin:0;padding:3px 6px;background:var(--paper);color:var(--mute);border:1px solid rgba(11,11,11,.2);font-size:10px;line-height:1.2}
-.g-versie::after{content:" · css 82"}
+.g-versie::after{content:" · css 83"}
 
 @media (max-width:899px),(max-aspect-ratio:1/1){
   .gebouwd{--cols:4}

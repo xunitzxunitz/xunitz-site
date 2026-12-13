@@ -38,10 +38,10 @@
   var hwa=document.getElementById('g-hwa'),hwaStap=hwa?+hwa.closest('[data-stap]').getAttribute('data-stap'):0,hwaGespeeld=false,hwaBlob=null,hwaUrl=null,hwaStil=hwa?hwa.getAttribute('src'):'';
   if(hwa&&window.fetch){fetch(hwa.getAttribute('data-anim')).then(function(r){return r.ok?r.blob():null}).then(function(b){hwaBlob=b;if(b&&sp>=0)draw(sp)}).catch(function(){})}
   function hwaStart(){if(!hwaBlob)return false;if(hwaUrl)URL.revokeObjectURL(hwaUrl);hwaUrl=URL.createObjectURL(hwaBlob);hwa.src=hwaUrl;return true}
-  var els=P.map(function(p){return p.l.map(function(l){var i=new Image();i.src='img/gebouwd/'+l[0]+'.webp?v=82';i.alt='';i.decoding='async';
+  var els=P.map(function(p){return p.l.map(function(l){var i=new Image();i.src='img/gebouwd/'+l[0]+'.webp?v=83';i.alt='';i.decoding='async';
     i.style.zIndex=l[1];box.appendChild(i);return i})});
   // grondschaduw (uit de export met en zonder schaduw) en schetslijnen onder de kubus, beide onder het model
-  var sch=new Image();sch.src='img/gebouwd/schaduw.webp?v=82';sch.alt='';sch.className='g-schaduw';box.appendChild(sch);
+  var sch=new Image();sch.src='img/gebouwd/schaduw.webp?v=83';sch.alt='';sch.className='g-schaduw';box.appendChild(sch);
   var lijnen=document.createElementNS('http://www.w3.org/2000/svg','svg');lijnen.setAttribute('class','g-lijnen');lijnen.setAttribute('viewBox','0 0 5000 5000');lijnen.setAttribute('aria-hidden','true');
   (function(){   // schetslijnen onder het model: de grondribben doorgetrokken voorbij de drie zichtbare onderhoeken
     // (B links voor, C voor, D rechts achter), in het 5000-raster van de export; elke lijn loopt vanaf de hoek uit naar transparant
@@ -75,10 +75,17 @@
   // regels die pas bij een latere stap verschijnen (bv. Rc wanden bij de gevelbekleding)
   var regels=[].slice.call(document.querySelectorAll('[data-toon]'));
   var nr=document.getElementById('g-nr'),naam=document.getElementById('g-naam'),last=-2;
-  // stappenvak: 16 vierkanten (4 × 4), gevuld van onderen: onderste rij links → rechts, dan de rij erboven
+  // stappenvak: 16 vierkanten (4 × 4) in een zichtbaar raster
   var vul=document.getElementById('g-vul'),vak=[],faseNm=document.getElementById('g-fase'),FN=['Gebouwd','Bekleed','Afgewerkt'];
   if(vul)for(var b=0;b<16;b++){var c=document.createElement('i');vul.appendChild(c)}
-  if(vul)for(var b=0;b<P.length;b++){var r=3-Math.floor(b/4),k=b%4;vak.push(vul.children[r*4+k])}
+  // volgorde: eerst de onderste rij van links naar rechts, daarna stapelen de blokjes willekeurig omhoog:
+  // telkens een willekeurige kolom die nog niet vol is, op het laagste vrije vak. Vaste startwaarde, dus elke keer dezelfde volgorde.
+  if(vul){var hoogte=[1,1,1,1],zaad=7;
+    function kans(){zaad=(zaad*16807)%2147483647;return zaad/2147483647}
+    for(var b=0;b<4;b++)vak.push(vul.children[12+b]);
+    while(vak.length<16){var vrij=[];for(var k=0;k<4;k++)if(hoogte[k]<4)vrij.push(k);
+      var kk=vrij[Math.floor(kans()*vrij.length)];vak.push(vul.children[(3-hoogte[kk])*4+kk]);hoogte[kk]++;}
+    vak=vak.slice(0,P.length);}
   var S=parseFloat(track.style.getPropertyValue('--stappen'))||P.length;   // scrollstappen, ook die zonder onderdeel
   var N=P.length,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   function ease(t){return 1-Math.pow(1-t,3)}
