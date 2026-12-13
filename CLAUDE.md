@@ -1,0 +1,14 @@
+# XUNITZ-site — werkafspraken voor Claude
+
+## Pushen en publiceren
+- Push of publiceer nooit iets zonder eerst te vragen. Dit geldt in elke sessie, ook in nieuwe.
+- Laat eerst zien wat er verandert (welke bestanden, wat het effect is) en vraag per keer toestemming.
+- Noem bij de vraag de branch. `main` gaat direct live via GitHub Pages.
+
+## Versies
+- Verhoog bij een wijziging in CSS of JS het `?v=`-nummer in de `<link>`/`<script>` van de betreffende HTML-pagina's, zodat browsers de nieuwe versie ophalen.
+- `gebouwd.html` heeft een versielabel ("Versie NN" in de HTML, "css NN" in `css/gebouwd.css`). Houd die gelijk met het `?v=`-nummer van `gebouwd.css`.
+
+## Lettertypes
+- Instrument Sans komt alleen uit eigen bestanden in `css/fonts/` (400, 500, 700; licentie in `css/fonts/OFL.txt`). Niet via Google Fonts laden.
+- IBM Plex Mono komt via Google Fonts.
