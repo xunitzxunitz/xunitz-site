@@ -38,10 +38,10 @@
   var hwa=document.getElementById('g-hwa'),hwaStap=hwa?+hwa.closest('[data-stap]').getAttribute('data-stap'):0,hwaGespeeld=false,hwaBlob=null,hwaUrl=null,hwaStil=hwa?hwa.getAttribute('src'):'';
   if(hwa&&window.fetch){fetch(hwa.getAttribute('data-anim')).then(function(r){return r.ok?r.blob():null}).then(function(b){hwaBlob=b;if(b&&sp>=0)draw(sp)}).catch(function(){})}
   function hwaStart(){if(!hwaBlob)return false;if(hwaUrl)URL.revokeObjectURL(hwaUrl);hwaUrl=URL.createObjectURL(hwaBlob);hwa.src=hwaUrl;return true}
-  var els=P.map(function(p){return p.l.map(function(l){var i=new Image();i.src='img/gebouwd/'+l[0]+'.webp?v=79';i.alt='';i.decoding='async';
+  var els=P.map(function(p){return p.l.map(function(l){var i=new Image();i.src='img/gebouwd/'+l[0]+'.webp?v=80';i.alt='';i.decoding='async';
     i.style.zIndex=l[1];box.appendChild(i);return i})});
   // grondschaduw (uit de export met en zonder schaduw) en schetslijnen onder de kubus, beide onder het model
-  var sch=new Image();sch.src='img/gebouwd/schaduw.webp?v=79';sch.alt='';sch.className='g-schaduw';box.appendChild(sch);
+  var sch=new Image();sch.src='img/gebouwd/schaduw.webp?v=80';sch.alt='';sch.className='g-schaduw';box.appendChild(sch);
   var lijnen=document.createElementNS('http://www.w3.org/2000/svg','svg');lijnen.setAttribute('class','g-lijnen');lijnen.setAttribute('viewBox','0 0 5000 5000');lijnen.setAttribute('aria-hidden','true');
   (function(){   // schetslijnen onder het model: de grondribben doorgetrokken voorbij de drie zichtbare onderhoeken
     // (B links voor, C voor, D rechts achter), in het 5000-raster van de export; elke lijn loopt vanaf de hoek uit naar transparant
@@ -64,7 +64,10 @@
     });
     lijnen.insertBefore(defs,lijnen.firstChild);
   })();
-  box.appendChild(lijnen);;
+  box.appendChild(lijnen);
+  // markering van het HWA-detail op het model: een vierkant om de voorste bovenhoek, in het 5000-raster van de export; verschijnt met het HWA-detail
+  var mark=document.createElementNS('http://www.w3.org/2000/svg','svg');mark.setAttribute('class','g-mark');mark.setAttribute('viewBox','0 0 5000 5000');mark.setAttribute('aria-hidden','true');
+  mark.innerHTML='<rect x="2518" y="1520" width="660" height="660"/>';box.appendChild(mark);;
   // kaders: verschijnen bij de opbouwstap in data-stap en schuiven van rechts naar hun vak
   var kaders=[].slice.call(document.querySelectorAll('[data-stap],[data-weg],[data-uit]'));
   // doorsnede die groeit: eerst alleen de SIP-panelen, daarna komt de gevelbekleding erbij (rechterstrook)
@@ -165,6 +168,7 @@
     if(mat){var tk=ease(Math.min(1,Math.max(0,pr-KADER))),mv=mat.querySelectorAll('.g-mat-v');
       for(var j=0;j<mv.length;j++)mv[j].style.opacity=1-tk;}
     // HWA-detail: verschijnt alleen bij het kader en groeit in k6–7, r3–4 vanuit één vak (linksboven) naar 2×2
+    mark.style.opacity=ease(Math.min(1,Math.max(0,pr-KADER)));
     var hl=document.getElementById('g-hwa-label');
     if(hl){var tl=ease(Math.min(1,Math.max(0,pr-KADER)));hl.style.opacity=tl;hl.style.visibility=tl>0?'':'hidden';}
     var hg=document.getElementById('g-hoek2');
