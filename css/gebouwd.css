@@ -105,8 +105,10 @@ html{overscroll-behavior-y:none}
 .g-wissel>*{grid-area:1 / 1;transition:opacity .35s,transform .35s}
 .g-wissel>:not(.on){opacity:0;transform:translateY(20%);pointer-events:none}
 .g-kopblok{align-self:end}
-.g-kop .g-ot{margin-top:calc(var(--q) * .04);font-family:var(--display);font-weight:700;font-feature-settings:"ss05" 1,"ss06" 1,"ss07" 1,"ss08" 1;letter-spacing:-.02em;font-size:max(14px,calc(var(--qf) * .11))}
-.g-kop .g-ot+p{margin-top:calc(var(--q) * .03)}
+/* subtekst: stelling (700) en uitleg (400) even groot, zelfde letter en lettervormen; alleen het gewicht verschilt */
+.g-kop .g-ot,.g-kop .g-ot+p{font-family:var(--display);font-feature-settings:"ss05" 1,"ss06" 1,"ss07" 1,"ss08" 1;font-size:max(14px,calc(var(--qf) * .11));line-height:1.25;letter-spacing:-.015em}
+.g-kop .g-ot{margin-top:calc(var(--q) * .04);font-weight:700}
+.g-kop .g-ot+p{margin-top:0;font-weight:400}
 .g-kopblok p{max-width:none;text-wrap:pretty}
 .g-strip{transition:opacity .35s}
 .g-strip:not(.on){opacity:0}

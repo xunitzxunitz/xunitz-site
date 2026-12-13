@@ -1,12 +1,13 @@
 @font-face{font-family:"Instrument Sans XU";src:url("fonts/InstrumentSans-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:"Instrument Sans XU";src:url("fonts/InstrumentSans-Bold.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"Instrument Sans XU";src:url("fonts/InstrumentSans-Medium.woff2") format("woff2");font-weight:500;font-style:normal;font-display:swap}
 :root{
   --paper:#f4f2ec;
   --ink:#0b0b0b;
   --mute:#7b7871;
   --hair:rgba(11,11,11,.18);
-  --sans:'Instrument Sans',Arial,Helvetica,sans-serif;
-  --display:'Instrument Sans XU','Instrument Sans',Arial,Helvetica,sans-serif; /* zelfde letter als xunitz.nl */
+  --sans:'Instrument Sans XU',Arial,Helvetica,sans-serif;
+  --display:'Instrument Sans XU',Arial,Helvetica,sans-serif; /* zelfde letter als xunitz.nl */
   --mono:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace;
   --pad:clamp(20px,3vw,48px);
   --bar:56px;
