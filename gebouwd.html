@@ -8,13 +8,13 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&display=swap">
 <!-- zelfde basis als de site; style.css wordt alleen gelezen, niet aangepast -->
 <link rel="stylesheet" href="css/style.css?v=20261213-0900">
-<link rel="stylesheet" href="css/gebouwd.css?v=83">
+<link rel="stylesheet" href="css/gebouwd.css?v=85">
 </head>
 <body>
 <main>
 
 <!-- versielabel voor de werkpagina; niet meenemen naar index.html -->
-<p class="g-versie mono" aria-hidden="true">Versie 83</p>
+<p class="g-versie mono" aria-hidden="true">Versie 85</p>
 
 <!-- 02 — GEBOUWD: Gebouwd · Bekleed · Afgewerkt (blanco opzet, 7 × 5 vakken per fase)
      Na goedkeuring: dit hele <section>-blok onder sectie 1 in index.html plakken
@@ -66,19 +66,19 @@
       <span class="g-mat-v"><img src="img/gebouwd/gevel-1.webp" alt=""><img src="img/gebouwd/materiaal-1.webp" alt="" data-toon="14"></span><span class="g-mat-v"><img src="img/gebouwd/gevel-2.webp" alt=""><img src="img/gebouwd/materiaal-2.webp" alt="" data-toon="14"></span>
     </div>
     <!-- naam van het onderdeel dat wordt toegevoegd: kolom 1, rij 4, linksonder in de hoek -->
-    <!-- stappenvak: het vak is verdeeld in 4 × 4 vakken; het raster is zichtbaar; bij elke stap komt er een grijs vierkant bij: eerst de onderste rij, daarna willekeurig omhoog.
-         Linksboven de fase, onderaan de naam en de stap; alles in de labelletter (mono) -->
-    <div class="g-onderdeel" aria-live="polite">
-      <div class="g-vul" id="g-vul" aria-hidden="true"></div>
-      <span class="g-on-fase mono" id="g-fase"></span>
-      <span class="g-on-naam mono" id="g-naam"></span>
-      <span class="g-on-nr mono" id="g-nr"></span>
+    <!-- stappenvak: fase en stap bovenaan, een schuifje met maatverdeling (afgelegd deel zwart, rest grijs; te bedienen), naam onderaan -->
+    <div class="g-onderdeel">
+      <div class="g-on-kop"><span class="g-on-fase mono" id="g-fase"></span><span class="g-on-nr mono" id="g-nr"></span></div>
+      <div class="g-schuif" id="g-schuif" role="slider" tabindex="0" aria-label="Stap in de opbouw" aria-valuemin="1" aria-valuemax="16" aria-valuenow="1">
+        <span class="g-sch-lijn"></span><span class="g-sch-vol"></span><span class="g-sch-maat"></span><span class="g-sch-knop"></span>
+      </div>
+      <span class="g-on-naam mono" id="g-naam" aria-live="polite"></span>
     </div>
   </div>
   </div>
 </section>
 
 </main>
-<script src="js/gebouwd.js?v=83" defer></script>
+<script src="js/gebouwd.js?v=85" defer></script>
 </body>
 </html>

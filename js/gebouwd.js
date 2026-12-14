@@ -38,10 +38,10 @@
   var hwa=document.getElementById('g-hwa'),hwaStap=hwa?+hwa.closest('[data-stap]').getAttribute('data-stap'):0,hwaGespeeld=false,hwaBlob=null,hwaUrl=null,hwaStil=hwa?hwa.getAttribute('src'):'';
   if(hwa&&window.fetch){fetch(hwa.getAttribute('data-anim')).then(function(r){return r.ok?r.blob():null}).then(function(b){hwaBlob=b;if(b&&sp>=0)draw(sp)}).catch(function(){})}
   function hwaStart(){if(!hwaBlob)return false;if(hwaUrl)URL.revokeObjectURL(hwaUrl);hwaUrl=URL.createObjectURL(hwaBlob);hwa.src=hwaUrl;return true}
-  var els=P.map(function(p){return p.l.map(function(l){var i=new Image();i.src='img/gebouwd/'+l[0]+'.webp?v=83';i.alt='';i.decoding='async';
+  var els=P.map(function(p){return p.l.map(function(l){var i=new Image();i.src='img/gebouwd/'+l[0]+'.webp?v=85';i.alt='';i.decoding='async';
     i.style.zIndex=l[1];box.appendChild(i);return i})});
   // grondschaduw (uit de export met en zonder schaduw) en schetslijnen onder de kubus, beide onder het model
-  var sch=new Image();sch.src='img/gebouwd/schaduw.webp?v=83';sch.alt='';sch.className='g-schaduw';box.appendChild(sch);
+  var sch=new Image();sch.src='img/gebouwd/schaduw.webp?v=85';sch.alt='';sch.className='g-schaduw';box.appendChild(sch);
   var lijnen=document.createElementNS('http://www.w3.org/2000/svg','svg');lijnen.setAttribute('class','g-lijnen');lijnen.setAttribute('viewBox','0 0 5000 5000');lijnen.setAttribute('aria-hidden','true');
   (function(){   // schetslijnen onder het model: de grondribben doorgetrokken voorbij de drie zichtbare onderhoeken
     // (B links voor, C voor, D rechts achter), in het 5000-raster van de export; elke lijn loopt vanaf de hoek uit naar transparant
@@ -75,17 +75,11 @@
   // regels die pas bij een latere stap verschijnen (bv. Rc wanden bij de gevelbekleding)
   var regels=[].slice.call(document.querySelectorAll('[data-toon]'));
   var nr=document.getElementById('g-nr'),naam=document.getElementById('g-naam'),last=-2;
-  // stappenvak: 16 vierkanten (4 × 4) in een zichtbaar raster
-  var vul=document.getElementById('g-vul'),vak=[],faseNm=document.getElementById('g-fase'),FN=['Gebouwd','Bekleed','Afgewerkt'];
-  if(vul)for(var b=0;b<16;b++){var c=document.createElement('i');vul.appendChild(c)}
-  // volgorde: eerst de onderste rij van links naar rechts, daarna stapelen de blokjes willekeurig omhoog:
-  // telkens een willekeurige kolom die nog niet vol is, op het laagste vrije vak. Vaste startwaarde, dus elke keer dezelfde volgorde.
-  if(vul){var hoogte=[1,1,1,1],zaad=7;
-    function kans(){zaad=(zaad*16807)%2147483647;return zaad/2147483647}
-    for(var b=0;b<4;b++)vak.push(vul.children[12+b]);
-    while(vak.length<16){var vrij=[];for(var k=0;k<4;k++)if(hoogte[k]<4)vrij.push(k);
-      var kk=vrij[Math.floor(kans()*vrij.length)];vak.push(vul.children[(3-hoogte[kk])*4+kk]);hoogte[kk]++;}
-    vak=vak.slice(0,P.length);}
+  // stappenvak: fase, stap en een schuifje met 16 maatstreepjes; slepen, klikken of pijltjes scrollen naar die stap
+  var faseNm=document.getElementById('g-fase'),FN=['Gebouwd','Bekleed','Afgewerkt'];
+  var schuif=document.getElementById('g-schuif'),schVol=schuif&&schuif.querySelector('.g-sch-vol'),schKnop=schuif&&schuif.querySelector('.g-sch-knop'),maat=[];
+  if(schuif){var mt=schuif.querySelector('.g-sch-maat');
+    for(var b=0;b<P.length;b++){var m=document.createElement('i');m.style.left=(b/(P.length-1)*100)+'%';if(b===0||b%4===3)m.className='l';mt.appendChild(m);maat.push(m)}}
   var S=parseFloat(track.style.getPropertyValue('--stappen'))||P.length;   // scrollstappen, ook die zonder onderdeel
   var N=P.length,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   function ease(t){return 1-Math.pow(1-t,3)}
@@ -191,10 +185,33 @@
     var f=cur>=0&&P[cur].f?P[cur].f:0;
     if(f!==fase){fase=f;fasen.forEach(function(el){el.classList.toggle('on',+el.getAttribute('data-fase')===f)})}
     if(cur!==last){last=cur;
-      nr.textContent=cur<0?'':'Stap '+String(cur+1).padStart(2,'0')+' / '+String(N).padStart(2,'0');
+      nr.textContent=cur<0?'':String(cur+1).padStart(2,'0')+' / '+String(N).padStart(2,'0');
       naam.textContent=cur<0?'':P[cur].n;
       if(faseNm)faseNm.textContent=cur<0?'':FN[f];
-      for(var j=0;j<vak.length;j++)vak[j].classList.toggle('on',j<=cur);}
+      for(var j=0;j<maat.length;j++)maat[j].classList.toggle('on',j<=cur);
+      if(schuif)schuif.setAttribute('aria-valuenow',Math.max(1,cur+1));}
+    // schuifje volgt de getoonde stand vloeiend
+    if(schuif){var pos=Math.min(1,Math.max(0,(pr-1)/(N-1)))*100;schVol.style.width=pos+'%';schKnop.style.left=pos+'%';}
+  }
+  // bediening van het schuifje: naar stap k scrollen (k = 1..N); tijdens slepen direct, bij klik of toets vloeiend
+  function naarStap(k,direct){
+    k=Math.max(1,Math.min(N,k));
+    var r=track.getBoundingClientRect(),run=Math.max(1,track.offsetHeight-innerHeight),top=r.top+scrollY;
+    scrollTo({top:top+(k-0.02)/(S*1.08)*run,behavior:direct?'auto':'smooth'});   // net vóór het eind van stap k, zodat afronding nooit naar k+1 springt
+  }
+  if(schuif){
+    var sleept=false;
+    function kVan(e){var r=schuif.getBoundingClientRect();return Math.round(Math.min(1,Math.max(0,(e.clientX-r.left)/r.width))*(N-1))+1}
+    schuif.addEventListener('pointerdown',function(e){sleept=true;schuif.setPointerCapture(e.pointerId);naarStap(kVan(e),false);e.preventDefault()});
+    schuif.addEventListener('pointermove',function(e){if(sleept)naarStap(kVan(e),true)});
+    schuif.addEventListener('pointerup',function(){sleept=false});
+    schuif.addEventListener('pointercancel',function(){sleept=false});
+    schuif.addEventListener('keydown',function(e){
+      var nu=Math.max(1,last+1),k=null;
+      if(e.key==='ArrowRight'||e.key==='ArrowUp')k=nu+1;else if(e.key==='ArrowLeft'||e.key==='ArrowDown')k=nu-1;
+      else if(e.key==='Home')k=1;else if(e.key==='End')k=N;
+      if(k!==null){e.preventDefault();naarStap(k,false)}
+    });
   }
   addEventListener('scroll',volg,{passive:true});
   addEventListener('resize',function(){sp=-1;volg()});
