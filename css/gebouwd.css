@@ -115,7 +115,9 @@ html{overscroll-behavior-y:none}
    g-open-grijs: hetzelfde, met het lichtgrijs van sectie 1. */
 .g-open{margin:1px 0 0 1px;background:var(--paper)}
 /* v97: kopvak (k1–4, r1) met zwart kader zoals de andere vakken; rand op de rasterlijn */
-.g-kop.g-open{margin:0 -1px -1px 0;border:1px solid var(--ink);position:relative;z-index:2}
+.g-kop.g-open{margin:0 -1px -1px 0;border:1px solid var(--ink);position:relative;z-index:5}
+/* v98: linkerrand viel in Safari weg; extra lijn bovenop de linkerrand als zekerheid (valt in andere browsers samen met de rand) */
+.g-kop.g-open::before{content:"";position:absolute;left:-1px;top:-1px;bottom:-1px;width:1px;background:var(--ink);pointer-events:none}
 .g-open-grijs{margin:1px 0 0 1px;background:#d6d8d8}
 
 /* wisselende teksten per fase: alle varianten liggen op dezelfde plek, alleen de actieve (.on) is zichtbaar */
@@ -141,7 +143,7 @@ html{overscroll-behavior-y:none}
 /* versielabel linksboven (alleen werkpagina). De css zet er zijn eigen versie achter:
    staan er twee verschillende nummers, dan laadt de browser nog een oude css. */
 .g-versie{position:fixed;left:8px;top:8px;z-index:50;margin:0;padding:3px 6px;background:var(--paper);color:var(--mute);border:1px solid rgba(11,11,11,.2);font-size:10px;line-height:1.2}
-.g-versie::after{content:" · css 97"}
+.g-versie::after{content:" · css 98"}
 
 @media (max-width:899px),(max-aspect-ratio:1/1){
   .gebouwd{--cols:4}
