@@ -8,6 +8,20 @@
   var qpx=0;
   function zetQ(){var w=parseFloat(getComputedStyle(fase0).gridTemplateColumns);if(w>0){qpx=w;sectie.style.setProperty('--qf',w+'px')}}
   zetQ();addEventListener('resize',zetQ);
+  // v93 — in index.html staat GEBOUWD direct onder de opening (sectie 1). Die eindigt niet altijd op een rasterlijn:
+  // de opening is zo hoog als haar scrollruimte, haar lijnen liggen op --y0 + n × vak. GEBOUWD schuift het restje
+  // (< één vak) omhoog en dekt het af, zodat de laatste lijn van de opening de eerste lijn van GEBOUWD is.
+  // Op de werkpagina gebouwd.html is er geen opening en gebeurt er niets.
+  var opening=sectie.previousElementSibling;
+  if(!(opening&&opening.classList.contains('opening')))opening=null;
+  var smalMq=matchMedia('(max-width:899px),(max-aspect-ratio:1/1)');
+  function sluitAan(){
+    if(!opening||!qpx)return;
+    sectie.style.marginTop='';
+    var y0=smalMq.matches?0:qpx*.5,rest=((opening.offsetHeight-y0)%qpx+qpx)%qpx;
+    if(rest>0.5)sectie.style.marginTop=(-rest).toFixed(2)+'px';
+  }
+  sluitAan();addEventListener('resize',sluitAan);addEventListener('load',sluitAan);
   // l = lagen [bestand, z] die samen bewegen (z hoger = voor); dx/dy = herkomst in % van het vierkant.
   // Beelden uit één SketchUp-scène (v61). Onderdelen die in het eindbeeld deels verborgen zijn, zijn gesplitst:
   // "-achter" = wat in het eindbeeld bedekt is (lage z), zonder achtervoegsel = wat zichtbaar blijft (hoge z).
@@ -35,10 +49,10 @@
   var fasen=[].slice.call(document.querySelectorAll('[data-fase]')),fase=-1;
   // kaders die van inhoud wisselen vanaf een stap (data-wissel = stap waarop de nieuwe laag verschijnt)
   var wissels=[].slice.call(document.querySelectorAll('[data-wissel]'));
-  var els=P.map(function(p){return p.l.map(function(l){var i=new Image();i.src='img/gebouwd/'+l[0]+'.webp?v=92';i.alt='';i.decoding='async';
+  var els=P.map(function(p){return p.l.map(function(l){var i=new Image();i.src='img/gebouwd/'+l[0]+'.webp?v=93';i.alt='';i.decoding='async';
     i.style.zIndex=l[1];box.appendChild(i);return i})});
   // grondschaduw (uit de export met en zonder schaduw) en schetslijnen onder de kubus, beide onder het model
-  var sch=new Image();sch.src='img/gebouwd/schaduw.webp?v=92';sch.alt='';sch.className='g-schaduw';box.appendChild(sch);
+  var sch=new Image();sch.src='img/gebouwd/schaduw.webp?v=93';sch.alt='';sch.className='g-schaduw';box.appendChild(sch);
   var lijnen=document.createElementNS('http://www.w3.org/2000/svg','svg');lijnen.setAttribute('class','g-lijnen');lijnen.setAttribute('viewBox','0 0 5000 5000');lijnen.setAttribute('aria-hidden','true');
   (function(){   // schetslijnen onder het model: de grondribben doorgetrokken voorbij de drie zichtbare onderhoeken
     // (B links voor, C voor, D rechts achter), in het 5000-raster van de export; elke lijn loopt vanaf de hoek uit naar transparant

@@ -135,11 +135,12 @@ html{overscroll-behavior-y:none}
 .g-links,.g-strip{grid-row:1 / 6;margin:calc(var(--q) * .14) 0 calc(var(--g) / 2);writing-mode:vertical-rl;white-space:nowrap}
 .g-links{grid-column:1;justify-self:start;align-self:start;transform:translateX(calc(-100% - 6px))}
 .g-strip{grid-column:7;justify-self:end;display:flex;justify-content:space-between;transform:translateX(calc(100% + 6px))}
+.g-strip{margin-top:max(calc(var(--q) * .14),72px)}   /* v93: begint onder de menuknop (rechtsboven, 12 + 48 px), zodat die de margetekst niet afdekt */
 
 /* versielabel linksboven (alleen werkpagina). De css zet er zijn eigen versie achter:
    staan er twee verschillende nummers, dan laadt de browser nog een oude css. */
 .g-versie{position:fixed;left:8px;top:8px;z-index:50;margin:0;padding:3px 6px;background:var(--paper);color:var(--mute);border:1px solid rgba(11,11,11,.2);font-size:10px;line-height:1.2}
-.g-versie::after{content:" · css 92"}
+.g-versie::after{content:" · css 93"}
 
 @media (max-width:899px),(max-aspect-ratio:1/1){
   .gebouwd{--cols:4}
