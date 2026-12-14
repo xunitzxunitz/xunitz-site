@@ -27,9 +27,10 @@
     {l:[['055-achter',19],['055',24]], dx:-12,dy:22,  n:'Kozijn',         f:2},   // vanaf hier AFGEWERKT
     {l:[['130',25]],                dx:-14,dy:13,  uit:15, n:'Zetwerk',        f:2},   // uit: verdwijnt terwijl het kader (150) erover schuift, anders blijft er een lichte rand naast het kader   // zetwerk afwatering in de twee voorhoeken: vóór de gevel, onder het kader; komt van voren
     {l:[['150-achter',1]],          dx:0,  dy:0,   n:'Kader',          f:2},   // achterste delen van het kader, onder alles
-    {l:[['150',26]],                dx:-15,dy:20,  n:'Kader',          f:2}
+    {l:[['150',26]],                dx:-15,dy:20,  n:'Kader',          f:2},
+    {l:[],                          dx:0,  dy:0,   n:'Technische kern', f:3}   // GEÏNTEGREERD (v88): geen modeldeel; het vak groeit naar 4 × 3 met de kern
   ];
-  var SCHADUW=7.85,LIJNEN=15,KADER=15;   // grondschaduw zodra het dak (080) ligt; schetslijnen met het kader (150)
+  var SCHADUW=7.85,LIJNEN=15,KADER=15,KERN=16;   // KERN: stap 17, vak 4 × 3 met de technische kern   // grondschaduw zodra het dak (080) ligt; schetslijnen met het kader (150)
   // teksten die per fase wisselen (kop, fasemarkering, margetekst)
   var fasen=[].slice.call(document.querySelectorAll('[data-fase]')),fase=-1;
   // kaders die van inhoud wisselen vanaf een stap (data-wissel = stap waarop de nieuwe laag verschijnt)
@@ -38,10 +39,10 @@
   var hwa=document.getElementById('g-hwa'),hwaStap=hwa?+hwa.closest('[data-stap]').getAttribute('data-stap'):0,hwaGespeeld=false,hwaBlob=null,hwaUrl=null,hwaStil=hwa?hwa.getAttribute('src'):'';
   if(hwa&&window.fetch){fetch(hwa.getAttribute('data-anim')).then(function(r){return r.ok?r.blob():null}).then(function(b){hwaBlob=b;if(b&&sp>=0)draw(sp)}).catch(function(){})}
   function hwaStart(){if(!hwaBlob)return false;if(hwaUrl)URL.revokeObjectURL(hwaUrl);hwaUrl=URL.createObjectURL(hwaBlob);hwa.src=hwaUrl;return true}
-  var els=P.map(function(p){return p.l.map(function(l){var i=new Image();i.src='img/gebouwd/'+l[0]+'.webp?v=87';i.alt='';i.decoding='async';
+  var els=P.map(function(p){return p.l.map(function(l){var i=new Image();i.src='img/gebouwd/'+l[0]+'.webp?v=88';i.alt='';i.decoding='async';
     i.style.zIndex=l[1];box.appendChild(i);return i})});
   // grondschaduw (uit de export met en zonder schaduw) en schetslijnen onder de kubus, beide onder het model
-  var sch=new Image();sch.src='img/gebouwd/schaduw.webp?v=87';sch.alt='';sch.className='g-schaduw';box.appendChild(sch);
+  var sch=new Image();sch.src='img/gebouwd/schaduw.webp?v=88';sch.alt='';sch.className='g-schaduw';box.appendChild(sch);
   var lijnen=document.createElementNS('http://www.w3.org/2000/svg','svg');lijnen.setAttribute('class','g-lijnen');lijnen.setAttribute('viewBox','0 0 5000 5000');lijnen.setAttribute('aria-hidden','true');
   (function(){   // schetslijnen onder het model: de grondribben doorgetrokken voorbij de drie zichtbare onderhoeken
     // (B links voor, C voor, D rechts achter), in het 5000-raster van de export; elke lijn loopt vanaf de hoek uit naar transparant
@@ -86,9 +87,10 @@
   var groei=[].slice.call(document.querySelectorAll('[data-groei]'));
   // regels die pas bij een latere stap verschijnen (bv. Rc wanden bij de gevelbekleding)
   var regels=[].slice.call(document.querySelectorAll('[data-toon]'));
+  var kern=document.getElementById('g-kern'),kernImg=kern&&kern.querySelector('img'),kernVisu=kern&&kern.querySelector('.g-kern-visu');
   var nr=document.getElementById('g-nr'),naam=document.getElementById('g-naam'),last=-2;
   // stappenvak: fase, stap en een schuifje met 16 maatstreepjes; slepen, klikken of pijltjes scrollen naar die stap
-  var faseNm=document.getElementById('g-fase'),FN=['Gebouwd','Bekleed','Afgewerkt'];
+  var faseNm=document.getElementById('g-fase'),FN=['Gebouwd','Bekleed','Afgewerkt','Ge\u00efntegreerd'];
   var schuif=document.getElementById('g-schuif'),schVol=schuif&&schuif.querySelector('.g-sch-vol'),schKnop=schuif&&schuif.querySelector('.g-sch-knop'),maat=[];
   if(schuif){var mt=schuif.querySelector('.g-sch-maat');
     for(var b=0;b<P.length;b++){var m=document.createElement('i');m.style.left=(b/(P.length-1)*100)+'%';if(b===0||b%4===3)m.className='l';mt.appendChild(m);maat.push(m)}}
@@ -185,13 +187,22 @@
     if(mat){var tk=ease(Math.min(1,Math.max(0,pr-KADER))),mv=mat.querySelectorAll('.g-mat-v');
       for(var j=0;j<mv.length;j++)mv[j].style.opacity=1-tk;}
     // HWA-detail: verschijnt alleen bij het kader en groeit in k6–7, r3–4 vanuit één vak (linksboven) naar 2×2
-    mark.style.opacity=markLijn.style.opacity=ease(Math.min(1,Math.max(0,pr-KADER)));
+    var tKern=ease(Math.min(1,Math.max(0,pr-KERN))),nKern=1-tKern;   // bij de kern verdwijnen HWA-label, -detail en markering
+    mark.style.opacity=markLijn.style.opacity=ease(Math.min(1,Math.max(0,pr-KADER)))*nKern;
     var hl=document.getElementById('g-hwa-label');
-    if(hl){var tl=ease(Math.min(1,Math.max(0,pr-KADER)));hl.style.opacity=tl;hl.style.visibility=tl>0?'':'hidden';}
+    if(hl){var tl=ease(Math.min(1,Math.max(0,pr-KADER)));tl*=nKern;hl.style.opacity=tl;hl.style.visibility=tl>0?'':'hidden';}
     var hg=document.getElementById('g-hoek2');
     if(hg){var th=ease(Math.min(1,Math.max(0,pr-KADER)));
-      hg.style.opacity=th;hg.style.visibility=th>0?'':'hidden';
+      hg.style.opacity=th*nKern;hg.style.visibility=th*nKern>0?'':'hidden';
       hg.style.transform=th<1?'scale('+(0.5+0.5*th).toFixed(4)+')':'';}
+    // GEÏNTEGREERD: het vak verschijnt op de plek van het modelvak (3 × 3) en groeit naar rechts tot 4 × 3; daarna komt de kern erin
+    if(kern){
+      var tg=ease(Math.min(1,Math.max(0,(pr-KERN)/0.7))),ti=ease(Math.min(1,Math.max(0,(pr-KERN-0.45)/0.55)));
+      kern.style.visibility=pr>KERN+0.001?'visible':'hidden';
+      kern.style.opacity=Math.min(1,Math.max(0,(pr-KERN)/0.15));
+      kern.style.width=((3+tg)*qpx+1).toFixed(2)+'px';
+      kernImg.style.opacity=ti;kernVisu.style.opacity=ti;
+    }
     // naam van het onderdeel dat er het laatst bij kwam
     var cur=pr<=0.02?-1:Math.min(N-1,Math.ceil(pr)-1);
     var f=cur>=0&&P[cur].f?P[cur].f:0;

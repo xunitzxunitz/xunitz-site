@@ -146,7 +146,7 @@ html{overscroll-behavior-y:none}
 /* versielabel linksboven (alleen werkpagina). De css zet er zijn eigen versie achter:
    staan er twee verschillende nummers, dan laadt de browser nog een oude css. */
 .g-versie{position:fixed;left:8px;top:8px;z-index:50;margin:0;padding:3px 6px;background:var(--paper);color:var(--mute);border:1px solid rgba(11,11,11,.2);font-size:10px;line-height:1.2}
-.g-versie::after{content:" · css 87"}
+.g-versie::after{content:" · css 88"}
 
 @media (max-width:899px),(max-aspect-ratio:1/1){
   .gebouwd{--cols:4}
@@ -170,3 +170,10 @@ html{overscroll-behavior-y:none}
 .g-hoek img{display:block;width:100%;height:100%;object-fit:cover;mix-blend-mode:multiply;transform:translateY(-24%)}   /* omhoog geschoven: bovenkant valt weg, ruimte voor het onderschrift */
 /* doorsneden: het zetwerk verschijnt pas bij kader achter 145 (tweede laag met data-toon) */
 .g-hoek figcaption{position:absolute;left:0;bottom:0;margin:0;padding:calc(var(--q) * .06) calc(var(--q) * .08)}   /* onderschrift onder de HWA-animatie */
+
+/* GEÏNTEGREERD (stap 17, v88): vak dat uit het modelvak groeit, van 3 × 3 naar 4 × 3 (k2–5, r2–4).
+   De breedte zet gebouwd.js in px; de rand valt op de rasterlijn (als .g-model). */
+.g-kern{position:relative;z-index:6;justify-self:start;align-self:stretch;margin:0 -1px -1px 0;width:calc(var(--q) * 3 + 1px);
+  box-sizing:border-box;border:1px solid var(--ink);background:var(--paper);overflow:hidden;opacity:0;visibility:hidden}
+.g-kern img{position:absolute;left:0;top:0;width:calc(var(--q) * 4);height:calc(var(--q) * 3);object-fit:contain;opacity:0;pointer-events:none;user-select:none}
+.g-kern-visu{position:absolute;right:6px;top:calc(var(--q) * .14);margin:0;writing-mode:vertical-rl;white-space:nowrap;opacity:0}
