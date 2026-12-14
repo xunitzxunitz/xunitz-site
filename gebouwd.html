@@ -8,13 +8,13 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&display=swap">
 <!-- zelfde basis als de site; style.css wordt alleen gelezen, niet aangepast -->
 <link rel="stylesheet" href="css/style.css?v=20261213-0900">
-<link rel="stylesheet" href="css/gebouwd.css?v=88">
+<link rel="stylesheet" href="css/gebouwd.css?v=89">
 </head>
 <body>
 <main>
 
 <!-- versielabel voor de werkpagina; niet meenemen naar index.html -->
-<p class="g-versie mono" aria-hidden="true">Versie 88</p>
+<p class="g-versie mono" aria-hidden="true">Versie 89</p>
 
 <!-- 02 — GEBOUWD: Gebouwd · Bekleed · Afgewerkt (blanco opzet, 7 × 5 vakken per fase)
      Na goedkeuring: dit hele <section>-blok onder sectie 1 in index.html plakken
@@ -22,7 +22,7 @@
 <section class="gebouwd" id="gebouwd" aria-label="Gebouwd">
   <!-- GEBOUWD → BEKLEED → AFGEWERKT: één doorlopende animatie in één raster (17 scrollstappen = 17 onderdelen).
        Stap 01–08 GEBOUWD (010–080); stap 09–12 BEKLEED (090–120); stap 13–16 AFGEWERKT (055, 130, 145, 150); stap 17 GEÏNTEGREERD (technische kern). -->
-  <div class="g-track" id="g-track" style="--stappen:17">
+  <div class="g-track" id="g-track" style="--stappen:18">
   <div class="g-fase g-plak" id="g-gebouwd">
     <!-- teksten per fase: data-fase="0" GEBOUWD, "1" BEKLEED, "2" AFGEWERKT; de actieve heeft class "on" -->
     <div class="g-kop g-open"><div class="g-wissel">
@@ -43,9 +43,11 @@
     <p class="g-visu mono mute">Visualisatie</p>
     <!-- GEÏNTEGREERD (stap 17): vak groeit uit het modelvak (k2–4, r2–4) naar 4 × 3 (k2–5, r2–4) met de technische kern -->
     <figure class="g-kern" id="g-kern" style="grid-column:2 / 6;grid-row:2 / 5" aria-label="Technische kern: sanitair, keuken en installaties in één strook">
-      <img src="img/gebouwd/kern.webp?v=88" alt="Opengewerkte visualisatie van de technische kern: douche en toilet, wasmachine en boiler achter kastdeuren, oven en koelkast, aansluitend het keukenblok">
+      <img src="img/gebouwd/kern.webp?v=89" alt="Opengewerkte visualisatie van de technische kern: douche en toilet, wasmachine en boiler achter kastdeuren, oven en koelkast, aansluitend het keukenblok">
       <p class="g-kern-visu mono mute">Visualisatie</p>
     </figure>
+    <!-- foto referentiewoning: komt na de rendering van de kern (extra scrollstap 18, zonder onderdeel) van rechts in k6, r1–2 -->
+    <figure class="g-k g-foto" id="g-foto" data-stap="17" style="grid-column:6;grid-row:1 / 3"><img src="img/gebouwd/foto-kern.webp?v=89" alt="Foto van de technische kern in de referentiewoning: douche met glazen deur, daarnaast de wastafel in een witte nis"><figcaption class="g-k-l mono">Referentiewoning</figcaption></figure>
         <!-- HWA-label: verschijnt alleen bij het kader (stap 16), ter plekke in k5, r2, schuin boven het detail -->
     <div class="g-k" id="g-hwa-label" style="grid-column:5;grid-row:2"><div class="g-k-n">HWA</div><div class="g-k-l mono">Afwatering<br>in hoeken</div></div>
     <!-- HWA-detail: verschijnt alleen bij het kader (stap 16), groot in het 2×2-vak k6–7, r3–4 (waar de gevels verdwijnen) -->
@@ -86,6 +88,6 @@
 </section>
 
 </main>
-<script src="js/gebouwd.js?v=88" defer></script>
+<script src="js/gebouwd.js?v=89" defer></script>
 </body>
 </html>
