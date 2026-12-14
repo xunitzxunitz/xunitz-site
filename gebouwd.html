@@ -8,13 +8,13 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&display=swap">
 <!-- zelfde basis als de site; style.css wordt alleen gelezen, niet aangepast -->
 <link rel="stylesheet" href="css/style.css?v=20261214-1430">
-<link rel="stylesheet" href="css/gebouwd.css?v=101">
+<link rel="stylesheet" href="css/gebouwd.css?v=102">
 </head>
 <body>
 <main>
 
 <!-- versielabel voor de werkpagina; niet meenemen naar index.html -->
-<p class="g-versie mono" aria-hidden="true">Versie 101</p>
+<p class="g-versie mono" aria-hidden="true">Versie 102</p>
 
 <!-- 02 — GEBOUWD: Gebouwd · Bekleed · Afgewerkt (blanco opzet, 7 × 5 vakken per fase)
      Na goedkeuring: dit hele <section>-blok onder sectie 1 in index.html plakken
@@ -43,10 +43,10 @@
     <p class="g-visu mono mute">Visualisatie</p>
     <!-- GEÏNTEGREERD (stap 17): vak groeit uit het modelvak (k2–4, r2–4) naar 4 × 3 (k2–5, r2–4) met de technische kern -->
     <figure class="g-kern" id="g-kern" style="grid-column:2 / 6;grid-row:2 / 5" aria-label="Technische kern: sanitair, keuken en installaties in één strook">
-      <img src="img/gebouwd/kern.webp?v=101" alt="Opengewerkte visualisatie van de technische kern: douche en toilet, wasmachine en boiler achter kastdeuren, oven en koelkast, aansluitend het keukenblok">
+      <img src="img/gebouwd/kern.webp?v=102" alt="Opengewerkte visualisatie van de technische kern: douche en toilet, wasmachine en boiler achter kastdeuren, oven en koelkast, aansluitend het keukenblok">
     </figure>
     <!-- foto referentiewoning: komt na de rendering van de kern (extra scrollstap 18, zonder onderdeel) van rechts in k6, r2–3 -->
-    <figure class="g-k g-foto" id="g-foto" data-stap="17" style="grid-column:6;grid-row:2 / 4"><img src="img/gebouwd/foto-kern.webp?v=101" alt="Foto van de technische kern in de referentiewoning: douche met glazen deur, daarnaast de wastafel in een witte nis"></figure>
+    <figure class="g-k g-foto" id="g-foto" data-stap="17" style="grid-column:6;grid-row:2 / 4"><img src="img/gebouwd/foto-kern.webp?v=102" alt="Foto van de technische kern in de referentiewoning: douche met glazen deur, daarnaast de wastafel in een witte nis"></figure>
     <!-- label bij de foto, verticaal rechts naast de foto (k7, r2), in plaats van "Visualisatie" in het kernvak; komt met de foto -->
     <p class="g-foto-label mono mute" data-stap="17" style="grid-column:7;grid-row:2">Referentiewoning</p>
         <!-- HWA-label: verschijnt alleen bij het kader (stap 16), ter plekke in k5, r2, schuin boven het detail -->
@@ -60,16 +60,16 @@
     <!-- kader 5: detail dak / wand, k5 r3, boven het detail vloer / wand; komt bij de dakafwerking 120 (stap 12) van boven, achter SIPS langs -->
     <figure class="g-k g-k-foto g-k-achter" id="g-k5" data-uit="15" data-stap="11" data-van="boven" style="grid-column:5;grid-row:3"><img src="img/gebouwd/detail-dak-wand-zonder-zetwerk.webp" alt="Doorsnede dak en wand met gevelbekleding"><img src="img/gebouwd/detail-dak-wand.webp" data-toon="14" alt=""><figcaption class="g-k-l mono">Detail<br>dak<br>wand</figcaption></figure>
     <!-- kader 3: komt bij de eerste wand (040) van boven in k7 naar k7, r2; wisselt van 172 mm naar GEVEL zodra de gevelmaterialen staan (data-wissel="10"); verdwijnt bij het kader (data-uit="15") -->
-    <div class="g-k g-k-lagen" id="g-k3" data-stap="3" data-van="boven" data-wissel="10" data-uit="15" style="grid-column:7;grid-row:2">
+    <div class="g-k g-k-lagen" id="g-k3" data-mee data-stap="3" data-van="boven" data-wissel="10" data-uit="15" style="grid-column:7;grid-row:2">
       <div class="g-laag on"><div class="g-k-n">172<small>mm</small></div><div class="g-k-l mono">Samenstelling:<br>OSB 15&nbsp;<span class="g-lc">mm</span><br>PUR 142&nbsp;<span class="g-lc">mm</span><br>OSB 15&nbsp;<span class="g-lc">mm</span></div></div>
       <div class="g-laag"><div class="g-k-n">GEVEL</div><div class="g-k-l mono">Referentiewoning:<br>Houten delen<br>Aluminium<br>Gevelplaten<br>Gymzaalvloer</div></div>
     </div>
     <!-- kader 4: Rc-waarden, k6 r3; komt na de vloer (stap 02) van achter het model, twee vakken naar rechts. Wanden verschijnt bij de eerste wand (stap 04).
          Dak volgt later -->
-    <div class="g-k g-k-achter" id="g-k4" data-stap="1" data-van="achter" data-ver="2" data-duw data-weg="15" style="grid-column:6;grid-row:3"><div class="g-k-n">Rc</div><div class="g-k-l mono"><span class="g-regel">Isolatiewaarden:</span><span class="g-regel" data-toon="0">Vloer 6,15&nbsp;<span class="g-lc">m²K/W</span></span><span class="g-regel" data-toon="3">Wanden 6,3&nbsp;<span class="g-lc">m²K/W</span></span><span class="g-regel" data-toon="11">Dak 8,05&nbsp;<span class="g-lc">m²K/W</span></span></div></div>
+    <div class="g-k g-k-achter" id="g-k4" data-mee data-stap="1" data-van="achter" data-ver="2" data-duw data-weg="15" style="grid-column:6;grid-row:3"><div class="g-k-n">Rc</div><div class="g-k-l mono"><span class="g-regel">Isolatiewaarden:</span><span class="g-regel" data-toon="0">Vloer 6,15&nbsp;<span class="g-lc">m²K/W</span></span><span class="g-regel" data-toon="3">Wanden 6,3&nbsp;<span class="g-lc">m²K/W</span></span><span class="g-regel" data-toon="11">Dak 8,05&nbsp;<span class="g-lc">m²K/W</span></span></div></div>
     <!-- vier gevelmaterialen als 2×2-blok: komt na het dak van onderen en stopt op k6–7, r3–4 (één vak per materiaal) -->
     <!-- gevelbekleding: komt na het regelwerk (stap 10) van onderen in k6–7, r3–4; materiaal zonder getekende kaders. Duwt Rc één vak omhoog. -->
-    <div class="g-mat" id="g-mat" data-stap="9" data-van="onder" role="img" aria-label="Vier gevelmaterialen van de referentiewoning: houten delen, aluminium, gevelplaten, gymzaalvloer">
+    <div class="g-mat" id="g-mat" data-mee data-stap="9" data-van="onder" role="img" aria-label="Vier gevelmaterialen van de referentiewoning: houten delen, aluminium, gevelplaten, gymzaalvloer">
       <!-- volgorde: houten delen, aluminium, gevelplaten, gymzaalvloer -->
       <!-- bij kader achter 145 (stap 16) krijgen de materialen hun kader: de ingekaderde versie vloeit eroverheen -->
       <span class="g-mat-v"><img src="img/gebouwd/gevel-3.webp" alt=""><img src="img/gebouwd/materiaal-3.webp" alt="" data-toon="14"></span><span class="g-mat-v"><img src="img/gebouwd/gevel-4.webp" alt=""><img src="img/gebouwd/materiaal-4.webp" alt="" data-toon="14"></span>
@@ -89,6 +89,6 @@
 </section>
 
 </main>
-<script src="js/gebouwd.js?v=101" defer></script>
+<script src="js/gebouwd.js?v=102" defer></script>
 </body>
 </html>

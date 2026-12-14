@@ -46,15 +46,15 @@
     {l:[['150',26]],                dx:-15,dy:20,  n:'Kader',          f:2},
     {l:[],                          dx:0,  dy:0,   n:'Technische kern', f:3}   // GEÏNTEGREERD (v88): geen modeldeel; het vak groeit naar 4 × 3 met de kern
   ];
-  var SCHADUW=7.85,LIJNEN=15,KADER=15,KERN=16;   // KERN: stap 17, vak 4 × 3 met de technische kern   // grondschaduw zodra het dak (080) ligt; schetslijnen met het kader (150)
+  var SCHADUW=7.85,LIJNEN=15,KADER=15,KERN=16,MEE=9.6;   // MEE: begin van de schuif één vak omhoog (stap 10)   // KERN: stap 17, vak 4 × 3 met de technische kern   // grondschaduw zodra het dak (080) ligt; schetslijnen met het kader (150)
   // teksten die per fase wisselen (kop, fasemarkering, margetekst)
   var fasen=[].slice.call(document.querySelectorAll('[data-fase]')),fase=-1;
   // kaders die van inhoud wisselen vanaf een stap (data-wissel = stap waarop de nieuwe laag verschijnt)
   var wissels=[].slice.call(document.querySelectorAll('[data-wissel]'));
-  var els=P.map(function(p){return p.l.map(function(l){var i=new Image();i.src='img/gebouwd/'+l[0]+'.webp?v=101';i.alt='';i.decoding='async';
+  var els=P.map(function(p){return p.l.map(function(l){var i=new Image();i.src='img/gebouwd/'+l[0]+'.webp?v=102';i.alt='';i.decoding='async';
     i.style.zIndex=l[1];box.appendChild(i);return i})});
   // grondschaduw (uit de export met en zonder schaduw) en schetslijnen onder de kubus, beide onder het model
-  var sch=new Image();sch.src='img/gebouwd/schaduw.webp?v=101';sch.alt='';sch.className='g-schaduw';box.appendChild(sch);
+  var sch=new Image();sch.src='img/gebouwd/schaduw.webp?v=102';sch.alt='';sch.className='g-schaduw';box.appendChild(sch);
   var lijnen=document.createElementNS('http://www.w3.org/2000/svg','svg');lijnen.setAttribute('class','g-lijnen');lijnen.setAttribute('viewBox','0 0 5000 5000');lijnen.setAttribute('aria-hidden','true');
   (function(){   // schetslijnen onder het model: de grondribben doorgetrokken voorbij de drie zichtbare onderhoeken
     // (B links voor, C voor, D rechts achter), in het 5000-raster van de export; elke lijn loopt vanaf de hoek uit naar transparant
@@ -115,8 +115,16 @@
   var sp=-1,doel=0,tVorig=0,loopt=false,TAU=110;
   function meet(){
     var r=track.getBoundingClientRect(),run=Math.max(1,track.offsetHeight-innerHeight);
-    return reduce?S:Math.min(S,Math.max(0,((kop-r.top)/run)*S*1.08));   // kop: GEBOUWD staat onder de menustrook (v94)
+    if(reduce)return S;
+    if(voorloop()){
+      // v102: in index.html bouwt de vloer (stap 01) zich al op terwijl GEBOUWD over Bewoond omhoog schuift (laatste halve scherm);
+      // zodra het raster bovenaan staat, is stap 01 klaar en lopen stap 02–17 over de rest van de scroll
+      if(r.top>kop)return Math.max(0,1-(r.top-kop)/(innerHeight*.5));
+      return Math.min(S,1+((kop-r.top)/run)*(S-1)*1.08);
+    }
+    return Math.min(S,Math.max(0,((kop-r.top)/run)*S*1.08));
   }
+  function voorloop(){return !!opening&&!vlakMq.matches}
   function stap(nu){
     var dt=tVorig?Math.min(64,nu-tVorig):16;tVorig=nu;
     sp+=(doel-sp)*(1-Math.exp(-dt/TAU));
@@ -170,6 +178,8 @@
         k.style.opacity=bu*(1-tu);
         k.style.visibility=tu>=0.999?'hidden':'';
       }
+      // data-mee (v102): bij stap 10 schuiven materialen, Rc en GEVEL samen één vak omhoog, direct na het binnenkomen van de materialen
+      if(k.hasAttribute('data-mee'))duw-=ease(Math.min(1,Math.max(0,(pr-MEE)/0.4)))*qpx;
       k.style.transform='translate('+x+'%,'+y+'%)'+(duw?' translateY('+duw.toFixed(2)+'px)':'');
     });
     groei.forEach(function(g){
@@ -206,7 +216,7 @@
       kernImg.style.opacity=ti;
     }
     // naam van het onderdeel dat er het laatst bij kwam
-    var cur=pr<=0.02?-1:Math.min(N-1,Math.ceil(pr)-1);
+    var cur=Math.max(0,Math.min(N-1,Math.ceil(pr)-1));   // v102: het navigatievak toont altijd tekst, ook vóór de eerste stap (stap 01)
     var f=cur>=0&&P[cur].f?P[cur].f:0;
     if(f!==fase){fase=f;fasen.forEach(function(el){el.classList.toggle('on',+el.getAttribute('data-fase')===f)})}
     if(cur!==last){last=cur;
@@ -222,7 +232,8 @@
   function naarStap(k,direct){
     k=Math.max(1,Math.min(N,k));
     var r=track.getBoundingClientRect(),run=Math.max(1,track.offsetHeight-innerHeight),top=r.top+scrollY-kop;
-    scrollTo({top:top+(k-0.02)/(S*1.08)*run,behavior:direct?'auto':'smooth'});   // net vóór het eind van stap k, zodat afronding nooit naar k+1 springt
+    var y=voorloop()?(k<=1?top:top+(k-1-0.02)/((S-1)*1.08)*run):top+(k-0.02)/(S*1.08)*run;   // v102: zelfde verdeling als meet()
+    scrollTo({top:y,behavior:direct?'auto':'smooth'});   // net vóór het eind van stap k, zodat afronding nooit naar k+1 springt
   }
   if(schuif){
     var sleept=false;
