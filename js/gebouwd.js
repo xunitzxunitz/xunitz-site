@@ -46,15 +46,15 @@
     {l:[['150',26]],                dx:-15,dy:20,  n:'Kader',          f:2},
     {l:[],                          dx:0,  dy:0,   n:'Technische kern', f:3}   // GEÏNTEGREERD (v88): geen modeldeel; het vak groeit naar 4 × 3 met de kern
   ];
-  var SCHADUW=7.85,LIJNEN=15,KADER=15,KERN=16,MEE=9.6;   // MEE: begin van de schuif één vak omhoog (stap 10)   // KERN: stap 17, vak 4 × 3 met de technische kern   // grondschaduw zodra het dak (080) ligt; schetslijnen met het kader (150)
+  var SCHADUW=7.85,LIJNEN=15,KADER=15,KERN=16;   // KERN: stap 17, vak 4 × 3 met de technische kern   // grondschaduw zodra het dak (080) ligt; schetslijnen met het kader (150)
   // teksten die per fase wisselen (kop, fasemarkering, margetekst)
   var fasen=[].slice.call(document.querySelectorAll('[data-fase]')),fase=-1;
   // kaders die van inhoud wisselen vanaf een stap (data-wissel = stap waarop de nieuwe laag verschijnt)
   var wissels=[].slice.call(document.querySelectorAll('[data-wissel]'));
-  var els=P.map(function(p){return p.l.map(function(l){var i=new Image();i.src='img/gebouwd/'+l[0]+'.webp?v=102';i.alt='';i.decoding='async';
+  var els=P.map(function(p){return p.l.map(function(l){var i=new Image();i.src='img/gebouwd/'+l[0]+'.webp?v=103';i.alt='';i.decoding='async';
     i.style.zIndex=l[1];box.appendChild(i);return i})});
   // grondschaduw (uit de export met en zonder schaduw) en schetslijnen onder de kubus, beide onder het model
-  var sch=new Image();sch.src='img/gebouwd/schaduw.webp?v=102';sch.alt='';sch.className='g-schaduw';box.appendChild(sch);
+  var sch=new Image();sch.src='img/gebouwd/schaduw.webp?v=103';sch.alt='';sch.className='g-schaduw';box.appendChild(sch);
   var lijnen=document.createElementNS('http://www.w3.org/2000/svg','svg');lijnen.setAttribute('class','g-lijnen');lijnen.setAttribute('viewBox','0 0 5000 5000');lijnen.setAttribute('aria-hidden','true');
   (function(){   // schetslijnen onder het model: de grondribben doorgetrokken voorbij de drie zichtbare onderhoeken
     // (B links voor, C voor, D rechts achter), in het 5000-raster van de export; elke lijn loopt vanaf de hoek uit naar transparant
@@ -178,8 +178,6 @@
         k.style.opacity=bu*(1-tu);
         k.style.visibility=tu>=0.999?'hidden':'';
       }
-      // data-mee (v102): bij stap 10 schuiven materialen, Rc en GEVEL samen één vak omhoog, direct na het binnenkomen van de materialen
-      if(k.hasAttribute('data-mee'))duw-=ease(Math.min(1,Math.max(0,(pr-MEE)/0.4)))*qpx;
       k.style.transform='translate('+x+'%,'+y+'%)'+(duw?' translateY('+duw.toFixed(2)+'px)':'');
     });
     groei.forEach(function(g){
