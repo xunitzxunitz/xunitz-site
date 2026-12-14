@@ -35,14 +35,10 @@
   var fasen=[].slice.call(document.querySelectorAll('[data-fase]')),fase=-1;
   // kaders die van inhoud wisselen vanaf een stap (data-wissel = stap waarop de nieuwe laag verschijnt)
   var wissels=[].slice.call(document.querySelectorAll('[data-wissel]'));
-  // hemelwaterafvoer: geanimeerde WebP die één keer speelt. Elke start krijgt een nieuwe blob-URL, zodat hij vooraan begint.
-  var hwa=document.getElementById('g-hwa'),hwaStap=hwa?+hwa.closest('[data-stap]').getAttribute('data-stap'):0,hwaGespeeld=false,hwaBlob=null,hwaUrl=null,hwaStil=hwa?hwa.getAttribute('src'):'';
-  if(hwa&&window.fetch){fetch(hwa.getAttribute('data-anim')).then(function(r){return r.ok?r.blob():null}).then(function(b){hwaBlob=b;if(b&&sp>=0)draw(sp)}).catch(function(){})}
-  function hwaStart(){if(!hwaBlob)return false;if(hwaUrl)URL.revokeObjectURL(hwaUrl);hwaUrl=URL.createObjectURL(hwaBlob);hwa.src=hwaUrl;return true}
-  var els=P.map(function(p){return p.l.map(function(l){var i=new Image();i.src='img/gebouwd/'+l[0]+'.webp?v=91';i.alt='';i.decoding='async';
+  var els=P.map(function(p){return p.l.map(function(l){var i=new Image();i.src='img/gebouwd/'+l[0]+'.webp?v=92';i.alt='';i.decoding='async';
     i.style.zIndex=l[1];box.appendChild(i);return i})});
   // grondschaduw (uit de export met en zonder schaduw) en schetslijnen onder de kubus, beide onder het model
-  var sch=new Image();sch.src='img/gebouwd/schaduw.webp?v=91';sch.alt='';sch.className='g-schaduw';box.appendChild(sch);
+  var sch=new Image();sch.src='img/gebouwd/schaduw.webp?v=92';sch.alt='';sch.className='g-schaduw';box.appendChild(sch);
   var lijnen=document.createElementNS('http://www.w3.org/2000/svg','svg');lijnen.setAttribute('class','g-lijnen');lijnen.setAttribute('viewBox','0 0 5000 5000');lijnen.setAttribute('aria-hidden','true');
   (function(){   // schetslijnen onder het model: de grondribben doorgetrokken voorbij de drie zichtbare onderhoeken
     // (B links voor, C voor, D rechts achter), in het 5000-raster van de export; elke lijn loopt vanaf de hoek uit naar transparant
@@ -87,7 +83,7 @@
   var groei=[].slice.call(document.querySelectorAll('[data-groei]'));
   // regels die pas bij een latere stap verschijnen (bv. Rc wanden bij de gevelbekleding)
   var regels=[].slice.call(document.querySelectorAll('[data-toon]'));
-  var kern=document.getElementById('g-kern'),kernImg=kern&&kern.querySelector('img'),kernVisu=null;
+  var kern=document.getElementById('g-kern'),kernImg=kern&&kern.querySelector('img');
   var nr=document.getElementById('g-nr'),naam=document.getElementById('g-naam'),last=-2;
   // stappenvak: fase, stap en een schuifje met 16 maatstreepjes; slepen, klikken of pijltjes scrollen naar die stap
   var faseNm=document.getElementById('g-fase'),FN=['Gebouwd','Bekleed','Afgewerkt','Ge\u00efntegreerd'];
@@ -158,11 +154,7 @@
         k.style.opacity=bu*(1-tu);
         k.style.visibility=tu>=0.999?'hidden':'';
       }
-      // data-naar: vanaf die stap schuift het kader naar een ander vak, data-naar-x/-y in vakken (HWA-label van k7, r2 naar k5, r3)
-      var nx=0,ny=0;
-      if(k.hasAttribute('data-naar')){var tn=ease(Math.min(1,Math.max(0,pr-(+k.getAttribute('data-naar')))));
-        nx=tn*(+k.getAttribute('data-naar-x')||0)*qpx;ny=tn*(+k.getAttribute('data-naar-y')||0)*qpx;}
-      k.style.transform='translate('+x+'%,'+y+'%)'+(duw?' translateY('+duw.toFixed(2)+'px)':'')+(nx||ny?' translate('+nx.toFixed(2)+'px,'+ny.toFixed(2)+'px)':'');
+      k.style.transform='translate('+x+'%,'+y+'%)'+(duw?' translateY('+duw.toFixed(2)+'px)':'');
     });
     groei.forEach(function(g){
       var t=ease(Math.min(1,Math.max(0,pr-(+g.getAttribute('data-groei')))));
@@ -171,12 +163,6 @@
     regels.forEach(function(r){
       r.style.opacity=ease(Math.min(1,Math.max(0,pr-(+r.getAttribute('data-toon')))));
     });
-    // hemelwaterafvoer: speelt af zodra het vak op zijn plek staat; bij terugscrollen terug naar het begin
-    if(hwa&&!reduce){   // bij 'minder beweging' blijft het stilstaande beeld staan
-      var hAan=pr>=hwaStap+1-0.02;
-      if(hAan&&!hwaGespeeld){hwaGespeeld=hwaStart()}
-      else if(!hAan&&hwaGespeeld&&pr<hwaStap+0.5){hwaGespeeld=false;hwa.src=hwaStil}
-    }
     // data-wissel="10,15": laag 1 vanaf stap 10, laag 2 vanaf stap 15
     wissels.forEach(function(w){
       var n=0,l=w.querySelectorAll('.g-laag');
