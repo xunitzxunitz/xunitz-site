@@ -38,10 +38,10 @@
   var hwa=document.getElementById('g-hwa'),hwaStap=hwa?+hwa.closest('[data-stap]').getAttribute('data-stap'):0,hwaGespeeld=false,hwaBlob=null,hwaUrl=null,hwaStil=hwa?hwa.getAttribute('src'):'';
   if(hwa&&window.fetch){fetch(hwa.getAttribute('data-anim')).then(function(r){return r.ok?r.blob():null}).then(function(b){hwaBlob=b;if(b&&sp>=0)draw(sp)}).catch(function(){})}
   function hwaStart(){if(!hwaBlob)return false;if(hwaUrl)URL.revokeObjectURL(hwaUrl);hwaUrl=URL.createObjectURL(hwaBlob);hwa.src=hwaUrl;return true}
-  var els=P.map(function(p){return p.l.map(function(l){var i=new Image();i.src='img/gebouwd/'+l[0]+'.webp?v=85';i.alt='';i.decoding='async';
+  var els=P.map(function(p){return p.l.map(function(l){var i=new Image();i.src='img/gebouwd/'+l[0]+'.webp?v=86';i.alt='';i.decoding='async';
     i.style.zIndex=l[1];box.appendChild(i);return i})});
   // grondschaduw (uit de export met en zonder schaduw) en schetslijnen onder de kubus, beide onder het model
-  var sch=new Image();sch.src='img/gebouwd/schaduw.webp?v=85';sch.alt='';sch.className='g-schaduw';box.appendChild(sch);
+  var sch=new Image();sch.src='img/gebouwd/schaduw.webp?v=86';sch.alt='';sch.className='g-schaduw';box.appendChild(sch);
   var lijnen=document.createElementNS('http://www.w3.org/2000/svg','svg');lijnen.setAttribute('class','g-lijnen');lijnen.setAttribute('viewBox','0 0 5000 5000');lijnen.setAttribute('aria-hidden','true');
   (function(){   // schetslijnen onder het model: de grondribben doorgetrokken voorbij de drie zichtbare onderhoeken
     // (B links voor, C voor, D rechts achter), in het 5000-raster van de export; elke lijn loopt vanaf de hoek uit naar transparant
@@ -67,7 +67,7 @@
   box.appendChild(lijnen);
   // markering van het HWA-detail op het model: een vierkant om de voorste bovenhoek, in het 5000-raster van de export; verschijnt met het HWA-detail
   var mark=document.createElementNS('http://www.w3.org/2000/svg','svg');mark.setAttribute('class','g-mark');mark.setAttribute('viewBox','0 0 5000 5000');mark.setAttribute('aria-hidden','true');
-  mark.innerHTML='<rect x="2518" y="1520" width="660" height="660"/>';box.appendChild(mark);;
+  mark.innerHTML='<rect x="2598" y="1600" width="500" height="500"/>';box.appendChild(mark);;
   // kaders: verschijnen bij de opbouwstap in data-stap en schuiven van rechts naar hun vak
   var kaders=[].slice.call(document.querySelectorAll('[data-stap],[data-weg],[data-uit]'));
   // doorsnede die groeit: eerst alleen de SIP-panelen, daarna komt de gevelbekleding erbij (rechterstrook)
@@ -185,7 +185,7 @@
     var f=cur>=0&&P[cur].f?P[cur].f:0;
     if(f!==fase){fase=f;fasen.forEach(function(el){el.classList.toggle('on',+el.getAttribute('data-fase')===f)})}
     if(cur!==last){last=cur;
-      nr.textContent=cur<0?'':String(cur+1).padStart(2,'0')+' / '+String(N).padStart(2,'0');
+      nr.innerHTML=cur<0?'':'<b>'+String(cur+1).padStart(2,'0')+'</b> / '+String(N).padStart(2,'0');   // actieve stap zwart, totaal grijs
       naam.textContent=cur<0?'':P[cur].n;
       if(faseNm)faseNm.textContent=cur<0?'':FN[f];
       for(var j=0;j<maat.length;j++)maat[j].classList.toggle('on',j<=cur);

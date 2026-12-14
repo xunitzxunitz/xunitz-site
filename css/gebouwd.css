@@ -63,7 +63,7 @@ html{overscroll-behavior-y:none}
 .g-lijnen line{stroke-width:7;stroke-linecap:round}
 /* markering HWA-detail op het model: vierkant in papierkleur, boven het model */
 .g-mark{position:absolute;inset:0;width:100%;height:100%;z-index:40;opacity:0;pointer-events:none}
-.g-mark rect{fill:none;stroke:var(--paper);stroke-width:14}
+.g-mark rect{fill:none;stroke:var(--paper);stroke-width:9}
 .g-box img{position:absolute;inset:0;width:100%;height:100%;opacity:0;will-change:transform,opacity;pointer-events:none;user-select:none}
 /* kaders van één vak (kolom 6): zoals in het ontwerp "Gebouwd, constructie" */
 .g-k{position:relative;z-index:2;margin:0 -1px -1px 0;border:1px solid var(--ink);background:var(--paper);display:flex;flex-direction:column;justify-content:space-between;padding:calc(var(--q) * .08);opacity:0;will-change:transform,opacity}
@@ -95,12 +95,13 @@ html{overscroll-behavior-y:none}
 .g-on-fase,.g-on-nr,.g-onderdeel .g-on-naam{text-transform:uppercase}
 .g-on-fase,.g-on-nr{font-size:max(8px,calc(var(--qf) * .048));letter-spacing:.06em}
 .g-on-nr{color:var(--mute)}
+.g-on-nr b{font-weight:inherit;color:var(--ink)}
 .g-on-fase::before{content:"";display:inline-block;width:.62em;height:.62em;background:var(--ink);margin-right:.5em;vertical-align:.02em}
 .g-on-fase:empty::before{display:none}
 .g-onderdeel .g-on-naam{margin-top:auto;font-family:"IBM Plex Mono",ui-monospace,monospace;font-weight:500;letter-spacing:0;line-height:1.05;font-size:max(12px,calc(var(--qf) * .095))}
 /* schuifje: lijn grijs, afgelegd deel zwart; maatstreepjes gecentreerd op de lijn (elke 4e langer); smalle staande knop.
    Het vak is hoger dan de tekening, zodat het ook met een vinger te bedienen is. */
-.g-schuif{position:relative;height:max(28px,calc(var(--qf) * .16));margin-top:calc(var(--qf) * .04);cursor:pointer;touch-action:none;outline:none}
+.g-schuif{position:relative;height:max(28px,calc(var(--qf) * .16));margin-top:0;cursor:pointer;touch-action:none;outline:none}
 .g-schuif:focus-visible{outline:1px dotted var(--ink);outline-offset:3px}
 .g-sch-lijn,.g-sch-vol{position:absolute;left:0;top:50%;height:1px;background:#b9b6ae;transform:translateY(-50%)}
 .g-sch-lijn{right:0}
@@ -144,7 +145,7 @@ html{overscroll-behavior-y:none}
 /* versielabel linksboven (alleen werkpagina). De css zet er zijn eigen versie achter:
    staan er twee verschillende nummers, dan laadt de browser nog een oude css. */
 .g-versie{position:fixed;left:8px;top:8px;z-index:50;margin:0;padding:3px 6px;background:var(--paper);color:var(--mute);border:1px solid rgba(11,11,11,.2);font-size:10px;line-height:1.2}
-.g-versie::after{content:" · css 85"}
+.g-versie::after{content:" · css 86"}
 
 @media (max-width:899px),(max-aspect-ratio:1/1){
   .gebouwd{--cols:4}
