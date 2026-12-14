@@ -16,11 +16,12 @@
   if(!(opening&&opening.classList.contains('opening')))opening=null;
   var vlakMq=matchMedia('(prefers-reduced-motion:reduce),(max-width:899px),(max-aspect-ratio:1/1)'),kop=0;
   function overOpening(){
-    kop=0;sectie.style.marginTop='';sectie.style.removeProperty('--kop');fase0.style.maxHeight=fase0.style.overflowY='';
+    kop=0;sectie.style.marginTop='';sectie.style.removeProperty('--kop');fase0.style.maxHeight='';sectie.classList.remove('g-onder-menu');
     if(!opening||vlakMq.matches||!qpx)return;
-    kop=Math.round(qpx*.5);
+    kop=qpx*.5;   // v99: exact een half vak (niet afgerond), zodat de bovenrand samenvalt met de lijn onder de menustrook
     sectie.style.setProperty('--kop',kop+'px');
-    fase0.style.maxHeight=(innerHeight-kop)+'px';fase0.style.overflowY='clip';   // het raster blijft tot het eind onder de menustrook staan; wat onder het scherm valt (rij 5) wordt afgesneden
+    fase0.style.maxHeight=(innerHeight-kop)+'px';   // het raster blijft tot het eind onder de menustrook staan; rij 5 steekt onder het scherm uit (v99: zonder overflow-clip, Safari)
+    sectie.classList.add('g-onder-menu');
     sectie.style.marginTop=(-sectie.offsetHeight)+'px';
   }
   overOpening();addEventListener('resize',overOpening);
@@ -51,10 +52,10 @@
   var fasen=[].slice.call(document.querySelectorAll('[data-fase]')),fase=-1;
   // kaders die van inhoud wisselen vanaf een stap (data-wissel = stap waarop de nieuwe laag verschijnt)
   var wissels=[].slice.call(document.querySelectorAll('[data-wissel]'));
-  var els=P.map(function(p){return p.l.map(function(l){var i=new Image();i.src='img/gebouwd/'+l[0]+'.webp?v=98';i.alt='';i.decoding='async';
+  var els=P.map(function(p){return p.l.map(function(l){var i=new Image();i.src='img/gebouwd/'+l[0]+'.webp?v=99';i.alt='';i.decoding='async';
     i.style.zIndex=l[1];box.appendChild(i);return i})});
   // grondschaduw (uit de export met en zonder schaduw) en schetslijnen onder de kubus, beide onder het model
-  var sch=new Image();sch.src='img/gebouwd/schaduw.webp?v=98';sch.alt='';sch.className='g-schaduw';box.appendChild(sch);
+  var sch=new Image();sch.src='img/gebouwd/schaduw.webp?v=99';sch.alt='';sch.className='g-schaduw';box.appendChild(sch);
   var lijnen=document.createElementNS('http://www.w3.org/2000/svg','svg');lijnen.setAttribute('class','g-lijnen');lijnen.setAttribute('viewBox','0 0 5000 5000');lijnen.setAttribute('aria-hidden','true');
   (function(){   // schetslijnen onder het model: de grondribben doorgetrokken voorbij de drie zichtbare onderhoeken
     // (B links voor, C voor, D rechts achter), in het 5000-raster van de export; elke lijn loopt vanaf de hoek uit naar transparant
