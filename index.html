@@ -8,10 +8,13 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&display=swap">
 <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("intro")</script>
 <link rel="stylesheet" href="css/style.css?v=20261214-1430">
-<link rel="stylesheet" href="css/gebouwd.css?v=93">
+<link rel="stylesheet" href="css/gebouwd.css?v=95">
 </head>
 <body>
 <main>
+
+<!-- versielabel linksboven (werkfase): zelfde nummer als gebouwd.html; "css NN" komt uit css/gebouwd.css. Weghalen bij oplevering. -->
+<p class="g-versie mono" aria-hidden="true">Versie 95</p>
 
 <!-- 01 — Opening: vlakverdeling op het vierkante raster (7 vakken breed, 4 op de iPhone) -->
 <button class="o-knop" id="o-knop" type="button" aria-expanded="false" aria-controls="o-lijst">Menu</button>
@@ -93,10 +96,10 @@
     <p class="g-visu mono mute">Visualisatie</p>
     <!-- GEÏNTEGREERD (stap 17): vak groeit uit het modelvak (k2–4, r2–4) naar 4 × 3 (k2–5, r2–4) met de technische kern -->
     <figure class="g-kern" id="g-kern" style="grid-column:2 / 6;grid-row:2 / 5" aria-label="Technische kern: sanitair, keuken en installaties in één strook">
-      <img src="img/gebouwd/kern.webp?v=93" alt="Opengewerkte visualisatie van de technische kern: douche en toilet, wasmachine en boiler achter kastdeuren, oven en koelkast, aansluitend het keukenblok">
+      <img src="img/gebouwd/kern.webp?v=95" alt="Opengewerkte visualisatie van de technische kern: douche en toilet, wasmachine en boiler achter kastdeuren, oven en koelkast, aansluitend het keukenblok">
     </figure>
     <!-- foto referentiewoning: komt na de rendering van de kern (extra scrollstap 18, zonder onderdeel) van rechts in k6, r2–3 -->
-    <figure class="g-k g-foto" id="g-foto" data-stap="17" style="grid-column:6;grid-row:2 / 4"><img src="img/gebouwd/foto-kern.webp?v=93" alt="Foto van de technische kern in de referentiewoning: douche met glazen deur, daarnaast de wastafel in een witte nis"></figure>
+    <figure class="g-k g-foto" id="g-foto" data-stap="17" style="grid-column:6;grid-row:2 / 4"><img src="img/gebouwd/foto-kern.webp?v=95" alt="Foto van de technische kern in de referentiewoning: douche met glazen deur, daarnaast de wastafel in een witte nis"></figure>
     <!-- label bij de foto, verticaal rechts naast de foto (k7, r2), in plaats van "Visualisatie" in het kernvak; komt met de foto -->
     <p class="g-foto-label mono mute" data-stap="17" style="grid-column:7;grid-row:2">Referentiewoning</p>
         <!-- HWA-label: verschijnt alleen bij het kader (stap 16), ter plekke in k5, r2, schuin boven het detail -->
@@ -262,7 +265,7 @@ if(/[?&]raster\b/.test(location.search))document.documentElement.classList.add('
     regelsKop.forEach(function(r,i){r.classList.toggle('weg',raak&&(r._mee||i===regelsKop.length-1))});
   }
   function maat(){                                                      /* hoog venster (iPad): menurij blijft staan; laag venster: menurij weg, plattegrond in het midden */
-    if(stil.matches||smal.matches){stage.style.top=stage.style.height=duo.style.height='';var fr0=document.querySelector('.o-buiten');if(fr0)fr0.style.marginTop='';v.style.removeProperty('--k');return}
+    if(stil.matches||smal.matches){duo._na=0;stage.style.top=stage.style.height=duo.style.height='';var fr0=document.querySelector('.o-buiten');if(fr0)fr0.style.marginTop='';v.style.removeProperty('--k');return}
     var q=parseFloat(getComputedStyle(over).gridAutoRows),vh=innerHeight;
     var top=0;                                                          /* menurij blijft altijd staan */
     var k=Math.min(1,(vh-.5*q)/(4*q))*.956;   /* kruis zonder uitbouw = 3 vakken hoog, in het hart van de 4 rijen */                                  /* laag venster: tekening kleiner, het vak blijft op het raster */
@@ -270,7 +273,8 @@ if(/[?&]raster\b/.test(location.search))document.documentElement.classList.add('
     var rijen=Math.min(4,Math.floor((vh-.5*q)/q+.001));                 /* tekst eindigt op de laagste zichtbare rasterlijn */
     duo.style.setProperty('--rijen',rijen);
     stage.style.top=top.toFixed(1)+'px';stage.style.height=(vh-top).toFixed(1)+'px';
-    duo.style.height=(vh-top+Math.round((3*q+1.5*vh+(4*q+.35*vh)*6)/q)*q).toFixed(1)+'px';   /* + vijf fotostappen */
+    var ge=document.getElementById('gebouwd');duo._na=ge?ge.offsetHeight:0;   /* GEBOUWD schuift over de opening: Bewoond en de menustrook blijven staan zolang GEBOUWD loopt (14 dec) */
+    duo.style.height=(vh-top+Math.round((3*q+1.5*vh+(4*q+.35*vh)*6)/q)*q+duo._na).toFixed(1)+'px';   /* + vijf fotostappen + GEBOUWD */
     var fr=document.querySelector('.o-buiten');if(fr)fr.style.marginTop=(4.5*q-(vh-top)).toFixed(1)+'px';   /* foto direct onder het vak van de plattegrond */   /* (n + ½) vakken: de grijze rijen eronder beginnen op een rasterlijn */
   }
   var kl={};
@@ -295,7 +299,7 @@ v.addEventListener('click',function(){if(!kl.doel)return;var t=scrollY-kl.top,d=
     if(kop)kop.style.visibility=staat?'hidden':'';                     /* kop is opgenomen: nergens meer zichtbaar, ook niet onder de plattegrond */                                         /* het kruis staat stil */
     v.style.backgroundColor=staat?'var(--paper)':'transparent'; eetKop(false);   /* daarna dekt het vak de rest van de kop af, zonder vervagen */     /* tijdens het schuiven gaat alleen het zwarte kruis over de tekst */
     absorbeer(schuif,q,false);
-    var lengte=Math.max(1,duo.offsetHeight-stage.offsetHeight-3*q-(4*q+.35*innerHeight)*6-3*q);
+    var lengte=Math.max(1,duo.offsetHeight-(duo._na||0)-stage.offsetHeight-3*q-(4*q+.35*innerHeight)*6-3*q);
     over.style.transform='translateY('+schuif.toFixed(1)+'px)';
     var fotoIn=false;
     var p=Math.min(1,Math.max(0,(t-t0)/lengte));
@@ -354,6 +358,6 @@ v.addEventListener('click',function(){if(!kl.doel)return;var t=scrollY-kl.top,d=
   addEventListener('scroll',stap,{passive:true});addEventListener('resize',stap);stap();
 })();
 </script>
-<script src="js/gebouwd.js?v=93" defer></script>
+<script src="js/gebouwd.js?v=95" defer></script>
 </body>
 </html>
