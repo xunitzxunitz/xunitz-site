@@ -211,7 +211,7 @@
       kern.style.visibility=pr>KERN+0.001?'visible':'hidden';
       kern.style.opacity=Math.min(1,Math.max(0,(pr-KERN)/0.15));
       kern.style.width=((3+tg)*qpx+1).toFixed(2)+'px';
-      kernImg.style.opacity=ti;
+      if(kernImg)kernImg.style.opacity=ti;
     }
     // naam van het onderdeel dat er het laatst bij kwam
     var cur=Math.max(0,Math.min(N-1,Math.ceil(pr)-1));   // v102: het navigatievak toont altijd tekst, ook vóór de eerste stap (stap 01)
