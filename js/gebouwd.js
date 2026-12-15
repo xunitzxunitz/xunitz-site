@@ -207,10 +207,10 @@
       hg.style.transform=th<1?'scale('+(0.5+0.5*th).toFixed(4)+')':'';}
     // GEÏNTEGREERD: het vak verschijnt op de plek van het modelvak (3 × 3) en groeit naar rechts tot 4 × 3; daarna komt de kern erin
     if(kern){
-      var tg=ease(Math.min(1,Math.max(0,(pr-KERN)/0.7))),ti=ease(Math.min(1,Math.max(0,(pr-KERN-0.45)/0.55)));
+      var tg=ease(Math.min(1,Math.max(0,(pr-KERN)/0.7))),ti=ease(Math.min(1,Math.max(0,(pr-KERN-0.75)/0.25)));
       kern.style.visibility=pr>KERN+0.001?'visible':'hidden';
       kern.style.opacity=Math.min(1,Math.max(0,(pr-KERN)/0.15));
-      kern.style.width=((3+tg)*qpx+1).toFixed(2)+'px';
+      kern.style.width=((4+tg)*qpx+1).toFixed(2)+'px';
       if(kernImg)kernImg.style.opacity=ti;
     }
     // naam van het onderdeel dat er het laatst bij kwam
