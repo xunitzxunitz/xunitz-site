@@ -212,6 +212,7 @@
       kern.style.opacity=Math.min(1,Math.max(0,(pr-KERN)/0.15));
       kern.style.width=((4+tg)*qpx+1).toFixed(2)+'px';
       if(kernImg)kernImg.style.opacity=ti;
+      var onderdeel=document.querySelector(".g-onderdeel");if(onderdeel)onderdeel.style.opacity=1-Math.min(1,Math.max(0,(pr-KERN)/0.15));   // navigatiebox verdwijnt zodra het vak groeit
     }
     // naam van het onderdeel dat er het laatst bij kwam
     var cur=Math.max(0,Math.min(N-1,Math.ceil(pr)-1));   // v102: het navigatievak toont altijd tekst, ook vóór de eerste stap (stap 01)
