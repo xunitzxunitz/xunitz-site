@@ -43,10 +43,9 @@
     {l:[['055-achter',19],['055',24]], dx:-12,dy:22,  n:'Kozijn',         f:2},   // vanaf hier AFGEWERKT
     {l:[['130',25]],                dx:-14,dy:13,  uit:15, n:'Zetwerk',        f:2},   // uit: verdwijnt terwijl het kader (150) erover schuift, anders blijft er een lichte rand naast het kader   // zetwerk afwatering in de twee voorhoeken: vóór de gevel, onder het kader; komt van voren
     {l:[['150-achter',1]],          dx:0,  dy:0,   n:'Kader',          f:2},   // achterste delen van het kader, onder alles
-    {l:[['150',26]],                dx:-15,dy:20,  n:'Kader',          f:2},
-    {l:[],                          dx:0,  dy:0,   n:'Technische kern', f:3}   // GEÏNTEGREERD (v88): geen modeldeel; het vak groeit naar 4 × 3 met de kern
+    {l:[['150',26]],                dx:-15,dy:20,  n:'Kader',          f:3},
   ];
-  var SCHADUW=7.85,LIJNEN=15,KADER=15,KERN=16;   // KERN: stap 17, vak 4 × 3 met de technische kern   // grondschaduw zodra het dak (080) ligt; schetslijnen met het kader (150)
+  var SCHADUW=7.85,LIJNEN=15,KADER=15,KERN=15;   // KERN: stap 16 (KADER), vak 5 × 3 met de gerealiseerde woning   // grondschaduw zodra het dak (080) ligt; schetslijnen met het kader (150)
   // teksten die per fase wisselen (kop, fasemarkering, margetekst)
   var fasen=[].slice.call(document.querySelectorAll('[data-fase]')),fase=-1;
   // kaders die van inhoud wisselen vanaf een stap (data-wissel = stap waarop de nieuwe laag verschijnt)
@@ -102,7 +101,7 @@
   var kern=document.getElementById('g-kern'),kernImg=kern&&kern.querySelector('img');
   var nr=document.getElementById('g-nr'),naam=document.getElementById('g-naam'),last=-2;
   // stappenvak: fase, stap en een schuifje met 16 maatstreepjes; slepen, klikken of pijltjes scrollen naar die stap
-  var faseNm=document.getElementById('g-fase'),FN=['Gebouwd','Bekleed','Afgewerkt','Ge\u00efntegreerd'];
+  var faseNm=document.getElementById('g-fase'),FN=['Gebouwd','Bekleed','Afgewerkt','Gerealiseerd'];
   var schuif=document.getElementById('g-schuif'),schVol=schuif&&schuif.querySelector('.g-sch-vol'),schKnop=schuif&&schuif.querySelector('.g-sch-knop'),maat=[];
   if(schuif){var mt=schuif.querySelector('.g-sch-maat');
     for(var b=0;b<P.length;b++){var m=document.createElement('i');m.style.left=(b/(P.length-1)*100)+'%';if(b===0||b%4===3)m.className='l';mt.appendChild(m);maat.push(m)}}
