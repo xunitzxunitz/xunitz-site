@@ -32,8 +32,8 @@
     {l:[['020',4]],                 dx:0,  dy:-25, n:'Vloerregels'},
     {l:[['030',5],['034',9],['036',10]], dx:0,dy:-30, n:'Hoeken'},   // 034/036: voorste kolommen, vóór de wanden
     {l:[['040',6]],                 dx:-25,dy:-8,  n:'Wand'},
-    {l:[['050',11]],                dx:-18,dy:16,  n:'Wand met opening'},   // komt recht van voren (langs de vloerrand) en ligt vóór de voorste kolommen
-    {l:[['060',8]],                 dx:25, dy:0,   n:'Wand'},
+    {l:[['050',8]],                 dx:-18,dy:16,  n:'Wand met opening'},   // komt recht van voren (langs de vloerrand) en ligt achter de voorste kolommen 034/036 (z 9 en 10)
+    {l:[['060',7]],                 dx:25, dy:0,   n:'Wand'},
     {l:[['070',13]],                dx:0,  dy:-25, n:'Dakregels'},
     {l:[['080',14]],                dx:0,  dy:-35, n:'Dak (SIP)'},
     {l:[['090-achter',15],['090',20]], dx:20, dy:12,  n:'Regelwerk',      f:1},   // vanaf hier BEKLEED
