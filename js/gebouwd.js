@@ -45,15 +45,15 @@
     {l:[['150-achter',1]],          dx:0,  dy:0,   n:'Kader',          f:2},   // achterste delen van het kader, onder alles
     {l:[['150',26]],                dx:-15,dy:20,  n:'Kader',          f:3},
   ];
-  var SCHADUW=7.85,LIJNEN=15,KADER=15,KERN=15;   // KERN: stap 16 (KADER), vak 5 × 3 met de gerealiseerde woning   // grondschaduw zodra het dak (080) ligt; schetslijnen met het kader (150)
+  var SCHADUW=7.85,LIJNEN=15,KADER=15,KERN=16;   // KERN: na KADER (stap 16), vak groeit naar 5 × 3 met de gerealiseerde woning   // grondschaduw zodra het dak (080) ligt; schetslijnen met het kader (150)
   // teksten die per fase wisselen (kop, fasemarkering, margetekst)
   var fasen=[].slice.call(document.querySelectorAll('[data-fase]')),fase=-1;
   // kaders die van inhoud wisselen vanaf een stap (data-wissel = stap waarop de nieuwe laag verschijnt)
   var wissels=[].slice.call(document.querySelectorAll('[data-wissel]'));
-  var els=P.map(function(p){return p.l.map(function(l){var i=new Image();i.src='img/gebouwd/'+l[0]+'.webp?v=107';i.alt='';i.decoding='async';
+  var els=P.map(function(p){return p.l.map(function(l){var i=new Image();i.src='img/gebouwd/'+l[0]+'.webp?v=112';i.alt='';i.decoding='async';
     i.style.zIndex=l[1];box.appendChild(i);return i})});
   // grondschaduw (uit de export met en zonder schaduw) en schetslijnen onder de kubus, beide onder het model
-  var sch=new Image();sch.src='img/gebouwd/schaduw.webp?v=107';sch.alt='';sch.className='g-schaduw';box.appendChild(sch);
+  var sch=new Image();sch.src='img/gebouwd/schaduw.webp?v=112';sch.alt='';sch.className='g-schaduw';box.appendChild(sch);
   var lijnen=document.createElementNS('http://www.w3.org/2000/svg','svg');lijnen.setAttribute('class','g-lijnen');lijnen.setAttribute('viewBox','0 0 5000 5000');lijnen.setAttribute('aria-hidden','true');
   (function(){   // schetslijnen onder het model: de grondribben doorgetrokken voorbij de drie zichtbare onderhoeken
     // (B links voor, C voor, D rechts achter), in het 5000-raster van de export; elke lijn loopt vanaf de hoek uit naar transparant
@@ -199,7 +199,7 @@
     var tKern=ease(Math.min(1,Math.max(0,pr-KERN))),nKern=1-tKern;   // bij de kern verdwijnen HWA-label, -detail en markering
     mark.style.opacity=markLijn.style.opacity=ease(Math.min(1,Math.max(0,pr-KADER)))*nKern;
     var hl=document.getElementById('g-hwa-label');
-    if(hl){var tl=ease(Math.min(1,Math.max(0,pr-KADER)));tl*=nKern;hl.style.opacity=tl;hl.style.visibility=tl>0?'':'hidden';}
+    if(hl){var tl=ease(Math.min(1,Math.max(0,pr-KADER)));hl.style.opacity=tl;hl.style.visibility=tl>0?'':'hidden';hl.style.transform='';}   // HWA blijft op zijn plek; het kernvak schuift er overheen
     var hg=document.getElementById('g-hoek2');
     if(hg){var th=ease(Math.min(1,Math.max(0,pr-KADER)));
       hg.style.opacity=th*nKern;hg.style.visibility=th*nKern>0?'':'hidden';
@@ -209,7 +209,7 @@
       var tg=ease(Math.min(1,Math.max(0,(pr-KERN)/0.7))),ti=ease(Math.min(1,Math.max(0,(pr-KERN-0.75)/0.25)));
       kern.style.visibility=pr>KERN+0.001?'visible':'hidden';
       kern.style.opacity=Math.min(1,Math.max(0,(pr-KERN)/0.15));
-      kern.style.width=((4+tg)*qpx+1).toFixed(2)+'px';
+      kern.style.width=((3+2*tg)*qpx+1).toFixed(2)+'px';
       if(kernImg)kernImg.style.opacity=ti;
       var onderdeel=document.querySelector(".g-onderdeel");if(onderdeel)onderdeel.style.opacity=1-Math.min(1,Math.max(0,(pr-KERN)/0.15));   // navigatiebox verdwijnt zodra het vak groeit
     }
