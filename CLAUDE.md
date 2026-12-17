@@ -7,7 +7,7 @@
 
 ## Versies
 - Verhoog bij een wijziging in CSS of JS het `?v=`-nummer in de `<link>`/`<script>` van de betreffende HTML-pagina's, zodat browsers de nieuwe versie ophalen.
-- `index.html` en `gebouwd.html` hebben een versielabel ("Versie NN" in de HTML). Dat label is gelijk aan het `?v=`-nummer van `js/gebouwd.js`; verhoog het mee als dat nummer stijgt. (`css/style.css` gebruikt een datum als `?v=` en telt hier niet mee.)
+- `index.html` heeft een versielabel ("Versie NN" in de HTML). Dat label is gelijk aan het `?v=`-nummer van `js/gebouwd.js`; verhoog het mee als dat nummer stijgt. (`css/style.css` gebruikt een datum als `?v=` en telt hier niet mee.)
 - `css/gebouwd.css` heeft een eigen label ("css NN"). Houd dat gelijk met het `?v=`-nummer van `gebouwd.css`.
 
 ## Lettertypes
