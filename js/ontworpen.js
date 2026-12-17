@@ -30,15 +30,21 @@ const F=[
 ];
 const LAST=F.length-1;
 
+// GEBOUWD vastzetten: top = hoogte van het beeld − hoogte van de hele sectie, dus hij blijft staan als de laatste pagina bovenaan staat
+const fase=document.getElementById('g-gebouwd'),geb=document.getElementById('gebouwd');
+function vast(){
+  if(!fase||!geb||RM)return;
+  geb.classList.add('ow-vast');geb.style.top=(fase.getBoundingClientRect().height-geb.getBoundingClientRect().height)+'px';
+}
 // raster: vakmaat en marge gemeten aan GEBOUWD zelf (niet narekenen: 100vw telt de scrollbalk mee, de canvasmaat niet).
-// OY = eerste horizontale lijn: GEBOUWD eindigt meestal met een deel van een vak, de rest van dat vak loopt hier door.
-const fase=document.getElementById('g-gebouwd');
+// OY = eerste horizontale lijn. Schuift ONTWORPEN over GEBOUWD, dan 0: aangekomen vallen alle lijnen op die van GEBOUWD.
+// Staan ze onder elkaar (minder beweging), dan loopt het laatste, halve vak van GEBOUWD hier door.
 function raster(){
   const st=fase&&getComputedStyle(fase),w=st?parseFloat(st.gridTemplateColumns):0;
-  if(w>0){Q=w;PAD=parseFloat(st.paddingLeft)||0;const rest=fase.offsetHeight%Q;OY=rest<.5||Q-rest<.5?0:Q-rest}
+  if(w>0){Q=w;PAD=parseFloat(st.paddingLeft)||0;const rest=fase.offsetHeight%Q;OY=!RM||rest<.5||Q-rest<.5?0:Q-rest}
   else{const n=smal.matches?4:7,m=Math.min(48,Math.max(20,W*.03));Q=Math.max(1,Math.floor(Math.min((W-2*m)/n,H/4.5)));PAD=Math.floor((W-n*Q)/2);OY=0}
 }
-function size(){D=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=Math.round(W*D);cv.height=Math.round(H*D);raster();P=-1}
+function size(){D=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=Math.round(W*D);cv.height=Math.round(H*D);vast();raster();P=-1}
 
 // beweging over het raster: eerst horizontaal, dan verticaal, vak voor vak
 function walk(a,b,t,g){
@@ -163,7 +169,7 @@ function draw(p){
 // voortgang over de track: 0 als de stage bovenaan vastzet, 1 als hij loslaat (track min stagehoogte)
 function prog(){const r=track.getBoundingClientRect();let p=cl(-r.top/Math.max(1,r.height-cv.clientHeight));if(RM)p=Math.round(p*LAST)/LAST;return p}
 function frame(){const p=prog();if(p!==P){P=p;draw(p)}}
-new ResizeObserver(()=>{size();frame()}).observe(cv);
+const ro=new ResizeObserver(()=>{size();frame()});ro.observe(cv);if(geb)ro.observe(geb);
 // direct tekenen bij scrollen (scroll-events lopen al gelijk met het scherm); alleen als de voortgang verandert
 addEventListener('scroll',frame,{passive:true});
 addEventListener('resize',()=>{size();frame()}); // na gebouwd.js, dat bij resize de hoogte van GEBOUWD zet

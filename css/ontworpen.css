@@ -4,7 +4,10 @@
    Raster gelijk aan .opening en .gebouwd: --cols vakken van --q, marge --pad (berekend in JS).
    Alle klassen beginnen met ow- zodat niets botst met sectie 1 (o-) en 2 (g-).
    ========================================================= */
-.ontworpen{position:relative;background:var(--paper);overflow-x:clip}
+/* ONTWORPEN schuift over de laatste pagina van GEBOUWD: GEBOUWD blijft staan zodra zijn laatste stap is bereikt
+   (sticky, top gezet door js/ontworpen.js), ONTWORPEN ligt erboven. Bij 'minder beweging': gewoon onder elkaar. */
+.ontworpen{position:relative;z-index:1;background:var(--paper);overflow-x:clip}
+.gebouwd.ow-vast{position:sticky}
 .ow-track{height:800vh;position:relative}
 .ow-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 .ow-cv{display:block;width:100%;height:100%}
