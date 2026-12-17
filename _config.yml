@@ -1,0 +1,3 @@
+# GitHub Pages (Jekyll): deze bestanden niet op de site zetten
+exclude:
+  - CLAUDE.md
