@@ -1,0 +1,10 @@
+/* =========================================================
+   03 ONTWORPEN — van één vierkant naar acht woningvormen (canvas, js/ontworpen.js)
+   Overgenomen uit proef ontworpen-v07 (Mainframe/projecten/xunitz/proeven/ontworpen).
+   Raster gelijk aan .opening en .gebouwd: --cols vakken van --q, marge --pad (berekend in JS).
+   Alle klassen beginnen met ow- zodat niets botst met sectie 1 (o-) en 2 (g-).
+   ========================================================= */
+.ontworpen{position:relative;background:var(--paper);overflow-x:clip}
+.ow-track{height:800vh;position:relative}
+.ow-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.ow-cv{display:block;width:100%;height:100%}
