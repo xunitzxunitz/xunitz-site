@@ -8,7 +8,7 @@ const BG='#f4f2ec',INK='#0b0b0b',GRID='rgba(11,11,11,.2)'; // --paper, --ink en 
 const FONT='"Instrument Sans XU", Arial, Helvetica, sans-serif';
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const smal=matchMedia('(max-width:899px),(max-aspect-ratio:1/1)'); // zelfde grens als de site: 4 vakken i.p.v. 7
-let W=0,H=0,D=1,P=-1;
+let W=0,H=0,D=1,P=-1,Q=1,PAD=0,OY=0;
 const cl=t=>t<0?0:t>1?1:t;
 const ease=t=>t<.5?2*t*t:1-((2-2*t)**2)/2;
 const lerp=(a,b,t)=>a+(b-a)*t;
@@ -30,7 +30,15 @@ const F=[
 ];
 const LAST=F.length-1;
 
-function size(){D=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=Math.round(W*D);cv.height=Math.round(H*D);P=-1}
+// raster: vakmaat en marge gemeten aan GEBOUWD zelf (niet narekenen: 100vw telt de scrollbalk mee, de canvasmaat niet).
+// OY = eerste horizontale lijn: GEBOUWD eindigt meestal met een deel van een vak, de rest van dat vak loopt hier door.
+const fase=document.getElementById('g-gebouwd');
+function raster(){
+  const st=fase&&getComputedStyle(fase),w=st?parseFloat(st.gridTemplateColumns):0;
+  if(w>0){Q=w;PAD=parseFloat(st.paddingLeft)||0;const rest=fase.offsetHeight%Q;OY=rest<.5||Q-rest<.5?0:Q-rest}
+  else{const n=smal.matches?4:7,m=Math.min(48,Math.max(20,W*.03));Q=Math.max(1,Math.floor(Math.min((W-2*m)/n,H/4.5)));PAD=Math.floor((W-n*Q)/2);OY=0}
+}
+function size(){D=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=Math.round(W*D);cv.height=Math.round(H*D);raster();P=-1}
 
 // beweging over het raster: eerst horizontaal, dan verticaal, vak voor vak
 function walk(a,b,t,g){
@@ -69,11 +77,11 @@ function lines(sp,off,al,u,cx,cy,offy){if(offy===undefined)offy=off;
 const OFF={12:6,4:2,2:0,1:0};
 
 function draw(p){
-  // raster van de site (.opening/.gebouwd): --cols vakken van q, marge pad; lijnen op pad + k·q en k·q vanaf de bovenrand.
+  // lijnen op PAD + k·Q en OY + k·Q, in het verlengde van GEBOUWD.
   // Breed: één blokje = één vak. Smal (4 vakken): één blokje = een half vak, zodat de opstelling (6 blokjes breed) past.
-  const cols=smal.matches?4:7,pad0=Math.min(48,Math.max(20,W*.03)),q=Math.max(1,Math.floor(Math.min((W-2*pad0)/cols,H/4.5))),pad=Math.floor((W-cols*q)/2);
-  const c=smal.matches?q/2:q,u=c/4;
-  const cx=pad+c*(Math.round((W/2-pad)/c-.5)+.5),cy=c*(Math.round(H/2/c-.5)+.5); // midden van het vak het dichtst bij het schermmidden
+  const cols=smal.matches?4:7,c=smal.matches?Q/2:Q,u=c/4;
+  // midden van het vak het dichtst bij het midden; een vak hoger als de onderste rij (2 vakken onder het midden) anders buiten beeld valt
+  const cx=PAD+c*(Math.round(cols*Q/2/c-.5)+.5);let cy=OY+c*(Math.round((H/2-OY)/c-.5)+.5);if(cy+2*c>H)cy-=c;
   const seg=Math.min(p*LAST,LAST-1e-6),i=Math.floor(seg),t=cl((seg-i-.2)/.8);
   const a=F[i],b=F[i+1],split=a[0].s!==b[0].s,fin=i+1===LAST;
   ctx.setTransform(D,0,0,D,0,0);ctx.fillStyle=BG;ctx.fillRect(0,0,W,H);
@@ -158,5 +166,6 @@ function frame(){const p=prog();if(p!==P){P=p;draw(p)}}
 new ResizeObserver(()=>{size();frame()}).observe(cv);
 // direct tekenen bij scrollen (scroll-events lopen al gelijk met het scherm); alleen als de voortgang verandert
 addEventListener('scroll',frame,{passive:true});
+addEventListener('resize',()=>{size();frame()}); // na gebouwd.js, dat bij resize de hoogte van GEBOUWD zet
 if(document.fonts)document.fonts.load('700 100px "Instrument Sans XU"').then(()=>{P=-1;frame()},()=>{});
 })();
