@@ -1,4 +1,4 @@
-/* XUNITZ sectie 3 — ONTWORPEN: één groot vierkant krimpt tot één basis (10 m²), groeit via 20, 30 en 40
+/* XUNITZ sectie 3 — ONTWORPEN: één groot vierkant krimpt tot één unit (10 m²), groeit via 20, 30 en 40
    tot vormen van 3, 4 en 5 units; daarna staan acht vormen in een kader (eerste beeld van de SketchUp-animatie).
    Bron: proef ontworpen-v07. Raster gelijk aan .opening/.gebouwd; letter Instrument Sans (bold), kleuren van de site. */
 (function(){
@@ -58,10 +58,10 @@ function txt(str,X,Y,k,tx,ty,sc,ox,rot,from=0){
   ctx.font='700 '+fs+'px '+FONT;ctx.textBaseline='alphabetic';
   let x=ox*sc*k,n=0;for(const ch of str){if(n++>=from)ctx.fillText(ch,x,730*sc*k);x+=ctx.measureText(ch).width+sp}ctx.restore();
 }
-// overgang 1 basis → 10 m²: de 1 blijft één vorm en krimpt naar de 1 van „10”; BASIS vervaagt, 0 en M² komen erbij
+// overgang 1 unit → 10 m²: de 1 blijft één vorm en krimpt naar de 1 van „10”; UNIT vervaagt, 0 en M² komen erbij
 function morphLabel(X,Y,L,e){const k=L/100,a=1-cl(e/.4),b=cl((e-.6)/.4);
   txt('1',X,Y,k,lerp(7,6,e),lerp(7,51,e),lerp(.1178082,.0575342,e),-15.62,0);
-  if(a>0){ctx.globalAlpha=a;txt('BASIS',X,Y,k,70,93,.0315068,-46.88,1)}
+  if(a>0){ctx.globalAlpha=a;txt('UNIT',X,Y,k,70,93,.0315068,-46.88,1)}
   if(b>0){ctx.globalAlpha=b;txt('10',X,Y,k,6,51,.0575342,-15.62,0,1);txt('M²',X,Y,k,68,93,.0342466,-46.88,1)}
   ctx.globalAlpha=1;
 }

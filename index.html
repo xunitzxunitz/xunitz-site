@@ -9,13 +9,13 @@
 <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("intro")</script>
 <link rel="stylesheet" href="css/style.css?v=20261219-3">
 <link rel="stylesheet" href="css/gebouwd.css?v=109">
-<link rel="stylesheet" href="css/ontworpen.css?v=2">
+<link rel="stylesheet" href="css/ontworpen.css?v=3">
 </head>
 <body>
 <main>
 
 <!-- versielabel linksboven (werkfase): publicatienummer, +1 bij elke push naar main (sinds 19 dec). Weghalen bij oplevering. -->
-<p class="g-versie mono" aria-hidden="true">Versie 118</p>
+<p class="g-versie mono" aria-hidden="true">Versie 119</p>
 
 <!-- 01 — BEWOOND (voorheen OPENING): vlakverdeling op het vierkante raster (7 vakken breed, 4 op de iPhone).
      Klassen blijven .opening / o-; alleen id en naam zijn BEWOOND (proef menu-v02, 19 dec). -->
@@ -139,10 +139,11 @@
   </div>
 </section>
 
-<!-- 03 — ONTWORPEN: van één vierkant (1 basis, 10 m²) via 20, 30 en 40 naar acht woningvormen in een kader.
+<!-- 03 — ONTWORPEN: van één vierkant (1 unit, 10 m²) via 20, 30 en 40 naar acht woningvormen in een kader.
      Canvas-animatie op scroll (js/ontworpen.js, css/ontworpen.css); overgenomen uit proef ontworpen-v07. -->
 <section class="ontworpen" id="ontworpen" aria-label="Ontworpen">
-  <div class="ow-track"><div class="ow-stage"><canvas class="ow-cv" role="img" aria-label="Een vierkant van 10 m² groeit tijdens het scrollen uit tot rijen woningvormen van 20, 30 en 40 m²"></canvas></div></div>
+  <div class="ow-track"><div class="ow-stage"><canvas class="ow-cv" role="img" aria-label="Een vierkant van 10 m² groeit tijdens het scrollen uit tot rijen woningvormen van 20, 30 en 40 m²"></canvas>
+    <div class="ow-laag"><div class="ow-strip mono"><span>003 / Ontworpen</span></div></div></div></div>
 </section>
 
 </main>
@@ -373,6 +374,6 @@ v.addEventListener('click',function(){if(!kl.doel)return;var t=scrollY-kl.top,d=
 })();
 </script>
 <script src="js/gebouwd.js?v=117" defer></script>
-<script src="js/ontworpen.js?v=3" defer></script>
+<script src="js/ontworpen.js?v=4" defer></script>
 </body>
 </html>
