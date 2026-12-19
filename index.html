@@ -7,7 +7,7 @@
 <title>XUNITZ — Compact modulair wonen</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&display=swap">
 <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("intro")</script>
-<link rel="stylesheet" href="css/style.css?v=20261219-1">
+<link rel="stylesheet" href="css/style.css?v=20261219-2">
 <link rel="stylesheet" href="css/gebouwd.css?v=106">
 <link rel="stylesheet" href="css/ontworpen.css?v=2">
 </head>
@@ -15,7 +15,7 @@
 <main>
 
 <!-- versielabel linksboven (werkfase): publicatienummer, +1 bij elke push naar main (sinds 19 dec). Weghalen bij oplevering. -->
-<p class="g-versie mono" aria-hidden="true">Versie 113</p>
+<p class="g-versie mono" aria-hidden="true">Versie 114</p>
 
 <!-- 01 — BEWOOND (voorheen OPENING): vlakverdeling op het vierkante raster (7 vakken breed, 4 op de iPhone).
      Klassen blijven .opening / o-; alleen id en naam zijn BEWOOND (proef menu-v02, 19 dec). -->
@@ -165,14 +165,16 @@ if(/[?&]raster\b/.test(location.search))document.documentElement.classList.add('
   function go(){requestAnimationFrame(function(){d.classList.add('go')})}
   if(document.fonts&&document.fonts.ready){document.fonts.ready.then(go);setTimeout(go,1200)}else go();
 })();
-// opening: menuvierkant zodra de menuvakken uit beeld zijn
+// opening: menuvierkant zodra de menuvakken uit beeld zijn, of zodra GEBOUWD bovenaan staat (menu-v03)
 (function(){
   var knop=document.getElementById('o-knop'),lijst=document.getElementById('o-lijst'),menu=document.querySelector('.o-menu');
   if(!knop||!lijst||!menu)return;
   function dicht(){knop.setAttribute('aria-expanded','false');lijst.classList.remove('open')}
   knop.addEventListener('click',function(){var o=knop.getAttribute('aria-expanded')!=='true';knop.setAttribute('aria-expanded',String(o));lijst.classList.toggle('open',o)});
   lijst.addEventListener('click',dicht);
-  if('IntersectionObserver' in window){new IntersectionObserver(function(e){var uit=!e[0].isIntersecting&&e[0].boundingClientRect.top<0;knop.classList.toggle('aan',uit);if(!uit)dicht()}).observe(menu)}else knop.classList.add('aan');
+  var ge=document.getElementById('gebouwd');
+  function zet(){var uit=menu.getBoundingClientRect().bottom<0||(ge&&ge.getBoundingClientRect().top<=1);knop.classList.toggle('aan',uit);if(!uit)dicht()}
+  addEventListener('scroll',zet,{passive:true});addEventListener('resize',zet);zet();
 })();
 // opening: gevel aanklikken → originele foto uitgevuld in het vlak van Bouw minder
 (function(){
