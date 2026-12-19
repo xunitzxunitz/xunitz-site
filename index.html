@@ -8,14 +8,14 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&display=swap">
 <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("intro")</script>
 <link rel="stylesheet" href="css/style.css?v=20261219-3">
-<link rel="stylesheet" href="css/gebouwd.css?v=107">
+<link rel="stylesheet" href="css/gebouwd.css?v=109">
 <link rel="stylesheet" href="css/ontworpen.css?v=2">
 </head>
 <body>
 <main>
 
 <!-- versielabel linksboven (werkfase): publicatienummer, +1 bij elke push naar main (sinds 19 dec). Weghalen bij oplevering. -->
-<p class="g-versie mono" aria-hidden="true">Versie 117</p>
+<p class="g-versie mono" aria-hidden="true">Versie 118</p>
 
 <!-- 01 — BEWOOND (voorheen OPENING): vlakverdeling op het vierkante raster (7 vakken breed, 4 op de iPhone).
      Klassen blijven .opening / o-; alleen id en naam zijn BEWOOND (proef menu-v02, 19 dec). -->
@@ -85,7 +85,7 @@
       <div class="g-kopblok on" data-fase="0"><h2>Gebouwd.</h2><p class="g-ot">Constructieve uniformiteit.</p><p>Dezelfde dragende geïsoleerde panelen voor vloer, wand en dak.</p></div>
       <div class="g-kopblok" data-fase="1"><h2>Bekleed.</h2><p class="g-ot">Eenheid in verscheidenheid.</p><p>Zorgvuldig gekozen aanbod van gevelmaterialen in vaste maatvoering.</p></div>
       <div class="g-kopblok" data-fase="2"><h2>Afgewerkt.</h2><p class="g-ot">Architectuur en afwatering in één detail.</p><p>Het kader accentueert de kubusvorm en integreert de hemelwaterafvoer.</p></div>
-      <div class="g-kopblok" data-fase="3"><h2>Gerealiseerd.</h2><p class="g-ot">Het resultaat.</p><p>De woning vormt het vertrekpunt voor de verdere ontwikkeling.</p></div>
+      <div class="g-kopblok" data-fase="3"><h2>Gerealiseerd.</h2><p class="g-ot" aria-hidden="true" style="visibility:hidden">Het resultaat.</p><p aria-hidden="true" style="visibility:hidden">De woning vormt het vertrekpunt voor de verdere ontwikkeling.</p></div>
     </div></div>
     <p class="g-links mono">Modulair woonsysteem</p>
     <div class="g-strip mono on" data-fase="0"><span>002 / Gebouwd</span></div>
@@ -97,8 +97,8 @@
     </figure>
     <!-- in het modelvak: kolom 4, rij 2, rechts, verticaal, 6 px van de rand -->
     <p class="g-visu mono mute">Visualisatie</p>
-    <!-- GEREALISEERD (stap 17): vak 6 × 4 (k2–7, r2–5) met de foto van de referentiewoning (menu-v07; was 5 × 3) -->
-    <figure class="g-kern" id="g-kern" style="grid-column:2 / 8;grid-row:2 / 6" aria-label="Technische kern: sanitair, keuken en installaties in één strook"><img src="img/gebouwd/exterieur-schuin-2.jpg?v=106" alt="Gerealiseerde woning: buitenaanzicht met zwarte en houten gevel, bruine kozijnen en een grote raampartij"></figure>
+    <!-- GEREALISEERD (stap 17): foto over het hele raster, 7 × 5 (k1–7, r1–5); kop, teksten en menu liggen erover (menu-v15) -->
+    <figure class="g-kern" id="g-kern" style="grid-column:1 / 8;grid-row:1 / 6" aria-label="Technische kern: sanitair, keuken en installaties in één strook"><img src="img/gebouwd/exterieur-schuin-2.jpg?v=106" alt="Gerealiseerde woning: buitenaanzicht met zwarte en houten gevel, bruine kozijnen en een grote raampartij"></figure>
     <!-- foto referentiewoning: komt na de rendering van de kern (extra scrollstap 18, zonder onderdeel) van rechts in k6, r3–4 (v105) -->
     <!-- label bij de foto, verticaal rechts naast de foto (k7, r2), in plaats van "Visualisatie" in het kernvak; komt met de foto -->
         <!-- HWA-label: verschijnt alleen bij het kader (stap 16), ter plekke in k5, r2, schuin boven het detail -->
@@ -372,7 +372,7 @@ v.addEventListener('click',function(){if(!kl.doel)return;var t=scrollY-kl.top,d=
   addEventListener('scroll',stap,{passive:true});addEventListener('resize',stap);stap();
 })();
 </script>
-<script src="js/gebouwd.js?v=116" defer></script>
+<script src="js/gebouwd.js?v=117" defer></script>
 <script src="js/ontworpen.js?v=3" defer></script>
 </body>
 </html>

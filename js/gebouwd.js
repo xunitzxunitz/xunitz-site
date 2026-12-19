@@ -209,7 +209,9 @@
       var tg=ease(Math.min(1,Math.max(0,(pr-KERN)/0.7))),ti=ease(Math.min(1,Math.max(0,(pr-KERN-0.75)/0.25)));
       kern.style.visibility=pr>KERN+0.001?'visible':'hidden';
       kern.style.opacity=Math.min(1,Math.max(0,(pr-KERN)/0.15));
-      kern.style.width=((3+3*tg)*qpx+1).toFixed(2)+'px';kern.style.height=((3+tg)*qpx+1).toFixed(2)+'px';   // v07: van 3 × 3 naar 6 × 4 (k2–7, r2–5)
+      kern.style.width=((3+4*tg)*qpx+1).toFixed(2)+'px';kern.style.height=((3+2*tg)*qpx+1).toFixed(2)+'px';   // v15: van 3 × 3 (k2–4, r2–4) naar 7 × 5 (k1–7, r1–5)
+      kern.style.marginLeft=((1-tg)*qpx).toFixed(2)+'px';kern.style.marginTop=((1-tg)*qpx).toFixed(2)+'px';
+      sectie.classList.toggle('g-vol',pr>=KERN+0.7);   // kopvak doorzichtig zodra de foto het raster vult
       if(kernImg)kernImg.style.opacity=ti;
       var onderdeel=document.querySelector(".g-onderdeel");if(onderdeel)onderdeel.style.opacity=1-Math.min(1,Math.max(0,(pr-KERN)/0.15));   // navigatiebox verdwijnt zodra het vak groeit
     }

@@ -116,7 +116,10 @@ html{overscroll-behavior-y:none}
    g-open-grijs: hetzelfde, met het lichtgrijs van sectie 1. */
 .g-open{margin:1px 0 0 1px;background:var(--paper)}
 /* v97: kopvak (k1–4, r1) met zwart kader zoals de andere vakken; rand op de rasterlijn */
-.g-kop.g-open{margin:0 -1px -1px 0;border:1px solid var(--ink);position:relative;z-index:5}
+.g-kop.g-open{margin:0 -1px -1px 0;border:1px solid var(--ink);position:relative;z-index:7;transition:background-color .3s,border-color .3s}   /* v15: boven het fotovak (6) */
+/* v15: foto vult het raster; kopvak doorzichtig, tekst ligt over de foto */
+.gebouwd.g-vol .g-kop.g-open{background:transparent;border-color:transparent}
+.gebouwd.g-vol .g-kop.g-open::before{opacity:0}
 /* v98: linkerrand viel in Safari weg; extra lijn bovenop de linkerrand als zekerheid (valt in andere browsers samen met de rand) */
 /* v99: onder de menustrook geen eigen bovenrand (die trilde in Safari tegen de lijn van de menustrook) */
 .g-onder-menu .g-kop.g-open{border-top-color:transparent}
@@ -172,7 +175,7 @@ html{overscroll-behavior-y:none}
    De breedte zet gebouwd.js in px; de rand valt op de rasterlijn (als .g-model). */
 .g-kern{position:relative;z-index:6;justify-self:start;align-self:start;margin:0 -1px -1px 0;width:calc(var(--q) * 3 + 1px);height:calc(var(--q) * 3 + 1px);   /* v07: groeit naar 6 × 4 (breedte en hoogte via gebouwd.js) */
   box-sizing:border-box;border:1px solid var(--ink);background:var(--paper);overflow:hidden;opacity:0;visibility:hidden}
-.g-kern img{position:absolute;left:0;top:0;width:calc(var(--q) * 6);height:calc(var(--q) * 4);object-fit:cover;opacity:0;pointer-events:none;user-select:none}
+.g-kern img{position:absolute;left:0;top:0;width:calc(var(--q) * 7);height:calc(var(--q) * 5);object-fit:cover;opacity:0;pointer-events:none;user-select:none}
 
 /* foto referentiewoning bij de kern (v90): k6, r2–3, foto vult het vak, zonder onderschrift */
 .g-foto{padding:0;overflow:hidden;z-index:7}
