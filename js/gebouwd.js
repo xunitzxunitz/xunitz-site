@@ -43,7 +43,7 @@
     {l:[['055-achter',19],['055',24]], dx:-12,dy:22,  n:'Kozijn',         f:2},   // vanaf hier AFGEWERKT
     {l:[['130',25]],                dx:-14,dy:13,  uit:15, n:'Zetwerk',        f:2},   // uit: verdwijnt terwijl het kader (150) erover schuift, anders blijft er een lichte rand naast het kader   // zetwerk afwatering in de twee voorhoeken: vóór de gevel, onder het kader; komt van voren
     {l:[['150-achter',1]],          dx:0,  dy:0,   n:'Kader',          f:2},   // achterste delen van het kader, onder alles
-    {l:[['150',26]],                dx:-15,dy:20,  n:'Kader',          f:3},
+    {l:[['150',26]],                dx:-15,dy:20,  n:'Kader',          f:2},   // v13: kader hoort nog bij AFGEWERKT
   ];
   var SCHADUW=7.85,LIJNEN=15,KADER=15,KERN=16;   // KERN: na KADER (stap 16), vak groeit naar 5 × 3 met de gerealiseerde woning   // grondschaduw zodra het dak (080) ligt; schetslijnen met het kader (150)
   // teksten die per fase wisselen (kop, fasemarkering, margetekst)
@@ -216,6 +216,7 @@
     // naam van het onderdeel dat er het laatst bij kwam
     var cur=Math.max(0,Math.min(N-1,Math.ceil(pr)-1));   // v102: het navigatievak toont altijd tekst, ook vóór de eerste stap (stap 01)
     var f=cur>=0&&P[cur].f?P[cur].f:0;
+    if(pr>=KERN+0.7)f=3;   // v13: GEREALISEERD pas als het vak volgroeid is (6 × 4), vlak voor de foto
     if(f!==fase){fase=f;fasen.forEach(function(el){el.classList.toggle('on',+el.getAttribute('data-fase')===f)})}
     if(cur!==last){last=cur;
       nr.innerHTML=cur<0?'':'<b>'+String(cur+1).padStart(2,'0')+'</b> / '+String(N).padStart(2,'0');   // actieve stap zwart, totaal grijs
