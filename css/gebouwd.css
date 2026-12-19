@@ -170,9 +170,9 @@ html{overscroll-behavior-y:none}
 
 /* GEÏNTEGREERD (stap 17, v88): vak dat uit het modelvak groeit, van 3 × 3 naar 4 × 3 (k2–5, r2–4).
    De breedte zet gebouwd.js in px; de rand valt op de rasterlijn (als .g-model). */
-.g-kern{position:relative;z-index:6;justify-self:start;align-self:stretch;margin:0 -1px -1px 0;width:calc(var(--q) * 3 + 1px);
+.g-kern{position:relative;z-index:6;justify-self:start;align-self:start;margin:0 -1px -1px 0;width:calc(var(--q) * 3 + 1px);height:calc(var(--q) * 3 + 1px);   /* v07: groeit naar 6 × 4 (breedte en hoogte via gebouwd.js) */
   box-sizing:border-box;border:1px solid var(--ink);background:var(--paper);overflow:hidden;opacity:0;visibility:hidden}
-.g-kern img{position:absolute;left:0;top:0;width:calc(var(--q) * 5);height:calc(var(--q) * 3);object-fit:cover;opacity:0;pointer-events:none;user-select:none}
+.g-kern img{position:absolute;left:0;top:0;width:calc(var(--q) * 6);height:calc(var(--q) * 4);object-fit:cover;opacity:0;pointer-events:none;user-select:none}
 
 /* foto referentiewoning bij de kern (v90): k6, r2–3, foto vult het vak, zonder onderschrift */
 .g-foto{padding:0;overflow:hidden;z-index:7}
