@@ -228,7 +228,7 @@ html{scroll-padding-top:0}
     --q:round(down,min(calc((100vw - 2 * var(--pad0)) / var(--cols)),calc(100svh / 4.5)),1px);
     --pad:round(down,calc((100vw - var(--cols) * var(--q)) / 2),1px)}
   .o-knop{right:auto;left:calc(var(--pad) + var(--q) * 6.5 - 24px);top:calc(var(--q) * .5 - 24px)}
-  .o-knop{background:var(--ink);color:var(--paper);border-color:var(--ink)}   /* v05: zwart vlak, tekst in papierkleur */
+  .o-knop{background:var(--ink);color:var(--paper);border-color:var(--ink);transition:opacity .25s,top .3s}   /* v05: zwart vlak, tekst in papierkleur; v06: schuift mee met de kop */
   .o-knop[aria-expanded="true"]{background:var(--paper);color:var(--ink)}   /* open: omgekeerd */
   .o-lijst{right:auto;left:calc(var(--pad) + var(--q) * 6.5 + 24px);transform:translateX(-100%);top:calc(var(--q) * .5 + 32px)}}   /* rechts gelijk met de knop */
 
