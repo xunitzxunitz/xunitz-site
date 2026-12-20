@@ -10,12 +10,13 @@
 <link rel="stylesheet" href="css/style.css?v=20261219-3">
 <link rel="stylesheet" href="css/gebouwd.css?v=109">
 <link rel="stylesheet" href="css/ontworpen.css?v=3">
+<style>.o-strip.o-maat{grid-row:1;align-self:start}.o-strip.o-bew{align-self:start;opacity:clamp(0,calc(var(--rw,0) * 2 - 1),1)}</style>  <!-- menu-v18: venstermaat in de hoekcel rechtsboven, als 001 / Referentiewoning -->
 </head>
 <body>
 <main>
 
 <!-- versielabel linksboven (werkfase): publicatienummer, +1 bij elke push naar main (sinds 19 dec). Weghalen bij oplevering. -->
-<p class="g-versie mono" aria-hidden="true">Versie 119</p>
+<p class="g-versie mono" aria-hidden="true">Versie 120</p>
 
 <!-- 01 — BEWOOND (voorheen OPENING): vlakverdeling op het vierkante raster (7 vakken breed, 4 op de iPhone).
      Klassen blijven .opening / o-; alleen id en naam zijn BEWOOND (proef menu-v02, 19 dec). -->
@@ -46,6 +47,8 @@
   </div>
   <p class="o-links mono"><span class="o-rail-a">Modulair woonsysteem</span><span class="o-rail-b">Referentiewoning</span></p>
   <div class="o-strip mono"><span>001 / Referentiewoning</span><span>[ Gevelaanzichten ]</span></div>
+  <p class="o-strip o-bew mono" aria-hidden="true"><span>001 / Bewoond</span></p>  <!-- menu-v26: rechts, komt op als Referentiewoning links (zelfde --rw) -->
+  <p class="o-strip o-maat mono" aria-hidden="true"><span class="mute" id="o-maat"></span></p>
 </div>
 <!-- sectie 2: de plattegrond (4 × 4) schuift over Bouw minder en blijft bovenaan staan; rechts ontstaat het tekstvak -->
 <div class="o-r o-over">
@@ -147,6 +150,7 @@
 </section>
 
 </main>
+<script>(function(){var e=document.getElementById("o-maat"),p=e.parentNode,t=document.querySelector(".o-top");function z(){e.textContent=innerWidth+"\u00d7"+innerHeight;var h=parseFloat(getComputedStyle(t).gridTemplateRows),l=p.getBoundingClientRect().height;p.style.marginTop=Math.max(0,(h-l)/2)+"px"}z();addEventListener("resize",z);document.fonts.ready.then(z)})()</script>  <!-- menu-v25: label doet niet mee met het wegvagen van de gevels (selector :not(.o-maat)). menu-v24: zonder px, 6 px van de rasterrand (als 001 / Referentiewoning), in de hoogte gecentreerd in de hoekcel; grijs als de menucijfers -->
 <script>
 if(/[?&]raster\b/.test(location.search))document.documentElement.classList.add('toon-raster');
 (function(){
@@ -215,7 +219,7 @@ if(/[?&]raster\b/.test(location.search))document.documentElement.classList.add('
   var muren=v.querySelector('.o-pl-muren'),vlak=v.querySelector('.o-pl-vlak'),kern=v.querySelector('.o-pl-kern');
   var inr=['slapen','wonen','werken','buiten']   /* na kern en keuken: slaapkamer, woonkamer, studio, buiten */.map(function(n){return v.querySelector('.o-pl-'+n)});
   regels=duo.querySelectorAll('.o-stap'),model=duo.querySelector('.o-model'),t3=duo.querySelector('.o-t3');
-  var gevels=[].slice.call(duo.querySelectorAll('.o-gevels,.o-strip')),gvl=null,rail=document.querySelector('.o-links');
+  var gevels=[].slice.call(duo.querySelectorAll('.o-gevels,.o-strip:not(.o-maat):not(.o-bew)')),gvl=null,rail=document.querySelector('.o-links'),bew=document.querySelector('.o-bew');
   var stil=matchMedia('(prefers-reduced-motion: reduce)'),smal=matchMedia('(max-width:899px),(max-aspect-ratio:1/1)');
   var seg=function(p,a,b){return Math.min(1,Math.max(0,(p-a)/(b-a)))};
   var drempels=[.50,.62,.74,.86];                                       /* werken, slapen, wonen, buiten */
@@ -297,7 +301,7 @@ if(/[?&]raster\b/.test(location.search))document.documentElement.classList.add('
 v.addEventListener('click',function(){if(!kl.doel)return;var t=scrollY-kl.top,d=kl.doel.filter(function(x){return x>t+5})[0];if(d!=null)scrollTo({top:kl.top+d,behavior:'smooth'})});   /* klik op het kruis = naar de volgende scène, net als scrollen */
   function stap(){
     if(stil.matches||smal.matches){[].forEach.call(regels,function(r){r.classList.add('aan')});if(model)model.classList.add('aan');over.style.transform='';over.style.opacity='';v.style.backgroundColor='';t3.style.opacity='';if(hint)hint.style.opacity='';
-      gevels.forEach(function(el){el.style.opacity='';el.style.visibility=''});if(gvl){gvl.style.transform=gvl.style.clipPath=''}stand(true,true,4);eetKop(true);absorbeer(0,0,true);t3.style.setProperty('--zicht',4);t3.classList.add('o-af');if(rail)rail.style.setProperty('--rw','0');return}
+      gevels.forEach(function(el){el.style.opacity='';el.style.visibility=''});if(gvl){gvl.style.transform=gvl.style.clipPath=''}stand(true,true,4);eetKop(true);absorbeer(0,0,true);t3.style.setProperty('--zicht',4);t3.classList.add('o-af');if(rail)rail.style.setProperty('--rw','0');if(bew)bew.style.setProperty('--rw','0');return}
     var q=parseFloat(getComputedStyle(over).gridAutoRows)||over.offsetHeight/4;
     var t=-duo.getBoundingClientRect().top;
     var start=-(parseFloat(getComputedStyle(stage).top)||0);           /* vanaf hier staat het beeld (raster) vast */
@@ -309,7 +313,7 @@ v.addEventListener('click',function(){if(!kl.doel)return;var t=scrollY-kl.top,d=
     if(hint)hint.style.opacity=(1-seg(t,.5*q,1.5*q)).toFixed(3);       /* klikhulp verdwijnt */
     var pijl=document.querySelector('.o-pijl');if(pijl)pijl.style.opacity=(1-seg(t,.5*q,1.5*q)).toFixed(3);   /* scrollpijl verdwijnt zodra er gescrold wordt */
     var weg=seg(t,t0-q,t0);
-    if(rail)rail.style.setProperty('--rw',weg.toFixed(3));                                             /* gevels en kop vloeien weg, tekst komt op */
+    if(rail)rail.style.setProperty('--rw',weg.toFixed(3));if(bew)bew.style.setProperty('--rw',weg.toFixed(3));                                             /* gevels en kop vloeien weg, tekst komt op */
     var staat=schuif<=.5;
     if(kop)kop.style.visibility=staat?'hidden':'';                     /* kop is opgenomen: nergens meer zichtbaar, ook niet onder de plattegrond */                                         /* het kruis staat stil */
     v.style.backgroundColor=staat?'var(--paper)':'transparent'; eetKop(false);   /* daarna dekt het vak de rest van de kop af, zonder vervagen */     /* tijdens het schuiven gaat alleen het zwarte kruis over de tekst */
@@ -332,6 +336,7 @@ v.addEventListener('click',function(){if(!kl.doel)return;var t=scrollY-kl.top,d=
     var ci=S<S0-1?-1:Math.min(NF-1,Math.max(0,Math.ceil((S-S0)/(4*q)-.001)));               /* kleur en naam wisselen zodra de volgende foto gaat schuiven */
     [].forEach.call(duo.querySelectorAll('.o-kolom-t'),function(t,i){t.style.opacity=i===ci?1:0});   /* foto stopt gecentreerd in de 4 rijen */
     fotoIn=ph>0;
+    if(bew)bew.style.visibility=(na&&ci>=0)?'':'hidden';   /* menu-v29: 001 / Bewoond pas als de eerste foto (Spiegelkeuken) op zijn plek staat */
     if(kin)kin.style.transform='translateY('+(-S).toFixed(1)+'px)';
     if(kin)kin.style.visibility=(klaar&&n>=4)?'':'hidden';               /* de foto's verschijnen pas als de woning compleet is */
     t3.style.transform=S>0?'translateY('+(-S).toFixed(1)+'px)':'';t3.style.opacity=(sc||na)?'1':'0';       /* teksten schuiven tegelijk met het kruis omhoog */t3.style.clipPath=S>0?'inset('+S.toFixed(1)+'px 0 0 0)':'';   /* teksten schuiven als blok mee en verdwijnen bij het menu */
