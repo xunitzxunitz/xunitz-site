@@ -502,3 +502,34 @@ html{scroll-padding-top:0}
 /* Referentiewoning: bijschrift in de kleine mono-letter; de vette kop is voorbehouden aan Ontworpen, Gebouwd en Bewoond */
 .o-t3 .o-wd.o-kap{font-family:var(--mono);font-weight:400;font-size:max(10px,calc(var(--q) * .06));letter-spacing:.06em;line-height:1.2}
 .o-t3 .o-wd.o-kap::after,.o-t3.o-af .o-wd.o-kap::after{content:none}
+
+/* bewoond-v01 (20 dec): het zwarte vierkant gaat open.
+   1. kop komt op (zoals voorheen); 2. op de plek van de vier gevels staat één zwart vierkant (affiche-moment);
+   3. de tussenruimte opent: het vierkant valt uiteen in vier zwarte tegels; 4. de tegels lossen op in de zwart-wit gevels (N, O, W, Z).
+   Opengaan: automatisch na ca. 1,8 s, of direct bij de eerste scroll/toets/klik. Zonder animatievoorkeur: geen vierkant. */
+.intro .o-gevel.o-in{opacity:1;transform:none;transition:none}            /* gevels liggen klaar onder de afdekking */
+.intro .o-gevels{position:relative}
+.intro .o-gevels::before{content:"";position:absolute;inset:0;background:var(--ink);z-index:3;pointer-events:none;opacity:0}
+.intro.go .o-gevels::before{opacity:1;transition:opacity .5s ease .45s}
+.intro .o-gevel::after{content:"";position:absolute;inset:0;background:var(--ink);z-index:2;pointer-events:none}
+.intro.open .o-gevels::before{opacity:0;transition:opacity .35s ease}
+.intro.open .o-gevel::after{opacity:0;transition:opacity .9s ease calc(.35s + var(--i,0) * .14s)}
+.o-gevel:nth-child(1){--i:0}.o-gevel:nth-child(2){--i:1}.o-gevel:nth-child(3){--i:2}.o-gevel:nth-child(4){--i:3}
+/* bewoond-v02: vierkant opent pas bij de eerste scroll; klikhulp pas na het opengaan (--d 1,4 s na het openen) */
+.intro:not(.open) .o-hint.o-in{opacity:0;transform:translateY(10px);transition:none}
+/* bewoond-v03: geen vakverdeling tijdens het openen — geen losse zwarte tegels; het hele vierkant lost in één keer op in de gevels */
+.intro .o-gevel::after{content:none}
+.intro.open .o-gevels::before{opacity:0;transition:opacity 1.1s ease}
+/* bewoond-v04: foto's verborgen tot het vierkant opengaat (in v03 stonden ze er even vóór het zwarte vlak) */
+.intro:not(.open) .o-gevel{visibility:hidden}
+/* bewoond-v05: het zwarte vlak staat er direct bij het laden (geen leeg vlak, geen invaging); daarna komt de kop op */
+.intro .o-gevels::before,.intro.go .o-gevels::before{opacity:1;transition:none}
+.intro.open .o-gevels::before{opacity:0;transition:opacity 1.1s ease}
+/* opening-v02 (20 dec): bij het laden alleen het zwarte vlak — geen kop, logo, menu, raster of bijschriften.
+   Bij de eerste scroll vervaagt het vlak naar de gevels, komt de rest erbij (0,6 s) en komt de kop regel voor regel op. */
+.intro:not(.open) .opening,.intro:not(.open) .o-knop{visibility:hidden}
+.intro:not(.open) .o-gevels{visibility:visible}
+.intro:not(.open) .o-t1 .o-kop .o-in{opacity:0;transform:translateY(10px);transition:none}
+.intro.open .o-t1 .o-kop .o-in{transition-delay:calc(.3s + var(--d,0s))}
+@keyframes o-erbij{from{opacity:0}}
+.intro.open .o-raster,.intro.open .o-logo,.intro.open .o-menu,.intro.open .o-links,.intro.open .o-strip{animation:o-erbij .6s ease}
