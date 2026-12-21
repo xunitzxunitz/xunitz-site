@@ -36,3 +36,6 @@
 @media (prefers-reduced-motion:reduce){
   .ow-zin span{opacity:1;transform:none}
 }
+@media (min-width:900px) and (min-aspect-ratio:1/1){
+  .ow-intro .ow-zin{font-size:calc(var(--qf) * .389)}
+}
