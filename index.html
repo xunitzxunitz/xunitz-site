@@ -9,14 +9,14 @@
 <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("intro")</script>
 <link rel="stylesheet" href="css/style.css?v=20261220-1">
 <link rel="stylesheet" href="css/gebouwd.css?v=109">
-<link rel="stylesheet" href="css/ontworpen.css?v=3">
+<link rel="stylesheet" href="css/ontworpen.css?v=4">
 <style>.o-strip.o-maat{grid-row:1;align-self:start}.o-strip.o-bew{align-self:start;opacity:clamp(0,calc(var(--rw,0) * 2 - 1),1)}</style>  <!-- menu-v18: venstermaat in de hoekcel rechtsboven, als 001 / Referentiewoning -->
 </head>
 <body>
 <main>
 
 <!-- versielabel linksboven (werkfase): publicatienummer, +1 bij elke push naar main (sinds 19 dec). Weghalen bij oplevering. -->
-<p class="g-versie mono" aria-hidden="true">Versie 121</p>
+<p class="g-versie mono" aria-hidden="true">Versie 122</p>
 
 <!-- 01 — BEWOOND (voorheen OPENING): vlakverdeling op het vierkante raster (7 vakken breed, 4 op de iPhone).
      Klassen blijven .opening / o-; alleen id en naam zijn BEWOOND (proef menu-v02, 19 dec). -->
@@ -145,8 +145,13 @@
 <!-- 03 — ONTWORPEN: van één vierkant (1 unit, 10 m²) via 20, 30 en 40 naar acht woningvormen in een kader.
      Canvas-animatie op scroll (js/ontworpen.js, css/ontworpen.css); overgenomen uit proef ontworpen-v07. -->
 <section class="ontworpen" id="ontworpen" aria-label="Ontworpen">
-  <div class="ow-track"><div class="ow-stage"><canvas class="ow-cv" role="img" aria-label="Een vierkant van 10 m² groeit tijdens het scrollen uit tot rijen woningvormen van 20, 30 en 40 m²"></canvas>
-    <div class="ow-laag"><div class="ow-strip mono"><span>003 / Ontworpen</span></div></div></div></div>
+  <div class="ow-track"><div class="ow-stage"><canvas class="ow-cv" role="img" aria-label="Een vierkant van 10 m² groeit tijdens het scrollen uit tot rijen woningvormen van 20, 30 en 40 m². Één basis, meer combinaties mogelijk."></canvas>
+    <div class="ow-laag">
+      <div class="ow-strip mono"><span>003 / Ontworpen</span></div></div>
+    <div class="ow-intro">
+      <p class="ow-zin"><span>MODULAIR BOUWEN</span><span>MET GESTANDAARDISEERDE UNITS.</span></p>
+    </div>
+  </div></div>
 </section>
 
 </main>
@@ -381,6 +386,6 @@ v.addEventListener('click',function(){if(!kl.doel)return;var t=scrollY-kl.top,d=
 })();
 </script>
 <script src="js/gebouwd.js?v=117" defer></script>
-<script src="js/ontworpen.js?v=4" defer></script>
+<script src="js/ontworpen.js?v=5" defer></script>
 </body>
 </html>
