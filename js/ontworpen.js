@@ -1,4 +1,4 @@
-/* XUNITZ sectie 3 — ONTWORPEN: één groot vierkant krimpt tot één unit (10 m²), groeit via 20, 30 en 40
+/* XUNITZ sectie 3 — ONTWORPEN (21 dec: opening met zwart vlak, naden, zachter zwart, geen tekst): één groot vierkant krimpt tot één unit (10 m²), groeit via 20, 30 en 40
    tot vormen van 3, 4 en 5 units; daarna staan acht vormen in een kader (eerste beeld van de SketchUp-animatie).
    Bron: proef ontworpen-v07. Raster gelijk aan .opening/.gebouwd; letter Instrument Sans (bold), kleuren van de site. */
 (function(){
@@ -6,7 +6,7 @@ const sectie=document.getElementById('ontworpen');if(!sectie)return;
 const cv=sectie.querySelector('.ow-cv'),ctx=cv.getContext('2d'),track=sectie.querySelector('.ow-track');
 const intro=sectie.querySelector('.ow-intro');
 const introLines=sectie.querySelectorAll('.ow-intro .ow-zin span');
-const BG='#f4f2ec',INK='#0b0b0b',GRID='rgba(11,11,11,.2)'; // --paper, --ink en rasterlijn van .o-raster/.g-fase
+const BG='#f4f2ec',INK='#383532',GRID='rgba(56,53,50,.2)'; // --paper, --ink en rasterlijn van .o-raster/.g-fase
 const FONT='"Instrument Sans XU", Arial, Helvetica, sans-serif';
 const NUM_SCALE=.82;
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -84,13 +84,14 @@ function lines(sp,off,al,u,cx,cy,offy){if(offy===undefined)offy=off;
 }
 const OFF={12:6,4:2,2:0,1:0};
 
-function draw(p){
+function draw(p,it=-1){
   // lijnen op PAD + k·Q en OY + k·Q, in het verlengde van GEBOUWD.
   // Breed: één blokje = één vak. Smal (4 vakken): één blokje = een half vak, zodat de opstelling (6 blokjes breed) past.
   const cols=smal.matches?4:7,c=smal.matches?Q/2:Q,u=c/4;
   // midden van het vak het dichtst bij het midden; een vak hoger als de onderste rij (2 vakken onder het midden) anders buiten beeld valt
   const cx=PAD+c*(Math.round(cols*Q/2/c-.5)+.5);let cy=OY+c*(Math.round((H/2-OY)/c-.5)+.5);if(cy+2*c>H)cy-=c;
-  intro.style.setProperty('--ow-center-x',cx+'px');intro.style.setProperty('--ow-center-y',cy+'px');
+  if(intro){intro.style.setProperty('--ow-center-x',cx+'px');intro.style.setProperty('--ow-center-y',cy+'px')}
+  if(it>=0){drawIntro(it,u,cx,cy);return}
   const seg=Math.min(p*LAST,LAST-1e-6),i=Math.floor(seg),t=cl((seg-i-.2)/.8);
   const a=F[i],b=F[i+1],split=a[0].s!==b[0].s,fin=i+1===LAST;
   ctx.setTransform(D,0,0,D,0,0);ctx.fillStyle=BG;ctx.fillRect(0,0,W,H);
@@ -98,13 +99,14 @@ function draw(p){
   // fasen: raster verfijnen, blok opdelen, verplaatsen, (slot) raster weg en kader
   const tSub=split?cl(t/.2):1,tCut=split?cl((t-.2)/.2):1,t0=split?.4:0,t1=fin?.8:1;
   const tMove=cl((t-t0)/(t1-t0)),tEnd=fin?cl((t-.8)/.2):0;
-  const gs=b[0].s,ga=a[0].s;
+  const gs=b[0].s,ga=i===0?12:a[0].s; // scène 1 staat nog op het grote raster
   // scène 3: raster en vormen verkleinen samen rond de hoek van de eerste vorm
   // slot: alles verkleint samen rond het midden, het raster vervaagt, het kader verschijnt
   const zoom=i===3||i===5,PX=i===3?-10:0,PY=i===3?-6:0,sc=i===3?lerp(1,.5,ease(cl(t/.45))):i===5?lerp(1,.43,ease(cl(t/.8))):1;
   const ez=i===5?ease(cl(t/.8)):0; // laatste stap: opstelling schuift ook naar het midden van het kader
   if(zoom)lines(a[0].s*sc,PX,i===5?1-ez:1,u,cx,cy,i===5?-ez*sc:PY);
   else lines(ga,OFF[ga],1-tEnd,u,cx,cy);
+  if(i===0)lines(4,OFF[4],ease(cl(t/.8)),u,cx,cy); // het kleinere raster verschijnt terwijl het vierkant krimpt
   if(!zoom&&split)lines(gs,OFF[gs],tSub*(1-tEnd),u,cx,cy);
 
   // kader = het grote vierkant uit beeld 1 (12u), in het grote raster van scène 1
@@ -155,7 +157,7 @@ function draw(p){
     for(let k=b.length;k<src.length;k++){const w=walk(src[k],b[0],tMove,gs);R.push({x:w.x,y:w.y,s:gs,o:1})}
   }
   // tekst in papierkleur, alleen zichtbaar op de zwarte blokjes
-  const lab=i===0||i===1||i===2||i===3;
+  const lab=false; // geen tekst in de animatie (21 dec); tekst wordt apart ontworpen
   const drawLabel=()=>{if(!lab)return;ctx.save();ctx.beginPath();for(const q of R)if(q.o>.5)ctx.rect(cx+q.x*u,cy+q.y*u,q.s*u,q.s*u);ctx.clip();ctx.fillStyle=BG;
     if(i===0)morphLabel(cx+o0*u,cy+o0*u,s0*u,e0,RM?1:cl((p-.02)/.02));
     else if(i===2){
@@ -178,18 +180,27 @@ function draw(p){
       if(aIn>0){ctx.globalAlpha=aIn;label(cx+b[2].x*u,cy+y2*u,4*u,t>.8?'30':'20')}
       ctx.globalAlpha=1}
     ctx.restore()};
-  ctx.fillStyle=INK;for(const q of R){if(q.o<.01)continue;ctx.globalAlpha=q.o;ctx.fillRect(cx+q.x*u-.3,cy+q.y*u-.3,q.s*u+.6,q.s*u+.6)}ctx.globalAlpha=1;drawLabel();
-  if(i===2&&N1&&!smal.matches){
-    const fadeIn=cl((t-.24)/.1),fadeOut=1-cl((t-.34)/.1),alpha=fadeIn*fadeOut;
-    if(alpha>0){
-      const block=4*u,fontSize=block*.2,x=cx+(N1.x+4)*u+block*.7,y=cy+(N1.y-2)*u;
-      ctx.save();ctx.globalAlpha=alpha;ctx.fillStyle=INK;ctx.font='700 '+fontSize+'px '+FONT;
-      ctx.textAlign='left';ctx.textBaseline='middle';
-      ctx.fillText('ÉÉN BASIS,',x,y-fontSize*.7);
-      ctx.fillText('MEER COMBINATIES MOGELIJK.',x,y+fontSize*.7);
-      ctx.restore();
-    }
-  }
+  ctx.fillStyle=INK;for(const q of R){if(q.o<.01)continue;ctx.globalAlpha=q.o;ctx.fillRect(cx+q.x*u-.3,cy+q.y*u-.3,q.s*u+.6,q.s*u+.6)}ctx.globalAlpha=1;
+  // naden: het raster loopt in papierkleur door de blokjes, zodat elke unit telbaar is (niet in scène 1; vervaagt bij het kader)
+  const sa=i===0?0:i===5?1-ez:1;
+  if(sa>.01){ctx.save();ctx.beginPath();for(const q of R)if(q.o>.5)ctx.rect(cx+q.x*u,cy+q.y*u,q.s*u,q.s*u);ctx.clip();
+    ctx.globalAlpha=sa*.9;ctx.strokeStyle=BG;ctx.lineWidth=1;ctx.beginPath();
+    for(const q of R)if(q.o>.5)ctx.rect(cx+q.x*u,cy+q.y*u,q.s*u,q.s*u);ctx.stroke();ctx.restore()}
+  drawLabel();
+}
+
+// opening (21 dec): het scherm is zwart, vier rasterlijnen verschijnen langs het vierkant,
+// alles eromheen verdwijnt en het grote raster blijft staan. Eindbeeld = beginbeeld van scène 1.
+function drawIntro(t,u,cx,cy){
+  const l=cx-6*u,tp=cy-6*u,s=12*u;
+  ctx.setTransform(D,0,0,D,0,0);ctx.fillStyle=BG;ctx.fillRect(0,0,W,H);
+  const gl=ease(cl((t-.15)/.35)),out=ease(cl((t-.55)/.35));
+  if(out>0)lines(12,6,out,u,cx,cy);
+  ctx.fillStyle=INK;ctx.globalAlpha=1-out;ctx.fillRect(0,0,W,H);ctx.globalAlpha=1;ctx.fillRect(l,tp,s,s);
+  if(gl>0&&out<1){ctx.globalAlpha=gl*(1-out);ctx.strokeStyle=BG;ctx.lineWidth=1;ctx.beginPath();
+    for(const x of[l,l+s]){const X=Math.round(x)+.5;ctx.moveTo(X,0);ctx.lineTo(X,H)}
+    for(const y of[tp,tp+s]){const Y=Math.round(y)+.5;ctx.moveTo(0,Y);ctx.lineTo(W,Y)}
+    ctx.stroke();ctx.globalAlpha=1}
 }
 
 // voortgang over de track: 0 als de stage bovenaan vastzet, 1 als hij loslaat (track min stagehoogte)
@@ -219,7 +230,7 @@ function introFrame(p){
   sectie.style.setProperty('--ow-canvas-opacity',p.transition.toFixed(3));
   sectie.style.setProperty('--ow-intro-opacity',(1-p.transition).toFixed(3));
 }
-function frame(){const p=prog();introFrame(p);if(p.canvas!==P){P=p.canvas;draw(p.canvas)}}
+function frame(){const p=prog();const key=p.intro<1?-2-p.intro:p.canvas;if(key!==P){P=key;if(p.intro<1)draw(0,RM?1:p.intro);else draw(p.canvas)}}
 const ro=new ResizeObserver(()=>{size();frame()});ro.observe(cv);if(geb)ro.observe(geb);
 // direct tekenen bij scrollen (scroll-events lopen al gelijk met het scherm); alleen als de voortgang verandert
 addEventListener('scroll',frame,{passive:true});

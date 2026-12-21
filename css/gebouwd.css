@@ -27,7 +27,7 @@ html{overscroll-behavior-y:none}
 
 /* raster: dezelfde lijnen als sectie 1 (.o-raster in style.css), over de volle breedte.
    Verticaal elk vak (ook in de marges), horizontaal elk vak. Elke lijn één keer getekend. */
-.g-fase::before{content:"";--l:rgba(11,11,11,.2);position:absolute;inset:0 0 -1px 0;   /* v101: 1 px langer, zodat ook de onderste rasterlijn (onder rij 5) getekend wordt */
+.g-fase::before{content:"";--l:rgba(56,53,50,.2);position:absolute;inset:0 0 -1px 0;   /* v101: 1 px langer, zodat ook de onderste rasterlijn (onder rij 5) getekend wordt */
   z-index:-1;pointer-events:none;
   background-image:
     repeating-linear-gradient(to right,var(--l) 0 1px,transparent 1px var(--q)),
@@ -147,7 +147,7 @@ html{overscroll-behavior-y:none}
 .g-strip{grid-column:7;justify-self:end;display:flex;justify-content:space-between;transform:translateX(calc(100% + 6px))}
 
 /* versielabel linksboven (werkfase): publicatienummer, +1 bij elke publicatie (zie CLAUDE.md) */
-.g-versie{position:fixed;left:8px;top:8px;z-index:50;margin:0;padding:3px 6px;background:var(--paper);color:var(--mute);border:1px solid rgba(11,11,11,.2);font-size:10px;line-height:1.2}
+.g-versie{position:fixed;left:8px;top:8px;z-index:50;margin:0;padding:3px 6px;background:var(--paper);color:var(--mute);border:1px solid rgba(56,53,50,.2);font-size:10px;line-height:1.2}
 
 @media (max-width:899px),(max-aspect-ratio:1/1){
   .gebouwd{--cols:4}
