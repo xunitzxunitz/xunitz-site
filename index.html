@@ -9,14 +9,14 @@
 <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("intro")</script>
 <link rel="stylesheet" href="css/style.css?v=20261221-1">
 <link rel="stylesheet" href="css/gebouwd.css?v=110">
-<link rel="stylesheet" href="css/ontworpen.css?v=7">
+<link rel="stylesheet" href="css/ontworpen.css?v=9">
 <style>.o-strip.o-maat{grid-row:1;align-self:start}.o-strip.o-bew{align-self:start;opacity:clamp(0,calc(var(--rw,0) * 2 - 1),1)}</style>  <!-- menu-v18: venstermaat in de hoekcel rechtsboven, als 001 / Referentiewoning -->
 </head>
 <body>
 <main>
 
 <!-- versielabel linksboven (werkfase): publicatienummer, +1 bij elke push naar main (sinds 19 dec). Weghalen bij oplevering. -->
-<p class="g-versie mono" aria-hidden="true">Versie 125</p>
+<p class="g-versie mono" aria-hidden="true">Versie 126</p>
 
 <!-- 01 — BEWOOND (voorheen OPENING): vlakverdeling op het vierkante raster (7 vakken breed, 4 op de iPhone).
      Klassen blijven .opening / o-; alleen id en naam zijn BEWOOND (proef menu-v02, 19 dec). -->
@@ -142,10 +142,10 @@
   </div>
 </section>
 
-<!-- 03 — ONTWORPEN (24 dec): één basis → één kubus → één unit groeit van 10 tot 50 m² met renvooi → acht woningvormen → meerdere combinaties.
+<!-- 03 — ONTWORPEN (24 dec): één basis → één kubus → één unit → de unit groeit van 10 tot 50 m² met renvooi → acht woningvormen → meerdere combinaties.
      Canvas-animatie op scroll (js/ontworpen.js, css/ontworpen.css); overgenomen uit proef XUNITZ-ONTWORPEN-V4. -->
 <section class="ontworpen" id="ontworpen" aria-label="Ontworpen">
-  <div class="ow-track"><div class="ow-stage"><canvas class="ow-cv" role="img" aria-label="Eén basis, één kubus. Eén unit meet 3160 bij 3160 mm, 10 m² bvo. Basismodel A heeft 2 units, 20 m² bvo. Basismodel B heeft 3 units, 30 m² bvo. Met één koppelunit wordt dat 40 m² bvo, met twee koppelunits 50 m² bvo. Daarna staan acht woningvormen naast elkaar: meerdere combinaties."></canvas>
+  <div class="ow-track"><div class="ow-stage"><canvas class="ow-cv" role="img" aria-label="Eén basis, één kubus, één unit. Eén unit meet 3160 bij 3160 mm, 10 m² bvo. Basismodel A heeft 2 units, 20 m² bvo. Basismodel B heeft 3 units, 30 m² bvo. Met één koppelunit wordt dat 40 m² bvo, met twee koppelunits 50 m² bvo. Daarna staan acht woningvormen naast elkaar: meerdere combinaties."></canvas>
     <div class="ow-laag">
       <div class="ow-strip mono"><span>003 / Ontworpen</span></div></div>
   </div></div>
@@ -383,6 +383,6 @@ v.addEventListener('click',function(){if(!kl.doel)return;var t=scrollY-kl.top,d=
 })();
 </script>
 <script src="js/gebouwd.js?v=117" defer></script>
-<script src="js/ontworpen.js?v=7" defer></script>
+<script src="js/ontworpen.js?v=9" defer></script>
 </body>
 </html>

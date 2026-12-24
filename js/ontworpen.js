@@ -1,4 +1,4 @@
-/* XUNITZ sectie 3 — ONTWORPEN (24 dec): ÉÉN BASIS. → ÉÉN KUBUS. → één unit groeit van 10 tot 50 m² met blokcijfers, maatlijnen en renvooi
+/* XUNITZ sectie 3 — ONTWORPEN (24 dec): ÉÉN BASIS. → ÉÉN KUBUS. (zwart vlak met rasterlijnen) → ÉÉN UNIT. (witte achtergrond) → de unit groeit van 10 tot 50 m² met blokcijfers, maatlijnen en renvooi
    → acht vormen (technische kern met kruis, koppelunits lichter) → rustbeeld in het kader → zwart kader met MEERDERE COMBINATIES.
    In dat kader komt later de SketchUp-animatie. Bron: proef XUNITZ-ONTWORPEN-V4. */
 (function(){
@@ -124,9 +124,8 @@ function draw(p){
     ctx.globalAlpha=sa*.9;ctx.strokeStyle=BG;ctx.lineWidth=1.2;ctx.beginPath();
     for(const q of R)if(q.o>.5)ctx.rect(cx+q.x*u,cy+q.y*u,q.s*u,q.s*u);ctx.stroke();ctx.restore()}
   V.draw();
-  // ÉÉN KUBUS in het midden van het zwarte vierkant; krimpt mee en verdwijnt
-  if(i===0){const side=12*lerp(1,1/3,ease(t))*u,z=['ÉÉN KUBUS.'];ctx.save();ctx.font='700 100px '+SANS;const w=ctx.measureText(z[0]).width;ctx.restore();
-    big(z,cx,cy+side*.012,side*80/w,BG,cl(seg/.1)*(1-cl((t-.3)/.3)))}
+  // ÉÉN UNIT in het midden van het zwarte vierkant; krimpt mee en verdwijnt
+  if(i===0){const side=12*lerp(1,1/3,ease(t))*u;woord('ÉÉN UNIT.',cx,cy,side,1-cl((t-.3)/.3))}
   return t>.5?i+2:i+1;
 }
 
@@ -215,7 +214,7 @@ function big(lines,x,y,size,col,al){if(al<.01)return;ctx.save();ctx.globalAlpha=
 function counter(str,x,y,size,al){if(al<.01||!str)return;ctx.save();ctx.globalAlpha=al;ctx.fillStyle=INK;ctx.font='500 '+size+'px '+MONO;
   ctx.textAlign='left';ctx.textBaseline='top';if(ctx.letterSpacing!==undefined)ctx.letterSpacing=(size*.06)+'px';ctx.fillText(str,x,y);ctx.restore()}
 // intro: volledig zwart vlak, rasterlijnen langs het vierkant verschijnen, daarna verdwijnt alles rond het vierkant
-const IN=.1077,UIT=.8283; // intro tot IN, slot vanaf UIT
+const IN=.1423,UIT=.835; // intro tot IN, slot vanaf UIT
 // slot: het kader loopt vol zwart en toont MEERDERE COMBINATIES.; het blijft staan, de SketchUp-animatie gaat in dit kader verder
 function slot(t){
   draw(1);const u=C/4,cx=CX,cy=CY,a=ease(cl((t-.22)/.22));if(a<=0)return;
@@ -223,21 +222,27 @@ function slot(t){
   const z=['MEERDERE','COMBINATIES.'];ctx.save();ctx.font='700 100px '+SANS;const m=Math.max(...z.map(x=>ctx.measureText(x).width));ctx.restore();
   big(z,cx,cy,12*u*80/m,BG,cl((t-.5)/.15));
 }
+// woord in het zwarte vierkant; KUBUS en UNIT krijgen dezelfde lettergrootte (KUBUS vult 80% van de zijde)
+function woord(z,cx,cy,side,al){ctx.save();ctx.font='700 100px '+SANS;const w=ctx.measureText('ÉÉN KUBUS.').width;ctx.restore();big([z],cx,cy+side*.012,side*80/w,BG,al)}
 function intro(t){
   const u=C/4,cx=CX,cy=CY,l=cx-6*u,tp=cy-6*u,s=12*u;
   ctx.setTransform(D,0,0,D,0,0);ctx.fillStyle=BG;ctx.fillRect(0,0,W,H);
-  const gl=ease(cl((t-.44)/.16)),out=ease(cl((t-.62)/.25)),gr=cl((t-.85)/.15);
+  const gl=ease(cl((t-.32)/.116)),out=ease(cl((t-.7)/.17));
   if(out>0)lines(12,6,out,u,cx,cy); // het grote raster blijft staan
   ctx.fillStyle=INK;ctx.globalAlpha=1-out;ctx.fillRect(0,0,W,H);ctx.globalAlpha=1;ctx.fillRect(l,tp,s,s);
   // raster door het vierkant verschijnt mee met het raster eromheen
-  big(['ÉÉN BASIS.'],cx,cy,Math.max(30,u*2),BG,cl(t/.12)*(1-cl((t-.32)/.11)));
+  big(['ÉÉN BASIS.'],cx,cy,Math.max(30,u*2),BG,cl(t/.087)*(1-cl((t-.233)/.08)));
+  woord('ÉÉN KUBUS.',cx,cy,s,cl((t-.36)/.09)*(1-cl((t-.68)/.08))); // met de rasterlijnen
+  woord('ÉÉN UNIT.',cx,cy,s,cl((t-.78)/.09)); // met de witte achtergrond
   if(gl>0&&out<1){ctx.globalAlpha=gl*(1-out);ctx.strokeStyle=BG;ctx.lineWidth=2;ctx.beginPath();
     for(const x of[l,l+s]){ctx.moveTo(x,0);ctx.lineTo(x,H)}
     for(const y of[tp,tp+s]){ctx.moveTo(0,y);ctx.lineTo(W,y)}
     ctx.stroke();ctx.globalAlpha=1}
 }
+// label 003 verschijnt pas als het raster van 7 vakken er staat (scène 1, t = .8)
+const strip=sectie.querySelector('.ow-strip'),LABEL=IN+.84/LAST*(UIT-IN);
 function prog(){const r=track.getBoundingClientRect();let p=cl(-r.top/Math.max(1,r.height-cv.clientHeight));if(RM)p=p<IN?0:p>UIT?1:IN+Math.round((p-IN)/(UIT-IN)*LAST)/LAST*(UIT-IN);return p}
-function frame(){const p=prog();if(p!==P){P=p;if(p<IN)intro(p/IN);else if(p>UIT)slot((p-UIT)/(1-UIT));else draw((p-IN)/(UIT-IN))}}
+function frame(){const p=prog();if(p!==P){P=p;if(strip)strip.classList.toggle('on',p>=LABEL);if(p<IN)intro(p/IN);else if(p>UIT)slot((p-UIT)/(1-UIT));else draw((p-IN)/(UIT-IN))}}
 const ro=new ResizeObserver(()=>{size();frame()});ro.observe(cv);if(geb)ro.observe(geb);
 // direct tekenen bij scrollen (scroll-events lopen al gelijk met het scherm); alleen als de voortgang verandert
 addEventListener('scroll',frame,{passive:true});
