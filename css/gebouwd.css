@@ -120,6 +120,8 @@ html{overscroll-behavior-y:none}
 /* v15: foto vult het raster; kopvak doorzichtig, tekst ligt over de foto */
 .gebouwd.g-vol .g-kop.g-open{background:transparent;border-color:transparent}
 .gebouwd.g-vol .g-kop.g-open::before{opacity:0}
+/* GEREALISEERD. in de achtergrondkleur, over de foto */
+.g-kopblok[data-fase="3"] h2{color:var(--paper)}
 /* v98: linkerrand viel in Safari weg; extra lijn bovenop de linkerrand als zekerheid (valt in andere browsers samen met de rand) */
 /* v99: onder de menustrook geen eigen bovenrand (die trilde in Safari tegen de lijn van de menustrook) */
 .g-onder-menu .g-kop.g-open{border-top-color:transparent}

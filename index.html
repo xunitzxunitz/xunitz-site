@@ -7,8 +7,8 @@
 <title>XUNITZ — Compact modulair wonen</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&display=swap">
 <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("intro")</script>
-<link rel="stylesheet" href="css/style.css?v=20261221-1">
-<link rel="stylesheet" href="css/gebouwd.css?v=110">
+<link rel="stylesheet" href="css/style.css?v=20261224-1">
+<link rel="stylesheet" href="css/gebouwd.css?v=111">
 <link rel="stylesheet" href="css/ontworpen.css?v=10">
 <style>.o-strip.o-maat{grid-row:1;align-self:start}.o-strip.o-bew{align-self:start;opacity:clamp(0,calc(var(--rw,0) * 2 - 1),1)}</style>  <!-- menu-v18: venstermaat in de hoekcel rechtsboven, als 001 / Referentiewoning -->
 </head>
@@ -16,12 +16,10 @@
 <main>
 
 <!-- versielabel linksboven (werkfase): publicatienummer, +1 bij elke push naar main (sinds 19 dec). Weghalen bij oplevering. -->
-<p class="g-versie mono" aria-hidden="true">Versie 128</p>
+<p class="g-versie mono" aria-hidden="true">Versie 129</p>
 
 <!-- 01 — BEWOOND (voorheen OPENING): vlakverdeling op het vierkante raster (7 vakken breed, 4 op de iPhone).
      Klassen blijven .opening / o-; alleen id en naam zijn BEWOOND (proef menu-v02, 19 dec). -->
-<button class="o-knop" id="o-knop" type="button" aria-expanded="false" aria-controls="o-lijst">Menu</button>
-<nav class="o-lijst mono" id="o-lijst" aria-label="Menu"><a href="#bewoond">01 Bewoond</a><a href="#gebouwd">02 Gebouwd</a><a href="#ontworpen">03 Ontworpen</a><a href="#contact">04 Contact</a></nav>
 <section class="opening" id="bewoond" aria-label="Bewoond">
 <div class="o-raster" aria-hidden="true"></div>
 <div class="o-duo" id="o-pin">
@@ -173,25 +171,6 @@ if(/[?&]raster\b/.test(location.search))document.documentElement.classList.add('
   function go(){requestAnimationFrame(function(){if(d.classList.contains('go'))return;d.classList.add('go')})}
   ['scroll','wheel','touchmove','keydown'].forEach(function(t){addEventListener(t,opn,{passive:true,once:true})});
   if(document.fonts&&document.fonts.ready){document.fonts.ready.then(go);setTimeout(go,1200)}else go();
-})();
-// opening: menuvierkant zodra de menuvakken uit beeld zijn, of zodra GEBOUWD bovenaan staat (menu-v03)
-(function(){
-  var knop=document.getElementById('o-knop'),lijst=document.getElementById('o-lijst'),menu=document.querySelector('.o-menu');
-  if(!knop||!lijst||!menu)return;
-  function dicht(){knop.setAttribute('aria-expanded','false');lijst.classList.remove('open')}
-  knop.addEventListener('click',function(){var o=knop.getAttribute('aria-expanded')!=='true';knop.setAttribute('aria-expanded',String(o));lijst.classList.toggle('open',o)});
-  lijst.addEventListener('click',dicht);
-  var ge=document.getElementById('gebouwd');
-  /* v06 desktop: knop horizontaal gecentreerd met de grote kop van de actieve fase in GEBOUWD (die koppen staan niet allemaal even hoog) */
-  var bureau=matchMedia('(min-width:900px) and (min-aspect-ratio:1001/1000)');
-  function plaats(){if(!bureau.matches||!ge){knop.style.top='';lijst.style.top='';return}
-    var h=ge.querySelector('.g-kopblok.on h2');if(!h){knop.style.top='';lijst.style.top='';return}
-    var r=h.getBoundingClientRect(),y=(r.top+r.bottom)/2;if(ge.getBoundingClientRect().top>1)return;
-    knop.style.top=(y-24).toFixed(1)+'px';lijst.style.top=(y+32).toFixed(1)+'px'}
-  function zet(){var uit=menu.getBoundingClientRect().bottom<0||(ge&&ge.getBoundingClientRect().top<=1);knop.classList.toggle('aan',uit);if(!uit)dicht();plaats()}
-  if(ge&&'MutationObserver' in window)new MutationObserver(plaats).observe(ge,{subtree:true,attributes:true,attributeFilter:['class']});
-  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(plaats);   /* kop verschuift als de letter geladen is */
-  addEventListener('scroll',zet,{passive:true});addEventListener('resize',zet);zet();
 })();
 // opening: gevel aanklikken → originele foto uitgevuld in het vlak van Bouw minder
 (function(){
