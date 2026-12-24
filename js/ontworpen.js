@@ -1,17 +1,13 @@
-/* XUNITZ sectie 3 — ONTWORPEN (21 dec: opening met zwart vlak, naden, zachter zwart, geen tekst): één groot vierkant krimpt tot één unit (10 m²), groeit via 20, 30 en 40
-   tot vormen van 3, 4 en 5 units; daarna staan acht vormen in een kader (eerste beeld van de SketchUp-animatie).
-   Bron: proef ontworpen-v07. Raster gelijk aan .opening/.gebouwd; letter Instrument Sans (bold), kleuren van de site. */
+/* XUNITZ sectie 3 — ONTWORPEN (24 dec): ÉÉN BASIS. → ÉÉN KUBUS. → één unit groeit van 10 tot 50 m² met blokcijfers, maatlijnen en renvooi
+   → acht vormen (technische kern met kruis, koppelunits lichter) → rustbeeld in het kader → zwart kader met MEERDERE COMBINATIES.
+   In dat kader komt later de SketchUp-animatie. Bron: proef XUNITZ-ONTWORPEN-V4. */
 (function(){
 const sectie=document.getElementById('ontworpen');if(!sectie)return;
-const cv=sectie.querySelector('.ow-cv'),ctx=cv.getContext('2d'),track=sectie.querySelector('.ow-track');
-const intro=sectie.querySelector('.ow-intro');
-const introLines=sectie.querySelectorAll('.ow-intro .ow-zin span');
-const BG='#f4f2ec',INK='#383532',GRID='rgba(56,53,50,.2)'; // --paper, --ink en rasterlijn van .o-raster/.g-fase
-const FONT='"Instrument Sans XU", Arial, Helvetica, sans-serif';
-const NUM_SCALE=.82;
+const cv=sectie.querySelector('.ow-cv'),ctx=cv.getContext('2d'),track=sectie.querySelector('.ow-track'),fase=document.getElementById('g-gebouwd'),geb=document.getElementById('gebouwd');
+const BG='#f4f2ec',INK='#383532',GRID='rgba(56,53,50,.2)',FRAME='#d6cfc5',MID='#8f887d';
+const SANS='"Instrument Sans XU", Arial, Helvetica, sans-serif',MONO='"IBM Plex Mono", ui-monospace, Menlo, monospace';
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const smal=matchMedia('(max-width:899px),(max-aspect-ratio:1/1)'); // zelfde grens als de site: 4 vakken i.p.v. 7
-let W=0,H=0,D=1,P=-1,Q=1,PAD=0,OY=0;
+let W=0,H=0,D=1,P=-1;
 const cl=t=>t<0?0:t>1?1:t;
 const ease=t=>t<.5?2*t*t:1-((2-2*t)**2)/2;
 const lerp=(a,b,t)=>a+(b-a)*t;
@@ -20,78 +16,46 @@ const lerp=(a,b,t)=>a+(b-a)*t;
 // Lijnen van het 7-raster liggen op 4k+2, dus elk fijner raster bevat het grovere.
 const U=(s,l)=>l.map(([x,y])=>({x,y,s}));
 const half=l=>l.map(u=>({x:u.x/2,y:u.y/2,s:1}));
-const ROWA=[[-10,-6],[-10,-4],[-10,-2],[-8,-4],[-4,-6],[-4,-4],[-4,-2],[-2,-6],[2,-6],[2,-4],[2,-2],[8,-6],[8,-4],[8,-2],[6,-6]];
+const ROWA=[[-10,-6],[-10,-4],[-10,-2],[-8,-4],[-4,-6],[-4,-4],[-4,-2],[-2,-6],[2,-6],[2,-4],[2,-2],[8,-6],[8,-4],[8,-2],[6,-6]]; // vormenset site v122
 const ROWB=[[-12,2],[-10,2],[-10,4],[-12,6],[-10,6],[-6,2],[-4,2],[-2,2],[-4,4],[-4,6],[2,2],[4,2],[2,4],[0,6],[2,6],[8,2],[8,4],[10,4],[6,6],[8,6]];
 const F=[
  U(4,[[-2,-2],[-6,-6],[-2,-6],[2,-6],[2,-2],[2,2],[-2,2],[-6,2],[-6,-2]]),
  U(4,[[-2,-2]]),
  U(4,[[-2,-2],[-2,-6],[-2,2]]),
- U(4,[[-10,-2],[-10,-6],[-10,2],[-6,-2],[2,-6],[2,-2],[2,2],[6,-6]]),
- U(2,ROWA),
+ U(4,[[-2,-2],[-2,-6],[-2,2],[2,-2]]),          // 40: één blokje rechts erbij
+ U(4,[[-2,-2],[-2,-6],[-2,2],[2,-2],[-6,2]]),   // 50: één blokje linksonder erbij (= achtste vorm van de set)
  U(2,[...ROWA,...ROWB]),
  half(U(2,[...ROWA,...ROWB]))
 ];
 const LAST=F.length-1;
+// acht vormen: plaats van de technische kern (T) en de koppelunits (K), volgens schets 24 dec
+const TEKEN={};[[-10,-6],[-4,-2],[2,-6],[8,-2],[-10,2],[-4,6],[2,2],[8,2]].forEach(q=>TEKEN[q]='T');
+[[-8,-4],[-2,-6],[6,-6],[-12,2],[-12,6],[-6,2],[-2,2],[4,2],[0,6],[6,6],[10,4]].forEach(q=>TEKEN[q]='K');
 
-const fase=document.getElementById('g-gebouwd'),geb=document.getElementById('gebouwd');
-// raster: vakmaat en marge gemeten aan GEBOUWD zelf (niet narekenen: 100vw telt de scrollbalk mee, de canvasmaat niet).
-// OY = eerste horizontale lijn. Schuift ONTWORPEN over GEBOUWD, dan 0: aangekomen vallen alle lijnen op die van GEBOUWD.
-// Staan ze onder elkaar (minder beweging), dan loopt het laatste, halve vak van GEBOUWD hier door.
+// raster: 7 vakken breed. Liggend minstens 5 vakken hoog; past dat met de vakmaat van GEBOUWD, dan vallen de lijnen samen met die van GEBOUWD.
+// Staand (telefoon, tablet rechtop): cijfers 7 vakken hoog in het midden, renvooi eronder.
+let C=1,TALL=false,CX=0,CY=0;
 function raster(){
-  const st=fase&&getComputedStyle(fase),w=st?parseFloat(st.gridTemplateColumns):0;
-  if(w>0){Q=w;PAD=parseFloat(st.paddingLeft)||0;const rest=fase.offsetHeight%Q;OY=!RM||rest<.5||Q-rest<.5?0:Q-rest}
-  else{const n=smal.matches?4:7,m=Math.min(48,Math.max(20,W*.03));Q=Math.max(1,Math.floor(Math.min((W-2*m)/n,H/4.5)));PAD=Math.floor((W-n*Q)/2);OY=0}
+  const m=Math.min(48,Math.max(20,W*.03)),b=Math.floor((W-2*m)/7);
+  TALL=H>=7*b+200||(W<600&&H>W);
+  const st=!TALL&&fase&&getComputedStyle(fase),q=st?parseFloat(st.gridTemplateColumns):0,n=st?st.gridTemplateColumns.split(' ').length:0;
+  let pad;if(n===7&&q>0&&q*5<=H){C=q;pad=parseFloat(st.paddingLeft)||0}else{C=TALL?b:Math.floor(Math.min(b,H/5));pad=Math.floor((W-7*C)/2)}
+  CX=pad+3.5*C;CY=TALL?Math.round(H/2):2.5*C;
+  sectie.style.setProperty('--q',C+'px');sectie.style.setProperty('--pad',pad+'px');
 }
-function size(){D=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=Math.round(W*D);cv.height=Math.round(H*D);raster();P=-1;sectie.style.setProperty('--qf',Q+'px')}
-
-// beweging over het raster: eerst horizontaal, dan verticaal, vak voor vak
-function walk(a,b,t,g){
-  const dx=b.x-a.x,dy=b.y-a.y,L=(Math.abs(dx)+Math.abs(dy))/g;if(!L)return{x:a.x,y:a.y};
-  const d=t*L,n=Math.min(Math.floor(d),L),f=n>=L?0:ease(cl((d-n-.15)/.7)),dist=(n+f)*g,hx=Math.abs(dx);
-  return dist<=hx?{x:a.x+Math.sign(dx)*dist,y:a.y}:{x:b.x,y:a.y+Math.sign(dy)*(dist-hx)};
-}
-// typografie: maten in eenheden van een vierkant van 100, letter voor letter met -35/1000 spatiëring
-function txt(str,X,Y,k,tx,ty,sc,ox,rot,from=0){
-  const fs=1000*sc*k,sp=-35*sc*k;ctx.save();ctx.translate(X+tx*k,Y+ty*k);if(rot)ctx.rotate(-Math.PI/2);
-  ctx.font='700 '+fs+'px '+FONT;ctx.textBaseline='alphabetic';
-  let x=ox*sc*k,n=0;for(const ch of str){if(n++>=from)ctx.fillText(ch,x,730*sc*k);x+=ctx.measureText(ch).width+sp}ctx.restore();
-}
-function label(X,Y,L,value='10',from=0){
-  const k=L/100;
-  txt(value,X,Y,k,6,60,.0575342*NUM_SCALE,-15.62*NUM_SCALE,0,from);
-  txt('M²',X,Y,k,68,93,.0342466,-46.88,1);
-}
-// overgang 1 unit → 10 m²: de 1 blijft één vorm en krimpt naar de 1 van „10”; UNIT vervaagt, 0 en M² komen erbij
-function morphLabel(X,Y,L,e,fade=1){const k=L/100,a=1-cl(e/.4),b=cl((e-.6)/.4),one=cl(e/.6);
-  txt('1',X,Y,k,lerp(7,6,one),lerp(7,60,one),lerp(.1178082,.0575342*NUM_SCALE,one),lerp(-15.62,-15.62*NUM_SCALE,one),0);
-  if(a>0){ctx.globalAlpha=fade*a;txt('UNIT',X,Y,k,70,93,.0315068,-46.88,1)}
-  if(b>0){ctx.globalAlpha=fade*b;label(X,Y,L,'10',1)}
-  ctx.globalAlpha=1;
-}
-// getal midden in een blokje, zelfde letter en maat als de 10 van „10 m²”
-function mid(str,X,Y,L){const fs=.575342*L,sp=-.035*fs;ctx.save();
-  ctx.font='700 '+fs+'px '+FONT;ctx.textBaseline='alphabetic';
-  let w=-sp;for(const ch of str)w+=ctx.measureText(ch).width+sp;
-  let x=X+(L-w)/2;const y=Y+L/2+.365*fs;for(const ch of str){ctx.fillText(ch,x,y);x+=ctx.measureText(ch).width+sp}ctx.restore();
-}
-function near(l,p){let m=l[0],md=1e9;for(const q of l){const d=Math.abs(q.x-p.x)+Math.abs(q.y-p.y);if(d<md){md=d;m=q}}return m}
+function size(){D=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=Math.round(W*D);cv.height=Math.round(H*D);raster();P=-1}
 
 function lines(sp,off,al,u,cx,cy,offy){if(offy===undefined)offy=off;
-  if(al<.01)return;ctx.globalAlpha=al;ctx.strokeStyle=GRID;ctx.lineWidth=1;ctx.beginPath();
-  // 1px-lijn op hele pixels, zoals de site (lijn loopt van x tot x+1)
+  al*=layer;if(al<.01)return;ctx.globalAlpha=al;ctx.strokeStyle=GRID;ctx.lineWidth=1;ctx.beginPath();
+  // 1px-lijn op hele pixels, zoals de site
   const st=sp*u;for(let x=cx+off*u-Math.ceil((cx+off*u)/st)*st;x<=W;x+=st){const X=Math.round(x)+.5;ctx.moveTo(X,0);ctx.lineTo(X,H)}
   for(let y=cy+offy*u-Math.ceil((cy+offy*u)/st)*st;y<=H;y+=st){const Y=Math.round(y)+.5;ctx.moveTo(0,Y);ctx.lineTo(W,Y)}ctx.stroke();ctx.globalAlpha=1;
 }
+let layer=1;
 const OFF={12:6,4:2,2:0,1:0};
 
-function draw(p,it=-1){
-  // lijnen op PAD + k·Q en OY + k·Q, in het verlengde van GEBOUWD.
-  // Breed: één blokje = één vak. Smal (4 vakken): één blokje = een half vak, zodat de opstelling (6 blokjes breed) past.
-  const cols=smal.matches?4:7,c=smal.matches?Q/2:Q,u=c/4;
-  // midden van het vak het dichtst bij het midden; een vak hoger als de onderste rij (2 vakken onder het midden) anders buiten beeld valt
-  const cx=PAD+c*(Math.round(cols*Q/2/c-.5)+.5);let cy=OY+c*(Math.round((H/2-OY)/c-.5)+.5);if(cy+2*c>H)cy-=c;
-  if(intro){intro.style.setProperty('--ow-center-x',cx+'px');intro.style.setProperty('--ow-center-y',cy+'px')}
-  if(it>=0){drawIntro(it,u,cx,cy);return}
+function draw(p){
+  const u=C/4,cx=CX,cy=CY;
   const seg=Math.min(p*LAST,LAST-1e-6),i=Math.floor(seg),t=cl((seg-i-.2)/.8);
   const a=F[i],b=F[i+1],split=a[0].s!==b[0].s,fin=i+1===LAST;
   ctx.setTransform(D,0,0,D,0,0);ctx.fillStyle=BG;ctx.fillRect(0,0,W,H);
@@ -99,141 +63,184 @@ function draw(p,it=-1){
   // fasen: raster verfijnen, blok opdelen, verplaatsen, (slot) raster weg en kader
   const tSub=split?cl(t/.2):1,tCut=split?cl((t-.2)/.2):1,t0=split?.4:0,t1=fin?.8:1;
   const tMove=cl((t-t0)/(t1-t0)),tEnd=fin?cl((t-.8)/.2):0;
-  const gs=b[0].s,ga=i===0?12:a[0].s; // scène 1 staat nog op het grote raster
+  const gs=b[0].s;
+  // scène 1 begint op een groot raster (het blok is één vak); het raster verfijnt zodra de blokjes verdwijnen
+  const ga=i===0?12:a[0].s;
   // scène 3: raster en vormen verkleinen samen rond de hoek van de eerste vorm
   // slot: alles verkleint samen rond het midden, het raster vervaagt, het kader verschijnt
-  const zoom=i===3||i===5,PX=i===3?-10:0,PY=i===3?-6:0,sc=i===3?lerp(1,.5,ease(cl(t/.45))):i===5?lerp(1,.43,ease(cl(t/.8))):1;
+  const zoom=i===4||i===5,PX=i===4?18:0,PY=i===4?10:0,sc=i===4?lerp(1,.5,ease(cl(t/.34))):i===5?lerp(1,.43,ease(cl(t/.8))):1;
   const ez=i===5?ease(cl(t/.8)):0; // laatste stap: opstelling schuift ook naar het midden van het kader
+  // blokcijfers liggen onder het raster: de rasterlijnen lopen door. Na 50 verkleinen ze mee met het raster en vervagen
+  {let g='';if((i===0&&t>.85)||(i===1&&t<=.3))g='10';else if(i===1&&t<=.65)g='20';else if(i===1||(i===2&&t<=.35))g='30';
+   else if(i===2||(i===3&&t<=.35))g='40';else if(i===3||(i===4&&t<.3))g='50';
+   if(g){ctx.save();if(i===4)ctx.globalAlpha=1-ease(cl(t/.28));digits(g,cx+PX*(1-sc)*u,cy+PY*(1-sc)*u,u*sc,TALL);ctx.restore()}}
+  // renvooi: de tekstvelden zijn samengevoegde rastervakken, de rasterlijnen stoppen aan de rand
+  const V=renvooi(seg,cx+PX*(1-sc)*u*(i===4),cy+PY*(1-sc)*u*(i===4),i===4?u*sc:u,i===4?sc:1,i===4?1-ease(cl(t/.28)):i>4?0:1);
+  const F2=V.fields;
+  const allLines=()=>{
   if(zoom)lines(a[0].s*sc,PX,i===5?1-ez:1,u,cx,cy,i===5?-ez*sc:PY);
-  else lines(ga,OFF[ga],1-tEnd,u,cx,cy);
-  if(i===0)lines(4,OFF[4],ease(cl(t/.8)),u,cx,cy); // het kleinere raster verschijnt terwijl het vierkant krimpt
-  if(!zoom&&split)lines(gs,OFF[gs],tSub*(1-tEnd),u,cx,cy);
+    else lines(ga,OFF[ga],1-tEnd,u,cx,cy);
+    if(i===0)lines(4,OFF[4],ease(cl(t/.8)),u,cx,cy); // het kleinere raster verschijnt terwijl het vierkant krimpt
+    if(!zoom&&split)lines(gs,OFF[gs],tSub*(1-tEnd),u,cx,cy);
+  };
+  ctx.save();ctx.beginPath();ctx.rect(0,0,W,H);for(const f of F2)ctx.rect(f.x,f.y,f.w,f.h);ctx.clip('evenodd');allLines();ctx.restore();
+  for(const f of F2)if(f.a<.99){ctx.save();ctx.beginPath();ctx.rect(f.x,f.y,f.w,f.h);ctx.clip();layer=1-f.a;allLines();layer=1;ctx.restore()}
 
   // kader = het grote vierkant uit beeld 1 (12u), in het grote raster van scène 1
+  // kader + groot raster om het laatste beeld (zoals het SketchUp-bovenaanzicht)
   if(tEnd>0){const l=cx-6*u,tp=cy-6*u,s=12*u;lines(12,6,tEnd,u,cx,cy);ctx.globalAlpha=tEnd;
     ctx.strokeStyle=INK;ctx.lineWidth=2;ctx.strokeRect(l,tp,s,s);ctx.globalAlpha=1}
 
-  const R=[];let y2=0,N1=null;
-  // scène 1: het grote vierkant (12u) krimpt vloeiend rond het midden tot één basisblok (4u)
-  const e0=i===0?ease(t):0,s0=lerp(12,4,e0),o0=-s0/2;
+  const R=[];
   if(i===0){
-    R.push({x:o0,y:o0,s:s0,o:1});
+    // scène 1: blokjes verdwijnen een voor een, tot er een over is
+    // scène 1 (zoals op de site): het hele vierkant verkleint vloeiend naar de middelste unit
+    const k=lerp(1,1/3,ease(t));R.push({x:-6*k,y:-6*k,s:12*k,o:1});
   }else if(i===1){
-    // Het tweede blokje verschijnt direct op zijn plek; het derde komt later erboven.
-    y2=b[2].y;
-    const secondOpacity=cl(t/.1);
-    R.push({x:b[0].x,y:b[0].y,s:4,o:1},{x:b[2].x,y:y2,s:4,o:secondOpacity});
-    if(t>.8)R.push({x:b[1].x,y:b[1].y,s:4,o:1});
-  }else if(i===2){
-    // de staaf schuift naar zijn plek, een kopie schuift naar de tweede positie rechts, dan de overige blokjes
-    const ta=cl(t/.35),tb=cl((t-.34)/.4);
-    const bar=[0,1,2].map(k=>walk(a[k],b[k],ta,4));
-    bar.forEach(q=>R.push({x:q.x,y:q.y,s:4,o:1}));
-    N1=bar[2]; // 30 gaat mee met het onderste blokje van de balk
-    if(tb>0)[[0,5],[1,4],[2,6]].forEach(([k,j])=>{const q=walk(b[k],b[j],tb,4);R.push({x:q.x,y:q.y,s:4,o:1})});
-    if(t>.8)R.push({x:b[3].x,y:b[3].y,s:4,o:1});
-    if(t>.9)R.push({x:b[7].x,y:b[7].y,s:4,o:1});
-  }else if(i===3){
-    // daarna schuiven de nieuwe vormen uit de bestaande: de I uit de ├, de S uit de I
-    const tb=cl((t-.45)/.25),tc=cl((t-.7)/.3);
-    const shift=(idx,dx)=>idx.forEach(k=>R.push({x:b[k].x+dx,y:b[k].y,s:2,o:1}));
-    if(tc>0)shift([11,12,13,14],walk({x:-4,y:0},{x:0,y:0},tc,2).x);
-    if(tb>0)shift([8,9,10],walk({x:-6,y:0},{x:0,y:0},tb,2).x);
+    // van 1 naar 3: U-01 hard onder de kern; dan schuift alles één vak omhoog en komt U-02 er onderaan bij
+    const op=4*ease(cl((t-.65)/.2));R.push({x:-2,y:-2-op,s:4,o:1});
+    if(t>.3)R.push({x:-2,y:2-op,s:4,o:1});if(t>=.85)R.push({x:-2,y:2,s:4,o:1});
+  }else if(i===2||i===3){
+    // 40 en 50: de staaf blijft in het midden staan, er komt hard één blokje bij
+    b.forEach((q,k)=>{if(k<a.length||t>.35)R.push({x:q.x,y:q.y,s:4,o:1})});
+  }else if(i===4){
+    // raster en vorm verkleinen samen; de vorm landt op zijn plek als achtste, daarna komen de andere zeven er hard bij
     a.forEach(q=>R.push({x:PX+sc*(q.x-PX),y:PY+sc*(q.y-PY),s:4*sc,o:1}));
+    [[8,9,10],[0,1,2,3],[4,5,6,7],[11,12,13,14],[15,16,17,18,19],[20,21,22,23,24],[25,26,27,28,29]].forEach((ks,n)=>{if(t>.35+n*.035)ks.forEach(k=>R.push({x:b[k].x,y:b[k].y,s:2,o:1}))});
   }else if(i===5){
     a.forEach(q=>R.push({x:q.x*sc,y:(q.y-ez)*sc,s:2*sc,o:1}));
-  }else if(i===4){
-    // tweede rij: staafjes van 3 (en bij de vierde vorm één blokje) schuiven omlaag uit de eerste rij, daarna opbouwen
-    const ts=cl(t/.5),dy=walk({x:0,y:-8},{x:0,y:0},ts,2).y;
-    [16,17,19,21,23,24,25,27,29].forEach(k=>R.push({x:b[k].x,y:b[k].y+dy,s:2,o:1}));
-    [[{x:8,y:-6},30],[{x:8,y:-4},31],[{x:8,y:-2},34]].forEach(([from,k])=>{const q=walk(from,b[k],ts,2);R.push({x:q.x,y:q.y,s:2,o:1})});
-    [[.6,[15,20,26]],[.72,[18,22,28,32,33]]].forEach(([th,ks])=>{if(t>th)ks.forEach(k=>R.push({x:b[k].x,y:b[k].y,s:2,o:1}))});
-    a.forEach(q=>R.push({x:q.x,y:q.y,s:2,o:1}));
-  }else if(split&&tMove===0){
-    const r=a[0].s/gs;for(const q of a)for(let m=0;m<r;m++)for(let n=0;n<r;n++)R.push({x:q.x+m*gs,y:q.y+n*gs,s:gs,o:m||n?1-tCut:1});
-  }else{
-    const src=a.map(q=>({x:q.x,y:q.y,s:gs}));
-    b.forEach((q,k)=>{const f=src[k]||near(src,q),w=walk(f,q,tMove,gs);R.push({x:w.x,y:w.y,s:gs,o:1})});
-    for(let k=b.length;k<src.length;k++){const w=walk(src[k],b[0],tMove,gs);R.push({x:w.x,y:w.y,s:gs,o:1})}
   }
-  // tekst in papierkleur, alleen zichtbaar op de zwarte blokjes
-  const lab=false; // geen tekst in de animatie (21 dec); tekst wordt apart ontworpen
-  const drawLabel=()=>{if(!lab)return;ctx.save();ctx.beginPath();for(const q of R)if(q.o>.5)ctx.rect(cx+q.x*u,cy+q.y*u,q.s*u,q.s*u);ctx.clip();ctx.fillStyle=BG;
-    if(i===0)morphLabel(cx+o0*u,cy+o0*u,s0*u,e0,RM?1:cl((p-.02)/.02));
-    else if(i===2){
-      if(N1){
-        const labelPos=walk(b[2],b[6],cl((t-.34)/.4),4);
-        label(cx+labelPos.x*u,cy+labelPos.y*u,4*u,t>.9?'40':'30');
-        label(cx+N1.x*u,cy+N1.y*u,4*u,t>.8?'40':'30');
-      }}
-    else if(i===3){
-      const q=a[2],x=PX+sc*(q.x-PX),y=PY+sc*(q.y-PY),fade=1-cl(t/.18);
-      if(fade>0){
-        ctx.globalAlpha=fade;label(cx+x*u,cy+y*u,4*sc*u,'40');
-        const right=a[6],rx=PX+sc*(right.x-PX),ry=PY+sc*(right.y-PY);
-        label(cx+rx*u,cy+ry*u,4*sc*u,'40');
-      }
-    }else{
-      // 10 vervaagt terwijl het tweede blok verschijnt; daarna verschijnt 20 en wordt het bij het derde blokje 30.
-      const aOut=1-cl(t/.1),aIn=cl(t/.1);
-      if(aOut>0){ctx.globalAlpha=aOut;label(cx-2*u,cy-2*u,4*u)}
-      if(aIn>0){ctx.globalAlpha=aIn;label(cx+b[2].x*u,cy+y2*u,4*u,t>.8?'30':'20')}
-      ctx.globalAlpha=1}
-    ctx.restore()};
   ctx.fillStyle=INK;for(const q of R){if(q.o<.01)continue;ctx.globalAlpha=q.o;ctx.fillRect(cx+q.x*u-.3,cy+q.y*u-.3,q.s*u+.6,q.s*u+.6)}ctx.globalAlpha=1;
-  // naden: het raster loopt in papierkleur door de blokjes, zodat elke unit telbaar is (niet in scène 1; vervaagt bij het kader)
+  // renvooi-tekens: koppelunits lichter, technische kern met kruis; ook bij de acht vormen (beeld 6). Op weg naar het rustbeeld worden ze weer zwart
+  {const k=i===5?1-ez:i===0?cl((t-.85)/.12):1;if(k>.01){ctx.globalAlpha=k;
+    const soort=(q,n)=>i===0?'T':i===1?(n?'':'T'):i===5?TEKEN[a[n].x+','+a[n].y]:n<5?['','T','','K','K'][n]:TEKEN[q.x+','+q.y];
+    const L=i===0?[{x:-2,y:-2,s:4}]:R;
+    ctx.fillStyle=MID;L.forEach((q,n)=>{if(soort(q,n)==='K')ctx.fillRect(cx+q.x*u-.3,cy+q.y*u-.3,q.s*u+.6,q.s*u+.6)});
+    L.forEach((q,n)=>{if(soort(q,n)==='T')kruis(cx+q.x*u,cy+q.y*u,q.s*u,Math.min(1.5,Math.max(.8,q.s*u*.03)))});
+    ctx.globalAlpha=1;ctx.fillStyle=INK}}
+  // naden: het raster loopt door de blokjes, in papierkleur, alleen binnen de vormen
   const sa=i===0?0:i===5?1-ez:1;
   if(sa>.01){ctx.save();ctx.beginPath();for(const q of R)if(q.o>.5)ctx.rect(cx+q.x*u,cy+q.y*u,q.s*u,q.s*u);ctx.clip();
-    ctx.globalAlpha=sa*.9;ctx.strokeStyle=BG;ctx.lineWidth=1;ctx.beginPath();
+    ctx.globalAlpha=sa*.9;ctx.strokeStyle=BG;ctx.lineWidth=1.2;ctx.beginPath();
     for(const q of R)if(q.o>.5)ctx.rect(cx+q.x*u,cy+q.y*u,q.s*u,q.s*u);ctx.stroke();ctx.restore()}
-  drawLabel();
+  V.draw();
+  // ÉÉN KUBUS in het midden van het zwarte vierkant; krimpt mee en verdwijnt
+  if(i===0){const side=12*lerp(1,1/3,ease(t))*u,z=['ÉÉN KUBUS.'];ctx.save();ctx.font='700 100px '+SANS;const w=ctx.measureText(z[0]).width;ctx.restore();
+    big(z,cx,cy+side*.012,side*80/w,BG,cl(seg/.1)*(1-cl((t-.3)/.3)))}
+  return t>.5?i+2:i+1;
 }
 
-// opening (21 dec): het scherm is zwart, vier rasterlijnen verschijnen langs het vierkant,
-// alles eromheen verdwijnt en het grote raster blijft staan. Eindbeeld = beginbeeld van scène 1.
-function drawIntro(t,u,cx,cy){
-  const l=cx-6*u,tp=cy-6*u,s=12*u;
+// ---- blokcijfers (22 dec): 3 vakken breed, 1 vak ertussen = de 7 kolommen van het raster.
+// Hoog scherm: 7 vakken hoog. Liggend scherm: 5 vakken hoog. Lichtgrijs, zonder naden, altijd op de rasterlijnen.
+const B7={0:'### #.# #.# #.# #.# #.# ###',1:'##. .#. .#. .#. .#. .#. ###',2:'### ..# ..# ### #.. #.. ###',3:'### ..# ..# ### ..# ..# ###',4:'#.# #.# #.# ### ..# ..# ..#',5:'### #.. #.. ### ..# ..# ###'};
+const B5={0:'### #.# #.# #.# ###',1:'##. .#. .#. .#. ###',2:'### ..# ### #.. ###',3:'### ..# ### ..# ###',4:'#.# #.# ### ..# ..#',5:'### #.. ### ..# ###'};
+function digits(nr,cx,cy,u,tall){const T=tall?B7:B5,n=T===B7?7:5,c=4*u;ctx.fillStyle='#dad8d2';ctx.beginPath(); // ligt onder de rasterlijnen
+ 
+  [...nr].forEach((d,k)=>T[d].split(' ').forEach((row,y)=>[...row].forEach((q,x)=>{if(q==='#')ctx.rect(cx+(x+k*4-3.5)*c-.4,cy+(y-n/2)*c-.4,c+.8,c+.8)})));ctx.fill()}
+// ---- renvooi (22 dec): titel, tekens, maatvoering en oppervlakte lopen mee met de groei van de vorm
+function kruis(x,y,s,w){ctx.save();ctx.strokeStyle=BG;ctx.lineWidth=w||1.5;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+s,y+s);ctx.moveTo(x+s,y);ctx.lineTo(x,y+s);ctx.stroke();ctx.restore()}
+// at = moment waarop de stand ingaat; basis = vette bovenste regel
+// st = stapel: [sleutel, tekst]; tot = regels onderaan; kh/th/oh = hoogte van bovenste vak, TOTAAL en onderste vak (standaard 2, 1 en 1), zo is het renvooi bij 20, 30, 40 en 50 steeds twee rastervakken hoog; b = omvang van de vorm in u: [links, boven, rechts, onder]
+const T1=['T','1X TECHNISCHE KERN T-01'],U1=['U1','1X UNIT U-01'],U2=['U2','1X UNIT U-02'],K1=['K1','1X KOPPELUNIT K-01'],K2=['K2','1X KOPPELUNIT K-01'];
+const ST=[
+ {at:-1,  basis:'',st:[],tot:[],b:[-2,-2,2,2]},
+ {at:.88, basis:'',st:[T1],tot:['TOTAAL 1X UNIT','MAATVOERING 3160 X 3160 MM','OPPERVLAKTE 10 M² BVO'],b:[-2,-2,2,2]},
+ {at:1.44,basis:'BASISMODEL A',th:2,oh:2,st:[T1,U1],tot:['TOTAAL 2X UNITS','OPP. 20 M² BVO / 16,0 M² GVO'],b:[-2,-2,2,6]},
+ {at:1.72,basis:'BASISMODEL B',oh:2,st:[T1,U1,U2],tot:['TOTAAL 3X UNITS','OPP. 30 M² BVO / 24,2 M² GVO'],b:[-2,-6,2,6]},
+ {at:2.48,basis:'BASISMODEL B + 1X K-01',st:[T1,U1,U2,K1],tot:['TOTAAL 4X UNITS','OPP. 40 M² BVO / 32,7 M² GVO'],b:[-2,-6,6,6]},
+ {at:3.48,basis:'BASISMODEL B + 2X K-01',kh:1,st:[T1,U1,U2,K1,K2],tot:['TOTAAL 5X UNITS','OPP. 50 M² BVO / 41,2 M² GVO'],b:[-6,-6,6,6]}];
+function renvooi(seg,cx,cy,u,m,al){
+  if(al<.01)return{fields:[],draw(){}};
+  let n=0;ST.forEach((z,k)=>{if(seg>=z.at)n=k});
+  const A=ST[Math.max(0,n-1)],Z=ST[n],q=n?ease(cl((seg-Z.at)/.16)):1,q2=n>1?cl(q*2-1):q,c=4*u,tall=TALL;
+  const x0=cx-14*u,vrij=(H/2-14*u/m)*m; // vrije ruimte onder de cijfers op een hoog scherm
+  const h=tall?Math.min(vrij/6.4,40*m):u,fs=tall?Math.min(16*m,h*.52,c*.21):Math.min(16*m,c*.1),pad=tall?8*m:.1*c;
+  const kop=S=>S.basis?(tall?1:S.kh||2)*h:0,L=S=>kop(S)+S.st.length*h,tot=S=>tall?S.tot.flatMap(v=>v.split(' / ')):S.tot,oh=S=>tall?1:S.oh||1,th=S=>tall?1:S.th||1,R=S=>tot(S).length?(tot(S).length-2+th(S)+oh(S))*h:0; // smal scherm: bvo en gvo onder elkaar
+  const Zt=tot(Z),At=tot(A); // hoogte van stapel en totalen
+  const bot=cy+10*u,top0=cy+14*u; // liggend: staat op de onderste rasterlijn; staand: hangt onder de cijfers
+  const hL=lerp(L(A),L(Z),q),hR=lerp(R(A),R(Z),q),wL=tall?4*c:2*c;
+  const box=tall?{x:x0,y:top0,w:7*c,h:Math.max(hL,hR)}:{x:x0,y:bot-hL-hR,w:2*c,h:hL+hR};
+  const f=[];if(n)f.push({...box,a:al})
+  const font=(z,w,fam)=>{ctx.font=w+' '+z+'px '+fam};
+  const clip=(x,y,w,h2,fn)=>{if(w<=0||h2<=0)return;ctx.save();ctx.beginPath();ctx.rect(x,y,w,h2);ctx.clip();fn();ctx.restore()};
+  // tekst die wisselt rolt omhoog
+  const roll=(o,v,x,base,z,x1,w)=>clip(x1,base-z*1.02,w,z*1.24,()=>{if(o===v||q>=1){ctx.fillText(v,x,base);return}ctx.fillText(o,x,base-q*z*1.25);ctx.fillText(v,x,base+(1-q)*z*1.25)});
+  // maatlijnen in het hart van het raster: een half vak buiten de vorm
+  const B=Z.b.map((v,k)=>lerp(A.b[k],v,q)),ds=tall?Math.min(16*m,c*.19):fs,rx=cx+(B[2]+2)*u,by=cy+(B[3]+2)*u,mx=cx+(B[0]+B[2])/2*u,my=cy+(B[1]+B[3])/2*u;
+  if(n){const w=ds*5;f.push({x:mx-w/2,y:by-ds*1.45,w,h:ds*1.4,a:al},{x:rx-ds*1.45,y:my-w/2,w:ds*1.4,h:w,a:al})}
+  return{fields:f,draw(){
+    ctx.save();ctx.globalAlpha=al;ctx.fillStyle=ctx.strokeStyle=INK;ctx.textBaseline='alphabetic';ctx.lineWidth=1.5*m;
+    if(!n){ctx.restore();return}
+    ctx.textAlign='left';
+    // kader van het renvooi, rondom gesloten
+    clip(box.x-2,box.y-2,box.w+4,box.h+4,()=>{
+      const y0=box.y,k=lerp(kop(A),kop(Z),q);
+      if(Z.basis){let bz=fs*1.2;font(bz,700,SANS);const w=ctx.measureText(Z.basis).width;if(w>wL-2*pad)bz*=(wL-2*pad)/w;font(bz,700,SANS);clip(x0,y0,wL,k,()=>roll(A.basis,Z.basis,x0+pad,y0+k/2+bz*.36,bz,x0,wL))}
+      const lijn=(y,x,w)=>{ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+w,y);ctx.stroke()};
+      // stapel: elke nieuwe unit schuift onderaan in
+      const sw=Math.min(1.5*fs,h*.62);
+      Z.st.forEach(([id,txt],j)=>{const oud=A.st.some(z=>z[0]===id),y=y0+k+j*h,mid=y+h/2;
+        clip(x0,y-1,wL,Math.min(h+2,Math.max(0,y0+k+(hL-k)-y+2)),()=>{ctx.save();if(!oud)ctx.translate(-wL*(1-q2),0);
+          if(j||k>1)lijn(y,x0,wL);
+          ctx.fillStyle=id[0]==='K'?MID:INK;ctx.fillRect(x0+pad,mid-sw/2,sw,sw);if(id==='T')kruis(x0+pad,mid-sw/2,sw,1.1*m);
+          ctx.fillStyle=INK;font(fs,500,MONO);ctx.fillText(txt,x0+pad+sw+fs*.75,mid+fs*.34);ctx.restore()})});
+      // totalen
+      const xT=tall?x0+4*c:x0,yT=tall?y0:y0+hL,wT=tall?3*c:2*c;font(fs,500,MONO);
+      if(!tall)lijn(yT,x0,wT);lijn(yT+h*lerp(th(A),th(Z),q),xT,wT); // streep onder TOTAAL
+      if(n===1)lijn(yT+2*h,xT,wT); // 10 m²: ook tussen maatvoering en oppervlakte
+      Zt.forEach((v,j)=>{const o=At[j]||'',w=ctx.measureText(v).width,g=Math.min(1,(wT-1.6*pad)/w);
+        const h0=h*lerp(th(A),th(Z),q),hh=!j?h0:j===Zt.length-1?h*lerp(oh(A),oh(Z),q):h,yj=yT+(j?h0+(j-1)*h:0);
+        clip(xT,yj,wT,hh,()=>{ctx.save();if(g<1){ctx.translate(xT+pad,0);ctx.scale(g,1);ctx.translate(-xT-pad,0)}roll(o,v,xT+pad,yj+hh/2+fs*.34,fs,xT,wT/g);ctx.restore()})});
+      ctx.strokeRect(box.x+.75*m,box.y+.75*m,box.w-1.5*m,box.h-1.5*m);
+      if(tall){ctx.beginPath();ctx.moveTo(x0+4*c,box.y);ctx.lineTo(x0+4*c,box.y+box.h);ctx.stroke()}
+    });
+    // maatlijnen: haarlijn, getal boven de lijn, stippen alleen aan de uiteinden (totaalmaat)
+    const X=v=>cx+v*u,Y=v=>cy+v*u;ctx.globalAlpha=al*(n===1?q:1);ctx.lineWidth=Math.max(.75*m,1/D);ctx.beginPath();
+    const ov=.1*c; // de maatlijn loopt iets door voorbij de stippen
+    ctx.moveTo(rx,Y(B[1])-ov);ctx.lineTo(rx,Y(B[3])+ov);ctx.moveTo(X(B[0])-(tall?ov:Math.min(ov,(B[0]+6)*u)),by);ctx.lineTo(X(B[2])+ov,by);ctx.stroke();
+    const dot=Math.max(2.4*m,.026*c);for(const[x,y]of[[rx,Y(B[1])],[rx,Y(B[3])],[X(B[0]),by],[X(B[2]),by]]){ctx.beginPath();ctx.arc(x,y,dot,0,7);ctx.fill()}
+    const mm=d=>Math.round(d/4*316)*10+' MM';font(ds,500,MONO);ctx.textAlign='center';
+    ctx.fillText(mm(B[2]-B[0]),mx,by-ds*.5);ctx.translate(rx-ds*.5,my);ctx.rotate(-Math.PI/2);ctx.fillText(mm(B[3]-B[1]),0,0);
+    ctx.restore()}};
+}
+// ² zit niet in het sitefont: daar een kleine, verhoogde 2
+function sup(v,x,y,size){ctx.fillText(v,x,y)}
+// ---- tekst (21 dec): vraag, tellers, antwoord
+function big(lines,x,y,size,col,al){if(al<.01)return;ctx.save();ctx.globalAlpha=al;ctx.fillStyle=col;ctx.font='700 '+size+'px '+SANS;
+  ctx.textAlign='center';ctx.textBaseline='middle';lines.forEach((l,k)=>{const Y=y+(k-(lines.length-1)/2)*size*1.08;
+    if(!l.endsWith('²')){ctx.fillText(l,x,Y);return}
+    // ² zit niet in het sitefont: een kleine, verhoogde 2
+    const b=l.slice(0,-1),w=ctx.measureText(b).width,f=ctx.font,w2=ctx.measureText('2').width*.55;ctx.textAlign='left';ctx.fillText(b,x-(w+w2)/2,Y);
+    ctx.font='700 '+size*.55+'px '+SANS;ctx.fillText('2',x+(w-w2)/2+size*.02,Y-size*.2);ctx.font=f;ctx.textAlign='center'});ctx.restore()}
+function counter(str,x,y,size,al){if(al<.01||!str)return;ctx.save();ctx.globalAlpha=al;ctx.fillStyle=INK;ctx.font='500 '+size+'px '+MONO;
+  ctx.textAlign='left';ctx.textBaseline='top';if(ctx.letterSpacing!==undefined)ctx.letterSpacing=(size*.06)+'px';ctx.fillText(str,x,y);ctx.restore()}
+// intro: volledig zwart vlak, rasterlijnen langs het vierkant verschijnen, daarna verdwijnt alles rond het vierkant
+const IN=.1077,UIT=.8283; // intro tot IN, slot vanaf UIT
+// slot: het kader loopt vol zwart en toont MEERDERE COMBINATIES.; het blijft staan, de SketchUp-animatie gaat in dit kader verder
+function slot(t){
+  draw(1);const u=C/4,cx=CX,cy=CY,a=ease(cl((t-.22)/.22));if(a<=0)return;
+  ctx.setTransform(D,0,0,D,0,0);ctx.globalAlpha=a;ctx.fillStyle=INK;ctx.fillRect(cx-6*u-1,cy-6*u-1,12*u+2,12*u+2);ctx.globalAlpha=1;
+  const z=['MEERDERE','COMBINATIES.'];ctx.save();ctx.font='700 100px '+SANS;const m=Math.max(...z.map(x=>ctx.measureText(x).width));ctx.restore();
+  big(z,cx,cy,12*u*80/m,BG,cl((t-.5)/.15));
+}
+function intro(t){
+  const u=C/4,cx=CX,cy=CY,l=cx-6*u,tp=cy-6*u,s=12*u;
   ctx.setTransform(D,0,0,D,0,0);ctx.fillStyle=BG;ctx.fillRect(0,0,W,H);
-  const gl=ease(cl((t-.15)/.35)),out=ease(cl((t-.55)/.35));
-  if(out>0)lines(12,6,out,u,cx,cy);
+  const gl=ease(cl((t-.44)/.16)),out=ease(cl((t-.62)/.25)),gr=cl((t-.85)/.15);
+  if(out>0)lines(12,6,out,u,cx,cy); // het grote raster blijft staan
   ctx.fillStyle=INK;ctx.globalAlpha=1-out;ctx.fillRect(0,0,W,H);ctx.globalAlpha=1;ctx.fillRect(l,tp,s,s);
-  if(gl>0&&out<1){ctx.globalAlpha=gl*(1-out);ctx.strokeStyle=BG;ctx.lineWidth=1;ctx.beginPath();
-    for(const x of[l,l+s]){const X=Math.round(x)+.5;ctx.moveTo(X,0);ctx.lineTo(X,H)}
-    for(const y of[tp,tp+s]){const Y=Math.round(y)+.5;ctx.moveTo(0,Y);ctx.lineTo(W,Y)}
+  // raster door het vierkant verschijnt mee met het raster eromheen
+  big(['ÉÉN BASIS.'],cx,cy,Math.max(30,u*2),BG,cl(t/.12)*(1-cl((t-.32)/.11)));
+  if(gl>0&&out<1){ctx.globalAlpha=gl*(1-out);ctx.strokeStyle=BG;ctx.lineWidth=2;ctx.beginPath();
+    for(const x of[l,l+s]){ctx.moveTo(x,0);ctx.lineTo(x,H)}
+    for(const y of[tp,tp+s]){ctx.moveTo(0,y);ctx.lineTo(W,y)}
     ctx.stroke();ctx.globalAlpha=1}
 }
-
-// voortgang over de track: 0 als de stage bovenaan vastzet, 1 als hij loslaat (track min stagehoogte)
-function prog(){
-  const r=track.getBoundingClientRect(),range=Math.max(1,r.height-cv.clientHeight);
-  const distance=cl(-r.top/range)*range,introRange=cv.clientHeight*1.5;
-  const unitRevealRange=cv.clientHeight*.25,unitPauseRange=cv.clientHeight,unitProgress=.04;
-  const unitRevealEnd=introRange+unitRevealRange,animationStart=unitRevealEnd+unitPauseRange;
-  const scenePauseProgress=.412,scenePauseRange=cv.clientHeight;
-  const motionRange=Math.max(1,range-animationStart-scenePauseRange);
-  const pauseStart=animationStart+(scenePauseProgress-unitProgress)/(1-unitProgress)*motionRange;
-  const pauseEnd=pauseStart+scenePauseRange;
-  let canvas=distance<introRange?0:distance<unitRevealEnd
-    ?((distance-introRange)/unitRevealRange)*unitProgress
-    :distance<animationStart?unitProgress
-    :distance<pauseStart?unitProgress+cl((distance-animationStart)/Math.max(1,pauseStart-animationStart))*(scenePauseProgress-unitProgress)
-    :distance<pauseEnd?scenePauseProgress
-    :scenePauseProgress+cl((distance-pauseEnd)/Math.max(1,range-pauseEnd))*(1-scenePauseProgress);
-  if(RM)canvas=Math.round(canvas*LAST)/LAST;
-  const intro=cl(distance/introRange);
-  const transition=RM?(distance>=introRange?1:0):cl((intro-.72)/.28);
-  return{canvas,intro,transition};
-}
-function introFrame(p){
-  if(!intro||!introLines.length)return;
-  introLines.forEach((line,i)=>line.style.setProperty('--ow-reveal',RM?1:cl((p.intro-(i===0?.08:.42))/.25).toFixed(3)));
-  sectie.style.setProperty('--ow-canvas-opacity',p.transition.toFixed(3));
-  sectie.style.setProperty('--ow-intro-opacity',(1-p.transition).toFixed(3));
-}
-function frame(){const p=prog();const key=p.intro<1?-2-p.intro:p.canvas;if(key!==P){P=key;if(p.intro<1)draw(0,RM?1:p.intro);else draw(p.canvas)}}
+function prog(){const r=track.getBoundingClientRect();let p=cl(-r.top/Math.max(1,r.height-cv.clientHeight));if(RM)p=p<IN?0:p>UIT?1:IN+Math.round((p-IN)/(UIT-IN)*LAST)/LAST*(UIT-IN);return p}
+function frame(){const p=prog();if(p!==P){P=p;if(p<IN)intro(p/IN);else if(p>UIT)slot((p-UIT)/(1-UIT));else draw((p-IN)/(UIT-IN))}}
 const ro=new ResizeObserver(()=>{size();frame()});ro.observe(cv);if(geb)ro.observe(geb);
 // direct tekenen bij scrollen (scroll-events lopen al gelijk met het scherm); alleen als de voortgang verandert
 addEventListener('scroll',frame,{passive:true});
 addEventListener('resize',()=>{size();frame()}); // na gebouwd.js, dat bij resize de hoogte van GEBOUWD zet
-if(document.fonts)document.fonts.load('700 100px "Instrument Sans XU"').then(()=>{P=-1;frame()},()=>{});
+if(document.fonts)Promise.all([document.fonts.load('700 100px "Instrument Sans XU"'),document.fonts.load('500 16px "IBM Plex Mono"')]).then(()=>{P=-1;frame()},()=>{});
 })();

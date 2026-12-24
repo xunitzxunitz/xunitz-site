@@ -1,27 +1,20 @@
 /* =========================================================
    03 ONTWORPEN — van één vierkant naar acht woningvormen (canvas, js/ontworpen.js)
    Overgenomen uit proef ontworpen-v07 (Mainframe/projecten/xunitz/proeven/ontworpen).
-   Raster gelijk aan .opening en .gebouwd: --cols vakken van --q, marge --pad (berekend in JS).
+   Raster: 7 vakken van --q, marge --pad (berekend in JS; gelijk aan .gebouwd als er 5 rijen in beeld passen).
    Alle klassen beginnen met ow- zodat niets botst met sectie 1 (o-) en 2 (g-).
    ========================================================= */
 /* ONTWORPEN volgt in de normale documentstroom; het openingsvlak duwt de laatste GEBOUWD-pagina omhoog. */
 .ontworpen{position:relative;z-index:1;background:var(--paper);overflow-x:clip}
-.ow-track{height:950vh;position:relative}
+.ow-track{height:1090vh;position:relative}
 .ow-stage{position:sticky;top:0;z-index:2;height:100vh;height:100svh;overflow:hidden}
 .ow-cv{display:block;width:100%;height:100%}
 /* label rechts "003 / Ontworpen" (v11): zelfde plek en maat als .g-strip in GEBOUWD.
    Een raster over het canvas met dezelfde vakmaat en marge als .gebouwd; tekst verticaal in de rechtermarge, 6 px van de rand. */
-.ontworpen{--cols:7;--pad0:clamp(20px,3vw,48px);
-  --q:min(calc((100vw - 2 * var(--pad0)) / var(--cols)),calc(100vh / 4.5));
-  --q:min(calc((100vw - 2 * var(--pad0)) / var(--cols)),calc(100svh / 4.5));
-  --q:round(down,min(calc((100vw - 2 * var(--pad0)) / var(--cols)),calc(100svh / 4.5)),1px);
-  --pad:round(down,calc((100vw - var(--cols) * var(--q)) / 2),1px);
+.ontworpen{--cols:7;
+  --q:100px;--pad:20px; /* vakmaat en marge zet js/ontworpen.js */
   --g:calc(var(--q) * .04)}
 .ow-laag{position:absolute;inset:0;display:grid;grid-template-columns:repeat(var(--cols),var(--q));grid-template-rows:repeat(5,var(--q));padding:0 var(--pad);pointer-events:none}
 .ow-strip{grid-column:7;grid-row:1 / 6;justify-self:end;margin:calc(var(--q) * .14) 0 calc(var(--g) / 2);writing-mode:vertical-rl;white-space:nowrap;display:flex;justify-content:space-between;transform:translateX(calc(100% + 6px))}
-@media (max-width:899px),(max-aspect-ratio:1/1){
-  .ontworpen{--cols:4}
-  .ow-strip{grid-column:4}
-}
-/* Opening (21 dec): zwart vlak, rasterlijnen, vierkant blijft over: getekend op het canvas (js/ontworpen.js). Geen tekst. */
+/* Opening (21 dec): zwart vlak, rasterlijnen, vierkant blijft over, en alle teksten: getekend op het canvas (js/ontworpen.js). */
 
