@@ -1,5 +1,5 @@
 /* XUNITZ sectie 3 — ONTWORPEN (24 dec): ÉÉN BASIS. → ÉÉN KUBUS. (zwart vlak met rasterlijnen) → ÉÉN UNIT. (witte achtergrond) → de unit groeit van 10 tot 50 m² met blokcijfers, maatlijnen en renvooi
-   → acht vormen (technische kern met kruis, koppelunits lichter) → rustbeeld in het kader → zwart kader met MEERDERE COMBINATIES.
+   → acht vormen (technische kern met kruis, koppelunits lichter) → rustbeeld in het kader → zwart kader met MEER COMBINATIES MOGELIJK.
    In dat kader komt later de SketchUp-animatie. Bron: proef XUNITZ-ONTWORPEN-V4. */
 (function(){
 const sectie=document.getElementById('ontworpen');if(!sectie)return;
@@ -215,11 +215,11 @@ function counter(str,x,y,size,al){if(al<.01||!str)return;ctx.save();ctx.globalAl
   ctx.textAlign='left';ctx.textBaseline='top';if(ctx.letterSpacing!==undefined)ctx.letterSpacing=(size*.06)+'px';ctx.fillText(str,x,y);ctx.restore()}
 // intro: volledig zwart vlak, rasterlijnen langs het vierkant verschijnen, daarna verdwijnt alles rond het vierkant
 const IN=.1423,UIT=.835; // intro tot IN, slot vanaf UIT
-// slot: het kader loopt vol zwart en toont MEERDERE COMBINATIES.; het blijft staan, de SketchUp-animatie gaat in dit kader verder
+// slot: het kader loopt vol zwart en toont MEER COMBINATIES MOGELIJK.; het blijft staan, de SketchUp-animatie gaat in dit kader verder
 function slot(t){
   draw(1);const u=C/4,cx=CX,cy=CY,a=ease(cl((t-.22)/.22));if(a<=0)return;
   ctx.setTransform(D,0,0,D,0,0);ctx.globalAlpha=a;ctx.fillStyle=INK;ctx.fillRect(cx-6*u-1,cy-6*u-1,12*u+2,12*u+2);ctx.globalAlpha=1;
-  const z=['MEERDERE','COMBINATIES.'];ctx.save();ctx.font='700 100px '+SANS;const m=Math.max(...z.map(x=>ctx.measureText(x).width));ctx.restore();
+  const z=['MEER','COMBINATIES','MOGELIJK.'];ctx.save();ctx.font='700 100px '+SANS;const m=Math.max(...z.map(x=>ctx.measureText(x).width));ctx.restore();
   big(z,cx,cy,12*u*80/m,BG,cl((t-.5)/.15));
 }
 // woord in het zwarte vierkant; KUBUS en UNIT krijgen dezelfde lettergrootte (KUBUS vult 80% van de zijde)
