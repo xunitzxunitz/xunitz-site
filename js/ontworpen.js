@@ -3,11 +3,11 @@
    In dat kader komt later de SketchUp-animatie. Bron: proef XUNITZ-ONTWORPEN-V4. */
 (function(){
 const sectie=document.getElementById('ontworpen');if(!sectie)return;
-const cv=sectie.querySelector('.ow-cv'),ctx=cv.getContext('2d'),track=sectie.querySelector('.ow-track'),fase=document.getElementById('g-gebouwd'),geb=document.getElementById('gebouwd');
+const cv=sectie.querySelector('.ow-cv'),ctx=cv.getContext('2d'),track=sectie.querySelector('.ow-track'),laag=sectie.querySelector('.ow-laag'),fase=document.getElementById('g-gebouwd'),geb=document.getElementById('gebouwd');
 const BG='#f4f2ec',INK='#383532',GRID='rgba(56,53,50,.2)',FRAME='#d6cfc5',MID='#8f887d';
 const SANS='"Instrument Sans XU", Arial, Helvetica, sans-serif',MONO='"IBM Plex Mono", ui-monospace, Menlo, monospace';
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-let W=0,H=0,D=1,P=-1;
+let W=0,H=0,HS=0,D=1,P=-1; // H = hoogte van het canvas (scherm zonder adresbalk), HS = hoogte voor de opstelling (met adresbalk)
 const cl=t=>t<0?0:t>1?1:t;
 const ease=t=>t<.5?2*t*t:1-((2-2*t)**2)/2;
 const lerp=(a,b,t)=>a+(b-a)*t;
@@ -37,13 +37,13 @@ const TEKEN={};[[-10,-6],[-4,-2],[2,-6],[8,-2],[-10,2],[-4,6],[2,2],[8,2]].forEa
 let C=1,TALL=false,CX=0,CY=0;
 function raster(){
   const m=Math.min(48,Math.max(20,W*.03)),b=Math.floor((W-2*m)/7);
-  TALL=H>=7*b+200||(W<600&&H>W);
+  TALL=HS>=7*b+200||(W<600&&HS>W);
   const st=!TALL&&fase&&getComputedStyle(fase),q=st?parseFloat(st.gridTemplateColumns):0,n=st?st.gridTemplateColumns.split(' ').length:0;
-  let pad;if(n===7&&q>0&&q*5<=H){C=q;pad=parseFloat(st.paddingLeft)||0}else{C=TALL?b:Math.floor(Math.min(b,H/5));pad=Math.floor((W-7*C)/2)}
-  CX=pad+3.5*C;CY=TALL?Math.round(H/2):2.5*C;
+  let pad;if(n===7&&q>0&&q*5<=HS){C=q;pad=parseFloat(st.paddingLeft)||0}else{C=TALL?b:Math.floor(Math.min(b,HS/5));pad=Math.floor((W-7*C)/2)}
+  CX=pad+3.5*C;CY=TALL?Math.round(HS/2):2.5*C;
   sectie.style.setProperty('--q',C+'px');sectie.style.setProperty('--pad',pad+'px');
 }
-function size(){D=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=Math.round(W*D);cv.height=Math.round(H*D);raster();P=-1}
+function size(){D=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;HS=Math.min(H,laag.clientHeight||H);cv.width=Math.round(W*D);cv.height=Math.round(H*D);raster();P=-1}
 
 function lines(sp,off,al,u,cx,cy,offy){if(offy===undefined)offy=off;
   al*=layer;if(al<.01)return;ctx.globalAlpha=al;ctx.strokeStyle=GRID;ctx.lineWidth=1;ctx.beginPath();
@@ -152,7 +152,7 @@ function renvooi(seg,cx,cy,u,m,al){
   if(al<.01)return{fields:[],draw(){}};
   let n=0;ST.forEach((z,k)=>{if(seg>=z.at)n=k});
   const A=ST[Math.max(0,n-1)],Z=ST[n],q=n?ease(cl((seg-Z.at)/.16)):1,q2=n>1?cl(q*2-1):q,c=4*u,tall=TALL;
-  const x0=cx-14*u,vrij=(H/2-14*u/m)*m; // vrije ruimte onder de cijfers op een hoog scherm
+  const x0=cx-14*u,vrij=(HS/2-14*u/m)*m; // vrije ruimte onder de cijfers op een hoog scherm
   const h=tall?Math.min(vrij/6.4,40*m):u,fs=tall?Math.min(16*m,h*.52,c*.21):Math.min(16*m,c*.1),pad=tall?8*m:.1*c;
   const kop=S=>S.basis?(tall?1:S.kh||2)*h:0,L=S=>kop(S)+S.st.length*h,tot=S=>tall?S.tot.flatMap(v=>v.split(' / ')):S.tot,oh=S=>tall?1:S.oh||1,th=S=>tall?1:S.th||1,R=S=>tot(S).length?(tot(S).length-2+th(S)+oh(S))*h:0; // smal scherm: bvo en gvo onder elkaar
   const Zt=tot(Z),At=tot(A); // hoogte van stapel en totalen
