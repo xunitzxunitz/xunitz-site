@@ -1,0 +1,19 @@
+/* XUNITZ navigatie (24 dec): vaste streep onderaan die toont waar je bent en wat nog komt, plus een vaste lichte lijn op de bovenrand.
+   De menubalk in de opening blijft staan; de streep komt zodra die balk uit beeld is (js/nav.js). */
+:root{--nb:40px}   /* hoogte van de strook; .ow-laag in css/ontworpen.css houdt deze ruimte vrij */
+.nv{position:fixed;z-index:30;left:0;right:0;bottom:0;height:calc(var(--nb) + env(safe-area-inset-bottom,0px));display:flex;background:#f4f2ec;color:#383532;
+ font:500 10.5px/1.6 var(--mono);letter-spacing:.02em;text-transform:uppercase;transition:background .3s,color .3s,transform .45s ease,visibility 0s}
+.nv.licht{background:#383532;color:#f4f2ec}   /* op het zwarte vlak van ONTWORPEN */
+.nv.weg{transform:translateY(101%);visibility:hidden;transition:transform .45s ease,visibility 0s .45s}
+.nv a{position:relative;flex:1;min-width:0;display:flex;gap:.9em;align-items:center;height:var(--nb);padding:3px 0 0 10px;white-space:nowrap;color:inherit;text-decoration:none}
+.nv a::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:currentColor;opacity:.4}
+.nv a+a::after{content:"";position:absolute;left:0;top:0;width:1px;height:10px;background:currentColor}
+.nv a:focus-visible{outline:2px solid currentColor;outline-offset:-4px}
+.nv i{position:absolute;left:0;top:0;height:4px;width:100%;background:currentColor;transform-origin:0 0;transform:scaleX(0)}
+.nv span{opacity:.6;transition:opacity .3s}
+.nv a.nu span,.nv a[href]:hover span{opacity:1}
+.nv-top{position:fixed;z-index:30;left:0;right:0;top:0;height:1px;background:#383532;opacity:.4;pointer-events:none;transition:background .3s,opacity .4s}
+.nv-top.licht{background:#f4f2ec}
+html.intro:not(.open) .nv-top{opacity:0}   /* bij het laden alleen het zwarte vlak */
+@media (max-width:600px){:root{--nb:48px}.nv a{flex-direction:column;align-items:flex-start;justify-content:center;gap:0;line-height:1.35;padding-left:8px}}
+@media (prefers-reduced-motion:reduce){.nv,.nv.weg,.nv-top{transition:none}}
