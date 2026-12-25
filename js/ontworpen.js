@@ -70,6 +70,8 @@ function draw(p){
   // slot: alles verkleint samen rond het midden, het raster vervaagt, het kader verschijnt
   const zoom=i===4||i===5,PX=i===4?18:0,PY=i===4?10:0,sc=i===4?lerp(1,.5,ease(cl(t/.34))):i===5?lerp(1,.43,ease(cl(t/.8))):1;
   const ez=i===5?ease(cl(t/.8)):0; // laatste stap: opstelling schuift ook naar het midden van het kader
+  // tekstmoment tussen de woning rechtsonder en de acht vormen (25 dec): raster binnen het vierkant van 12u weg en tekst erin (.40–.53), rust (tot .77), tekst weg terwijl raster en vormen terugkomen (.77–.97); rondom en op de rand blijft het raster staan
+  const tIn=i===4?ease(cl((t-.4)/.13)):0,tekst=tIn*(1-ease(cl((t-.77)/.13))),rst=1-tIn*(1-ease(cl((t-.77)/.17)));
   // blokcijfers liggen onder het raster: de rasterlijnen lopen door. Na 50 verkleinen ze mee met het raster en vervagen
   {let g='';if((i===0&&t>.85)||(i===1&&t<=.3))g='10';else if(i===1&&t<=.65)g='20';else if(i===1||(i===2&&t<=.35))g='30';
    else if(i===2||(i===3&&t<=.35))g='40';else if(i===3||(i===4&&t<.3))g='50';
@@ -83,7 +85,9 @@ function draw(p){
     if(i===0)lines(4,OFF[4],ease(cl(t/.8)),u,cx,cy); // het kleinere raster verschijnt terwijl het vierkant krimpt
     if(!zoom&&split)lines(gs,OFF[gs],tSub*(1-tEnd),u,cx,cy);
   };
-  ctx.save();ctx.beginPath();ctx.rect(0,0,W,H);for(const f of F2)ctx.rect(f.x,f.y,f.w,f.h);ctx.clip('evenodd');allLines();ctx.restore();
+  const vx=Math.round(cx-6*u)+1,vy=Math.round(cy-6*u)+1,vw=Math.round(cx+6*u)-vx,vh=Math.round(cy+6*u)-vy; // binnen de randlijnen van het vierkant
+  ctx.save();ctx.beginPath();ctx.rect(0,0,W,H);for(const f of F2)ctx.rect(f.x,f.y,f.w,f.h);if(rst<1)ctx.rect(vx,vy,vw,vh);ctx.clip('evenodd');allLines();ctx.restore();
+  if(rst<1){ctx.save();ctx.beginPath();ctx.rect(vx,vy,vw,vh);ctx.clip();layer=rst;allLines();layer=1;ctx.restore()}
   for(const f of F2)if(f.a<.99){ctx.save();ctx.beginPath();ctx.rect(f.x,f.y,f.w,f.h);ctx.clip();layer=1-f.a;allLines();layer=1;ctx.restore()}
 
   // kader = het grote vierkant uit beeld 1 (12u), in het grote raster van scène 1
@@ -104,9 +108,9 @@ function draw(p){
     // 40 en 50: de staaf blijft in het midden staan, er komt hard één blokje bij
     b.forEach((q,k)=>{if(k<a.length||t>.35)R.push({x:q.x,y:q.y,s:4,o:1})});
   }else if(i===4){
-    // raster en vorm verkleinen samen; de vorm landt op zijn plek als achtste, daarna komen de andere zeven er hard bij
+    // raster en vorm verkleinen samen; de vorm landt op zijn plek als achtste, na het tekstmoment komen de andere zeven er hard bij: eerst de vormen buiten het tekstvlak, daarna die eronder
     a.forEach(q=>R.push({x:PX+sc*(q.x-PX),y:PY+sc*(q.y-PY),s:4*sc,o:1}));
-    [[8,9,10],[0,1,2,3],[4,5,6,7],[11,12,13,14],[15,16,17,18,19],[20,21,22,23,24],[25,26,27,28,29]].forEach((ks,n)=>{if(t>.35+n*.035)ks.forEach(k=>R.push({x:b[k].x,y:b[k].y,s:2,o:1}))});
+    [[11,12,13,14],[0,1,2,3],[15,16,17,18,19],[8,9,10],[4,5,6,7],[25,26,27,28,29],[20,21,22,23,24]].forEach((ks,n)=>{if(t>[.79,.82,.85,.9,.92,.94,.96][n])ks.forEach(k=>R.push({x:b[k].x,y:b[k].y,s:2,o:1}))});
   }else if(i===5){
     a.forEach(q=>R.push({x:q.x*sc,y:(q.y-ez)*sc,s:2*sc,o:1}));
   }
@@ -131,6 +135,7 @@ function draw(p){
   if(sa*acht>.01){ctx.globalAlpha=sa*acht;ctx.strokeStyle=NAAD;ctx.lineWidth=1;ctx.beginPath(); // 1px op hele pixels, zoals lines()
     for(const q of R){const x=Math.round(cx+q.x*u)+.5,y=Math.round(cy+q.y*u)+.5;ctx.rect(x,y,Math.round(cx+(q.x+q.s)*u)+.5-x,Math.round(cy+(q.y+q.s)*u)+.5-y)}ctx.stroke();ctx.globalAlpha=1}
   V.draw();
+  if(tekst>0)meer(cx,cy,u,INK,tekst);
   // ÉÉN UNIT in het midden van het zwarte vierkant; krimpt mee en verdwijnt
   if(i===0){const side=12*lerp(1,1/3,ease(t))*u;woord('ÉÉN UNIT.',cx,cy,side,1-cl((t-.3)/.3))}
   return t>.5?i+2:i+1;
@@ -226,9 +231,11 @@ const IN=.1423,UIT=.835; // intro tot IN, slot vanaf UIT
 function slot(t){
   draw(1);const u=C/4,cx=CX,cy=CY,a=ease(cl((t-.22)/.22));if(a<=0)return;
   ctx.setTransform(D,0,0,D,0,0);ctx.globalAlpha=a;ctx.fillStyle=INK;ctx.fillRect(cx-6*u-1,cy-6*u-1,12*u+2,12*u+2);ctx.globalAlpha=1;
-  const z=['MEER','COMBINATIES','MOGELIJK.'];ctx.save();ctx.font='700 100px '+SANS;const m=Math.max(...z.map(x=>ctx.measureText(x).width));ctx.restore();
-  big(z,cx,cy,12*u*80/m,BG,cl((t-.5)/.15));
+  meer(cx,cy,u,BG,cl((t-.5)/.15));
 }
+// MEER COMBINATIES MOGELIJK. binnen het vierkant van 12u: in het slotkader (licht) en in het tekstmoment voor de acht vormen (donker)
+function meer(cx,cy,u,col,al){const z=['MEER','COMBINATIES','MOGELIJK.'];ctx.save();ctx.font='700 100px '+SANS;const m=Math.max(...z.map(x=>ctx.measureText(x).width));ctx.restore();
+  big(z,cx,cy,12*u*80/m,col,al)}
 // woord in het zwarte vierkant; KUBUS en UNIT krijgen dezelfde lettergrootte (KUBUS vult 80% van de zijde)
 function woord(z,cx,cy,side,al){ctx.save();ctx.font='700 100px '+SANS;const w=ctx.measureText('ÉÉN KUBUS.').width;ctx.restore();big([z],cx,cy+side*.012,side*80/w,BG,al)}
 function intro(t){
