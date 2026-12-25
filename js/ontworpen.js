@@ -4,7 +4,7 @@
 (function(){
 const sectie=document.getElementById('ontworpen');if(!sectie)return;
 const cv=sectie.querySelector('.ow-cv'),ctx=cv.getContext('2d'),track=sectie.querySelector('.ow-track'),laag=sectie.querySelector('.ow-laag'),fase=document.getElementById('g-gebouwd'),geb=document.getElementById('gebouwd');
-const BG='#f4f2ec',INK='#383532',GRID='rgba(56,53,50,.2)',FRAME='#d6cfc5',MID='#8f887d';
+const BG='#f4f2ec',INK='#383532',GRID='rgba(56,53,50,.2)',NAAD='#cecbc7',FRAME='#d6cfc5',MID='#8f887d';
 const SANS='"Instrument Sans XU", Arial, Helvetica, sans-serif',MONO='"IBM Plex Mono", ui-monospace, Menlo, monospace';
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let W=0,H=0,HS=0,D=1,P=-1; // H = hoogte van het canvas (scherm zonder adresbalk), HS = hoogte voor de opstelling (met adresbalk)
@@ -29,7 +29,7 @@ const F=[
 ];
 const LAST=F.length-1;
 // acht vormen: plaats van de technische kern (T) en de koppelunits (K), volgens schets 24 dec
-const TEKEN={};[[-10,-6],[-4,-2],[2,-6],[8,-2],[-10,2],[-4,6],[2,2],[8,2]].forEach(q=>TEKEN[q]='T');
+const TEKEN={};[[-10,-6],[-4,-2],[2,-6],[8,-2],[-10,2],[-4,6],[2,2],[8,6]].forEach(q=>TEKEN[q]='T');
 [[-8,-4],[-2,-6],[6,-6],[-12,2],[-12,6],[-6,2],[-2,2],[4,2],[0,6],[6,6],[10,4]].forEach(q=>TEKEN[q]='K');
 
 // raster: 7 vakken breed. Liggend minstens 5 vakken hoog; past dat met de vakmaat van GEBOUWD, dan vallen de lijnen samen met die van GEBOUWD.
@@ -110,19 +110,26 @@ function draw(p){
   }else if(i===5){
     a.forEach(q=>R.push({x:q.x*sc,y:(q.y-ez)*sc,s:2*sc,o:1}));
   }
-  ctx.fillStyle=INK;for(const q of R){if(q.o<.01)continue;ctx.globalAlpha=q.o;ctx.fillRect(cx+q.x*u-.3,cy+q.y*u-.3,q.s*u+.6,q.s*u+.6)}ctx.globalAlpha=1;
+  // acht = 1 in het beeld met de acht vormen: naden als het raster; het kruis van de gelande vorm van 50 m² gaat van het bovenste naar het onderste blok
+  const acht=i===4?cl((t-.3)/.05):i===5?1:0;
+  // vakvulling; bij de acht vormen op hele pixels, zodat er geen donker randje buiten de rasterlijn valt
+  const vak=q=>{if(acht<1){ctx.fillRect(cx+q.x*u-.3,cy+q.y*u-.3,q.s*u+.6,q.s*u+.6);return}const x=Math.round(cx+q.x*u),y=Math.round(cy+q.y*u);ctx.fillRect(x,y,Math.round(cx+(q.x+q.s)*u)-x,Math.round(cy+(q.y+q.s)*u)-y)};
+  ctx.fillStyle=INK;for(const q of R){if(q.o<.01)continue;ctx.globalAlpha=q.o;vak(q)}ctx.globalAlpha=1;
   // renvooi-tekens: koppelunits lichter, technische kern met kruis; ook bij de acht vormen (beeld 6). Op weg naar het rustbeeld worden ze weer zwart
   {const k=i===5?1-ez:i===0?cl((t-.85)/.12):1;if(k>.01){ctx.globalAlpha=k;
     const soort=(q,n)=>i===0?'T':i===1?(n?'':'T'):i===5?TEKEN[a[n].x+','+a[n].y]:n<5?['','T','','K','K'][n]:TEKEN[q.x+','+q.y];
     const L=i===0?[{x:-2,y:-2,s:4}]:R;
-    ctx.fillStyle=MID;L.forEach((q,n)=>{if(soort(q,n)==='K')ctx.fillRect(cx+q.x*u-.3,cy+q.y*u-.3,q.s*u+.6,q.s*u+.6)});
-    L.forEach((q,n)=>{if(soort(q,n)==='T')kruis(cx+q.x*u,cy+q.y*u,q.s*u,Math.min(1.5,Math.max(.8,q.s*u*.03)))});
+    ctx.fillStyle=MID;L.forEach((q,n)=>{if(soort(q,n)==='K')vak(q)});
+    L.forEach((q,n)=>{if(soort(q,n)==='T'){ctx.globalAlpha=i===4&&n===1?k*(1-acht):k;kruis(cx+q.x*u,cy+q.y*u,q.s*u,Math.min(1.5,Math.max(.8,q.s*u*.03)))}});
+    if(i===4&&acht>0){const q=R[2];ctx.globalAlpha=acht;kruis(cx+q.x*u,cy+q.y*u,q.s*u,Math.min(1.5,Math.max(.8,q.s*u*.03)))}
     ctx.globalAlpha=1;ctx.fillStyle=INK}}
-  // naden: het raster loopt door de blokjes, in papierkleur, alleen binnen de vormen
+  // naden: het raster loopt door de blokjes, in papierkleur, alleen binnen de vormen; bij de acht vormen in de kleur en dikte van het raster (dekkend)
   const sa=i===0?0:i===5?1-ez:1;
-  if(sa>.01){ctx.save();ctx.beginPath();for(const q of R)if(q.o>.5)ctx.rect(cx+q.x*u,cy+q.y*u,q.s*u,q.s*u);ctx.clip();
-    ctx.globalAlpha=sa*.9;ctx.strokeStyle=BG;ctx.lineWidth=1.2;ctx.beginPath();
+  if(sa*(1-acht)>.01){ctx.save();ctx.beginPath();for(const q of R)if(q.o>.5)ctx.rect(cx+q.x*u,cy+q.y*u,q.s*u,q.s*u);ctx.clip();
+    ctx.globalAlpha=sa*(1-acht)*.9;ctx.strokeStyle=BG;ctx.lineWidth=1.2;ctx.beginPath();
     for(const q of R)if(q.o>.5)ctx.rect(cx+q.x*u,cy+q.y*u,q.s*u,q.s*u);ctx.stroke();ctx.restore()}
+  if(sa*acht>.01){ctx.globalAlpha=sa*acht;ctx.strokeStyle=NAAD;ctx.lineWidth=1;ctx.beginPath(); // 1px op hele pixels, zoals lines()
+    for(const q of R){const x=Math.round(cx+q.x*u)+.5,y=Math.round(cy+q.y*u)+.5;ctx.rect(x,y,Math.round(cx+(q.x+q.s)*u)+.5-x,Math.round(cy+(q.y+q.s)*u)+.5-y)}ctx.stroke();ctx.globalAlpha=1}
   V.draw();
   // ÉÉN UNIT in het midden van het zwarte vierkant; krimpt mee en verdwijnt
   if(i===0){const side=12*lerp(1,1/3,ease(t))*u;woord('ÉÉN UNIT.',cx,cy,side,1-cl((t-.3)/.3))}
