@@ -6,7 +6,7 @@
    ========================================================= */
 /* ONTWORPEN volgt in de normale documentstroom; het openingsvlak duwt de laatste GEBOUWD-pagina omhoog. */
 .ontworpen{position:relative;z-index:1;background:var(--paper);overflow-x:clip}
-.ow-track{height:1130vh;position:relative}
+.ow-track{height:1020vh;position:relative}
 /* iPad/iPhone: het vlak is zo hoog als het scherm zónder adresbalk (lvh), zodat er onderin geen leeg vlak ontstaat als de balk verdwijnt.
    De opstelling rekent met de hoogte mét adresbalk (svh, = .ow-laag, min de navigatiestrook --nb), zodat niets verspringt. Op de computer zijn beide gelijk. */
 .ow-stage{position:sticky;top:0;z-index:2;height:100vh;height:100lvh;overflow:hidden}
@@ -22,3 +22,16 @@
 @media (prefers-reduced-motion:reduce){.ow-strip{transition:none}}
 /* Opening (21 dec): zwart vlak, rasterlijnen, vierkant blijft over, en alle teksten: getekend op het canvas (js/ontworpen.js). */
 
+
+/* slot: film in het kader, eindigt op de foto */
+.ow-film{all:unset;box-sizing:border-box;position:absolute;z-index:3;overflow:hidden;background:#f4f2ec;visibility:hidden;cursor:pointer}
+.ow-film.aan{visibility:visible;transition:left .5s ease,top .5s ease,width .5s ease,height .5s ease}
+.ow-film::after{content:"";position:absolute;inset:0;border:2px solid #383532}
+.ow-film:focus-visible{outline:2px solid #8f887d;outline-offset:4px}
+.ow-film video{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ow-film img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .45s ease}
+.ow-film.foto img{opacity:1}
+.ow-film.foto video{opacity:0;transition:opacity .2s ease .4s}
+.ow-film span{position:absolute;left:0;right:0;bottom:14px;text-align:center;font-size:11px;text-transform:uppercase;color:#383532;display:none}
+.ow-film.wacht span{display:block}
+@media (prefers-reduced-motion:reduce){.ow-film,.ow-film *{transition:none!important}}

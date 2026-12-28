@@ -15,7 +15,7 @@ function teken(){var y=Math.max(0,Math.min(S[3],scrollY));if(y===vorig)return;vo
  var n=y>=S[2]-2?2:y>=S[1]-2?1:0;
  vak.forEach(function(a,i){var f=i<3?Math.max(0,Math.min(1,(y-S[i])/(S[i+1]-S[i]))):0;
   a.firstChild.style.transform='scaleX('+f+')';a.classList.toggle('nu',i===n);if(i===n)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')});
- var m=menu.getBoundingClientRect(),t=track.getBoundingClientRect(),zwart=-t.top/Math.max(1,t.height-innerHeight)<.112;   // .112 = het zwarte vlak van de intro lost op (js/ontworpen.js, IN)
+ var m=menu.getBoundingClientRect(),t=track.getBoundingClientRect(),zwart=-t.top/Math.max(1,t.height-innerHeight)<.1254;   // .112 = het zwarte vlak van de intro lost op (js/ontworpen.js, IN)
  nav.classList.toggle('weg',m.bottom>0&&el[1].getBoundingClientRect().top>m.bottom);   // menubalk nog in beeld
  nav.classList.toggle('licht',t.top<=innerHeight-20&&zwart);lijn.classList.toggle('licht',t.top<=1&&zwart)}
 nav.addEventListener('click',function(e){var a=e.target.closest('a');if(!a)return;e.preventDefault();var i=vak.indexOf(a);if(i>2)return;meet();

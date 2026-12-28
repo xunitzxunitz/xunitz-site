@@ -8,8 +8,8 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&display=swap">
 <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("intro")</script>
 <link rel="stylesheet" href="css/style.css?v=20261224-1">
-<link rel="stylesheet" href="css/gebouwd.css?v=111">
-<link rel="stylesheet" href="css/ontworpen.css?v=11">
+<link rel="stylesheet" href="css/gebouwd.css?v=112">
+<link rel="stylesheet" href="css/ontworpen.css?v=12">
 <link rel="stylesheet" href="css/nav.css?v=1">
 <style>.o-strip.o-maat{grid-row:1;align-self:start}.o-strip.o-bew{align-self:start;opacity:clamp(0,calc(var(--rw,0) * 2 - 1),1)}</style>  <!-- menu-v18: venstermaat in de hoekcel rechtsboven, als 001 / Referentiewoning -->
 </head>
@@ -17,7 +17,7 @@
 <main>
 
 <!-- versielabel linksboven (werkfase): publicatienummer, +1 bij elke push naar main (sinds 19 dec). Weghalen bij oplevering. -->
-<p class="g-versie mono" aria-hidden="true">Versie 132</p>
+<p class="g-versie mono" aria-hidden="true">Versie 133</p>
 
 <!-- 01 — BEWOOND (voorheen OPENING): vlakverdeling op het vierkante raster (7 vakken breed, 4 op de iPhone).
      Klassen blijven .opening / o-; alleen id en naam zijn BEWOOND (proef menu-v02, 19 dec). -->
@@ -80,27 +80,23 @@
 <section class="gebouwd" id="gebouwd" aria-label="Gebouwd">
   <!-- GEBOUWD → BEKLEED → AFGEWERKT: één doorlopende animatie in één raster (17 scrollstappen = 17 onderdelen).
        Stap 01–08 GEBOUWD (010–080); stap 09–12 BEKLEED (090–120); stap 13–16 AFGEWERKT (055, 130, 145, 150); stap 17 GEÏNTEGREERD (technische kern). -->
-  <div class="g-track" id="g-track" style="--stappen:17">
+  <div class="g-track" id="g-track" style="--stappen:16">
   <div class="g-fase g-plak" id="g-gebouwd">
     <!-- teksten per fase: data-fase="0" GEBOUWD, "1" BEKLEED, "2" AFGEWERKT; de actieve heeft class "on" -->
     <div class="g-kop g-open"><div class="g-wissel">
       <div class="g-kopblok on" data-fase="0"><h2>Gebouwd.</h2><p class="g-ot">Constructieve uniformiteit.</p><p>Dezelfde dragende geïsoleerde panelen voor vloer, wand en dak.</p></div>
       <div class="g-kopblok" data-fase="1"><h2>Bekleed.</h2><p class="g-ot">Eenheid in verscheidenheid.</p><p>Zorgvuldig gekozen aanbod van gevelmaterialen in vaste maatvoering.</p></div>
       <div class="g-kopblok" data-fase="2"><h2>Afgewerkt.</h2><p class="g-ot">Architectuur en afwatering in één detail.</p><p>Het kader accentueert de kubusvorm en integreert de hemelwaterafvoer.</p></div>
-      <div class="g-kopblok" data-fase="3"><h2>Gerealiseerd.</h2><p class="g-ot" aria-hidden="true" style="visibility:hidden">Het resultaat.</p><p aria-hidden="true" style="visibility:hidden">De woning vormt het vertrekpunt voor de verdere ontwikkeling.</p></div>
     </div></div>
     <p class="g-links mono">Modulair woonsysteem</p>
     <div class="g-strip mono on" data-fase="0"><span>002 / Gebouwd</span></div>
     <div class="g-strip mono" data-fase="1"><span>002 / Gebouwd</span></div>
     <div class="g-strip mono" data-fase="2"><span>002 / Gebouwd</span></div>
-    <div class="g-strip mono" data-fase="3"><span>002 / Gebouwd</span></div>
     <figure class="g-model" aria-label="Opbouw van één module in SIP-panelen">
       <div class="g-box" id="g-box"></div>
     </figure>
     <!-- in het modelvak: kolom 4, rij 2, rechts, verticaal, 6 px van de rand -->
     <p class="g-visu mono mute">Visualisatie</p>
-    <!-- GEREALISEERD (stap 17): foto over het hele raster, 7 × 5 (k1–7, r1–5); kop, teksten en menu liggen erover (menu-v15) -->
-    <figure class="g-kern" id="g-kern" style="grid-column:1 / 8;grid-row:1 / 6" aria-label="Technische kern: sanitair, keuken en installaties in één strook"><img src="img/gebouwd/exterieur-schuin-2.jpg?v=106" alt="Gerealiseerde woning: buitenaanzicht met zwarte en houten gevel, bruine kozijnen en een grote raampartij"></figure>
     <!-- foto referentiewoning: komt na de rendering van de kern (extra scrollstap 18, zonder onderdeel) van rechts in k6, r3–4 (v105) -->
     <!-- label bij de foto, verticaal rechts naast de foto (k7, r2), in plaats van "Visualisatie" in het kernvak; komt met de foto -->
         <!-- HWA-label: verschijnt alleen bij het kader (stap 16), ter plekke in k5, r2, schuin boven het detail -->
@@ -144,7 +140,7 @@
 <!-- 03 — ONTWORPEN (24 dec): één basis → één kubus → één unit → de unit groeit van 10 tot 50 m² met renvooi → acht woningvormen → meer combinaties mogelijk.
      Canvas-animatie op scroll (js/ontworpen.js, css/ontworpen.css); overgenomen uit proef XUNITZ-ONTWORPEN-V4. -->
 <section class="ontworpen" id="ontworpen" aria-label="Ontworpen">
-  <div class="ow-track"><div class="ow-stage"><canvas class="ow-cv" role="img" aria-label="Eén basis, één kubus, één unit. Eén unit meet 3160 bij 3160 mm, 10 m² bvo. Basismodel A heeft 2 units, 20 m² bvo. Basismodel B heeft 3 units, 30 m² bvo. Met één koppelunit wordt dat 40 m² bvo, met twee koppelunits 50 m² bvo. Daarna staan acht woningvormen naast elkaar: meer combinaties mogelijk."></canvas>
+  <div class="ow-track"><div class="ow-stage"><canvas class="ow-cv" role="img" aria-label="Eén basis, één kubus, één unit. Eén unit meet 3160 bij 3160 mm, 10 m² bvo. Basismodel A heeft 2 units, 20 m² bvo. Basismodel B heeft 3 units, 30 m² bvo. Met één koppelunit wordt dat 40 m² bvo, met twee koppelunits 50 m² bvo. Daarna staan acht woningvormen naast elkaar: meer combinaties mogelijk. Tot slot een film van twintig vormen naar de gebouwde referentiewoning."></canvas>
     <div class="ow-laag">
       <div class="ow-strip mono"><span>003 / Ontworpen</span></div></div>
   </div></div>
@@ -362,8 +358,8 @@ v.addEventListener('click',function(){if(!kl.doel)return;var t=scrollY-kl.top,d=
   addEventListener('scroll',stap,{passive:true});addEventListener('resize',stap);stap();
 })();
 </script>
-<script src="js/gebouwd.js?v=117" defer></script>
-<script src="js/ontworpen.js?v=14" defer></script>
-<script src="js/nav.js?v=1" defer></script>
+<script src="js/gebouwd.js?v=118" defer></script>
+<script src="js/ontworpen.js?v=15" defer></script>
+<script src="js/nav.js?v=2" defer></script>
 </body>
 </html>

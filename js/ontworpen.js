@@ -1,6 +1,6 @@
 /* XUNITZ sectie 3 — ONTWORPEN (24 dec): ÉÉN BASIS. → ÉÉN KUBUS. (zwart vlak met rasterlijnen) → ÉÉN UNIT. (witte achtergrond) → de unit groeit van 10 tot 50 m² met blokcijfers, maatlijnen en renvooi
-   → acht vormen (technische kern met kruis, koppelunits lichter) → rustbeeld in het kader → zwart kader met MEER COMBINATIES MOGELIJK.
-   In dat kader komt later de SketchUp-animatie. Bron: proef XUNITZ-ONTWORPEN-V4. */
+   → acht vormen (technische kern met kruis, koppelunits lichter) → rustbeeld in het kader → film in het kader → foto van de gebouwde woning.
+   In dat kader speelt de SketchUp-animatie zichzelf af (img/ontworpen/blokjes.mp4) en eindigt op img/ontworpen/slotfoto.jpg. Bron: proef XUNITZ-ONTWORPEN-V4. */
 (function(){
 const sectie=document.getElementById('ontworpen');if(!sectie)return;
 const cv=sectie.querySelector('.ow-cv'),ctx=cv.getContext('2d'),track=sectie.querySelector('.ow-track'),laag=sectie.querySelector('.ow-laag'),fase=document.getElementById('g-gebouwd'),geb=document.getElementById('gebouwd');
@@ -226,12 +226,27 @@ function big(lines,x,y,size,col,al){if(al<.01)return;ctx.save();ctx.globalAlpha=
 function counter(str,x,y,size,al){if(al<.01||!str)return;ctx.save();ctx.globalAlpha=al;ctx.fillStyle=INK;ctx.font='500 '+size+'px '+MONO;
   ctx.textAlign='left';ctx.textBaseline='top';if(ctx.letterSpacing!==undefined)ctx.letterSpacing=(size*.06)+'px';ctx.fillText(str,x,y);ctx.restore()}
 // intro: volledig zwart vlak, rasterlijnen langs het vierkant verschijnen, daarna verdwijnt alles rond het vierkant
-const IN=.1423,UIT=.835; // intro tot IN, slot vanaf UIT
-// slot: het kader loopt vol zwart en toont MEER COMBINATIES MOGELIJK.; het blijft staan, de SketchUp-animatie gaat in dit kader verder
+const IN=.1593,UIT=.9348; // intro tot IN, slot vanaf UIT
+// slot (28 dec): het rustbeeld met de acht vormen; staat dat stil in beeld, dan speelt de film (img/ontworpen/blokjes.mp4) zichzelf af in het kader
+// en eindigt op de foto. Terugscrollen zet alles terug. Klik of spatie op het kader: pauze / verder / opnieuw.
+const START=.35,stage=sectie.querySelector('.ow-stage');let aan=false;
+const film=document.createElement('button');film.type='button';film.className='ow-film';film.setAttribute('aria-label','Animatie van de combinaties naar de gebouwde woning. Klik om te pauzeren of opnieuw af te spelen.');
+film.innerHTML='<video muted playsinline preload="none" src="img/ontworpen/blokjes.mp4"></video><img alt="De gebouwde referentiewoning" src="img/ontworpen/slotfoto.jpg" loading="lazy"><span class="mono">Tik om af te spelen</span>';
+stage.appendChild(film);const vid=film.querySelector('video');vid.muted=true;
+new IntersectionObserver((e,o)=>{if(e.some(x=>x.isIntersecting)){vid.preload='auto';vid.load();o.disconnect()}},{rootMargin:'100% 0px'}).observe(sectie);
+function maat(){const h=(aan&&TALL?14:6)*C/4;film.style.left=CX-h-1+'px';film.style.top=CY-h-1+'px';film.style.width=film.style.height=2*h+2+'px'}
+function speel(){film.classList.remove('foto','wacht');const r=vid.play();if(r)r.catch(()=>{if(aan)film.classList.add('aan','wacht')})}
+function start(){if(aan)return;aan=true;if(RM){film.classList.add('aan','foto');maat();P=-1;return}vid.currentTime=0;speel()}
+function stop(){if(!aan)return;aan=false;vid.pause();film.classList.remove('aan','foto','wacht');maat()}
+vid.addEventListener('playing',()=>{if(!aan){vid.pause();return}film.classList.add('aan');maat();P=-1;frame()});
+// lukt direct laden niet (Safari op een server zonder deel-verzoeken), haal het bestand dan in één keer op
+vid.addEventListener('error',()=>{if(vid.dataset.heel)return;vid.dataset.heel=1;fetch('img/ontworpen/blokjes.mp4').then(r=>r.blob()).then(b=>{vid.src=URL.createObjectURL(b);vid.load();if(aan)speel()}).catch(()=>{})});
+vid.addEventListener('ended',()=>{if(aan)film.classList.add('foto')});
+film.addEventListener('click',()=>{if(!aan||RM)return;if(vid.ended){vid.currentTime=0;speel()}else if(vid.paused)speel();else vid.pause()});
 function slot(t){
-  draw(1);const u=C/4,cx=CX,cy=CY,a=ease(cl((t-.22)/.22));if(a<=0)return;
-  ctx.setTransform(D,0,0,D,0,0);ctx.globalAlpha=a;ctx.fillStyle=INK;ctx.fillRect(cx-6*u-1,cy-6*u-1,12*u+2,12*u+2);ctx.globalAlpha=1;
-  meer(cx,cy,u,BG,cl((t-.5)/.15));
+  if(t>=START)start();
+  if(!film.classList.contains('aan')){draw(1);return}
+  ctx.setTransform(D,0,0,D,0,0);ctx.globalAlpha=1;ctx.fillStyle=BG;ctx.fillRect(0,0,W,H);lines(12,6,1,C/4,CX,CY);
 }
 // MEER COMBINATIES MOGELIJK. binnen het vierkant van 12u: in het slotkader (licht) en in het tekstmoment voor de acht vormen (donker)
 function meer(cx,cy,u,col,al){const z=['MEER','COMBINATIES','MOGELIJK.'];ctx.save();ctx.font='700 100px '+SANS;const m=Math.max(...z.map(x=>ctx.measureText(x).width));ctx.restore();
@@ -256,10 +271,10 @@ function intro(t){
 // label 003 verschijnt pas als het raster van 7 vakken er staat (scène 1, t = .8)
 const strip=sectie.querySelector('.ow-strip'),LABEL=IN+.84/LAST*(UIT-IN);
 function prog(){const r=track.getBoundingClientRect();let p=cl(-r.top/Math.max(1,r.height-cv.clientHeight));if(RM)p=p<IN?0:p>UIT?1:IN+Math.round((p-IN)/(UIT-IN)*LAST)/LAST*(UIT-IN);return p}
-function frame(){const p=prog();if(p!==P){P=p;if(strip)strip.classList.toggle('on',p>=LABEL);if(p<IN)intro(p/IN);else if(p>UIT)slot((p-UIT)/(1-UIT));else draw((p-IN)/(UIT-IN))}}
-const ro=new ResizeObserver(()=>{size();frame()});ro.observe(cv);if(geb)ro.observe(geb);
+function frame(){const p=prog();if(p!==P){P=p;if(strip)strip.classList.toggle('on',p>=LABEL);if(p<IN)intro(p/IN);else if(p>UIT)slot((p-UIT)/(1-UIT));else draw((p-IN)/(UIT-IN));if(p<=UIT)stop()}}
+const ro=new ResizeObserver(()=>{size();maat();frame()});ro.observe(cv);if(geb)ro.observe(geb);
 // direct tekenen bij scrollen (scroll-events lopen al gelijk met het scherm); alleen als de voortgang verandert
 addEventListener('scroll',frame,{passive:true});
-addEventListener('resize',()=>{size();frame()}); // na gebouwd.js, dat bij resize de hoogte van GEBOUWD zet
+addEventListener('resize',()=>{size();maat();frame()}); // na gebouwd.js, dat bij resize de hoogte van GEBOUWD zet
 if(document.fonts)Promise.all([document.fonts.load('700 100px "Instrument Sans XU"'),document.fonts.load('500 16px "IBM Plex Mono"')]).then(()=>{P=-1;frame()},()=>{});
 })();

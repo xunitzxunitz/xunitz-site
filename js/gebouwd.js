@@ -45,7 +45,7 @@
     {l:[['150-achter',1]],          dx:0,  dy:0,   n:'Kader',          f:2},   // achterste delen van het kader, onder alles
     {l:[['150',26]],                dx:-15,dy:20,  n:'Kader',          f:2},   // v13: kader hoort nog bij AFGEWERKT
   ];
-  var SCHADUW=7.85,LIJNEN=15,KADER=15,KERN=16;   // KERN: na KADER (stap 16), vak groeit naar 5 × 3 met de gerealiseerde woning   // grondschaduw zodra het dak (080) ligt; schetslijnen met het kader (150)
+  var SCHADUW=7.85,LIJNEN=15,KADER=15;   // grondschaduw zodra het dak (080) ligt; schetslijnen met het kader (150)
   // teksten die per fase wisselen (kop, fasemarkering, margetekst)
   var fasen=[].slice.call(document.querySelectorAll('[data-fase]')),fase=-1;
   // kaders die van inhoud wisselen vanaf een stap (data-wissel = stap waarop de nieuwe laag verschijnt)
@@ -98,10 +98,9 @@
   var groei=[].slice.call(document.querySelectorAll('[data-groei]'));
   // regels die pas bij een latere stap verschijnen (bv. Rc wanden bij de gevelbekleding)
   var regels=[].slice.call(document.querySelectorAll('[data-toon]'));
-  var kern=document.getElementById('g-kern'),kernImg=kern&&kern.querySelector('img');
   var nr=document.getElementById('g-nr'),naam=document.getElementById('g-naam'),last=-2;
   // stappenvak: fase, stap en een schuifje met 16 maatstreepjes; slepen, klikken of pijltjes scrollen naar die stap
-  var faseNm=document.getElementById('g-fase'),FN=['Gebouwd','Bekleed','Afgewerkt','Gerealiseerd'];
+  var faseNm=document.getElementById('g-fase'),FN=['Gebouwd','Bekleed','Afgewerkt'];
   var schuif=document.getElementById('g-schuif'),schVol=schuif&&schuif.querySelector('.g-sch-vol'),schKnop=schuif&&schuif.querySelector('.g-sch-knop'),maat=[];
   if(schuif){var mt=schuif.querySelector('.g-sch-maat');
     for(var b=0;b<P.length;b++){var m=document.createElement('i');m.style.left=(b/(P.length-1)*100)+'%';if(b===0||b%4===3)m.className='l';mt.appendChild(m);maat.push(m)}}
@@ -196,29 +195,16 @@
     if(mat){var tk=ease(Math.min(1,Math.max(0,pr-KADER))),mv=mat.querySelectorAll('.g-mat-v');
       for(var j=0;j<mv.length;j++)mv[j].style.opacity=1-tk;}
     // HWA-detail: verschijnt alleen bij het kader en groeit in k6–7, r3–4 vanuit één vak (linksboven) naar 2×2
-    var tKern=ease(Math.min(1,Math.max(0,pr-KERN))),nKern=1-tKern;   // bij de kern verdwijnen HWA-label, -detail en markering
-    mark.style.opacity=markLijn.style.opacity=ease(Math.min(1,Math.max(0,pr-KADER)))*nKern;
+    mark.style.opacity=markLijn.style.opacity=ease(Math.min(1,Math.max(0,pr-KADER)));
     var hl=document.getElementById('g-hwa-label');
     if(hl){var tl=ease(Math.min(1,Math.max(0,pr-KADER)));hl.style.opacity=tl;hl.style.visibility=tl>0?'':'hidden';hl.style.transform='';}   // HWA blijft op zijn plek; het kernvak schuift er overheen
     var hg=document.getElementById('g-hoek2');
     if(hg){var th=ease(Math.min(1,Math.max(0,pr-KADER)));
-      hg.style.opacity=th*nKern;hg.style.visibility=th*nKern>0?'':'hidden';
+      hg.style.opacity=th;hg.style.visibility=th>0?'':'hidden';
       hg.style.transform=th<1?'scale('+(0.5+0.5*th).toFixed(4)+')':'';}
-    // GEÏNTEGREERD: het vak verschijnt op de plek van het modelvak (3 × 3) en groeit naar rechts tot 4 × 3; daarna komt de kern erin
-    if(kern){
-      var tg=ease(Math.min(1,Math.max(0,(pr-KERN)/0.7))),ti=ease(Math.min(1,Math.max(0,(pr-KERN-0.75)/0.25)));
-      kern.style.visibility=pr>KERN+0.001?'visible':'hidden';
-      kern.style.opacity=Math.min(1,Math.max(0,(pr-KERN)/0.15));
-      kern.style.width=((3+4*tg)*qpx+1).toFixed(2)+'px';kern.style.height=((3+2*tg)*qpx+1).toFixed(2)+'px';   // v15: van 3 × 3 (k2–4, r2–4) naar 7 × 5 (k1–7, r1–5)
-      kern.style.marginLeft=((1-tg)*qpx).toFixed(2)+'px';kern.style.marginTop=((1-tg)*qpx).toFixed(2)+'px';
-      sectie.classList.toggle('g-vol',pr>=KERN+0.7);   // kopvak doorzichtig zodra de foto het raster vult
-      if(kernImg)kernImg.style.opacity=ti;
-      var onderdeel=document.querySelector(".g-onderdeel");if(onderdeel)onderdeel.style.opacity=1-Math.min(1,Math.max(0,(pr-KERN)/0.15));   // navigatiebox verdwijnt zodra het vak groeit
-    }
     // naam van het onderdeel dat er het laatst bij kwam
     var cur=Math.max(0,Math.min(N-1,Math.ceil(pr)-1));   // v102: het navigatievak toont altijd tekst, ook vóór de eerste stap (stap 01)
     var f=cur>=0&&P[cur].f?P[cur].f:0;
-    if(pr>=KERN+0.7)f=3;   // v13: GEREALISEERD pas als het vak volgroeid is (6 × 4), vlak voor de foto
     if(f!==fase){fase=f;fasen.forEach(function(el){el.classList.toggle('on',+el.getAttribute('data-fase')===f)})}
     if(cur!==last){last=cur;
       nr.innerHTML=cur<0?'':'<b>'+String(cur+1).padStart(2,'0')+'</b> / '+String(N).padStart(2,'0');   // actieve stap zwart, totaal grijs
