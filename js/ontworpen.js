@@ -251,7 +251,8 @@ function zet(q){pos=q;const w=film.clientWidth;
     const zien=Math.abs(d)<1;z.style.visibility=zien?'visible':'hidden';if(!zien)return;
     // kubus: de as staat vast, dus de hoek die naar voren draait komt boven en onder buiten het kader
     const terug=w/2;
-    z.style.transform='translateZ('+(-terug)+'px) rotateY('+(-90*d)+'deg) translateZ('+w/2+'px)';
+    // perspectief per zijde: Safari negeert 'perspective' op een <button> (het kader)
+    z.style.transform='perspective(calc(var(--q) * 9.5)) translateZ('+(-terug)+'px) rotateY('+(-90*d)+'deg) translateZ('+w/2+'px)';
     z.style.setProperty('--schaduw',.42*Math.sin(Math.PI/2*Math.min(1,Math.abs(d)))**1.5)});merk()}
 const WIND=['Noord','Oost','Zuid','West'];let mk=-1;
 function merk(){const k=mod(Math.round(pos),4);if(k===mk)return;mk=k;[...wijs.children].forEach((b,j)=>{b.textContent=WIND[mod(k+j,4)];b.setAttribute('aria-label',b.textContent+(j?', draai verder':', draai terug'))})}
