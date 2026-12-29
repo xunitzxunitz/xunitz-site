@@ -29,9 +29,36 @@
 .ow-film::after{content:"";position:absolute;inset:0;border:2px solid #383532}
 .ow-film:focus-visible{outline:2px solid #8f887d;outline-offset:4px}
 .ow-film video{position:absolute;inset:0;width:100%;height:100%;display:block}
-.ow-film img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .45s ease}
-.ow-film.foto img{opacity:1}
-.ow-film.foto video{opacity:0;transition:opacity .2s ease .4s}
+/* de vier zijden van de woning; stand en schaduw per zijde zet js/ontworpen.js */
+.ow-baan{position:absolute;inset:0;opacity:0;transition:opacity 0s;transform-style:preserve-3d}
+.ow-z{position:absolute;inset:0;overflow:hidden;background:#f4f2ec;backface-visibility:hidden;will-change:transform}
+.ow-z::after{content:"";position:absolute;inset:0;border:2px solid #383532;background:rgba(56,53,50,var(--schaduw,0))}
+.ow-z img{width:100%;height:100%;display:block;object-fit:cover;transform-origin:0 0}
+.ow-film{perspective:calc(var(--q) * 9.5)}
+.ow-film.foto{overflow:visible;background:none}
+.ow-film.foto::after{opacity:0}
+.ow-film.foto .ow-baan{opacity:1}
+/* noord op de hoogte van de andere drie; de film eindigt op deze stand */
+.ow-z0 img{transform:translateX(-4.2%) scale(1.053)}
+.ow-film.foto video{opacity:0}
+.ow-wijs{position:absolute;z-index:3;pointer-events:none;visibility:hidden}
+.ow-wijs.aan{visibility:visible}
+/* het woord staat naast de module waar het bij hoort en verspringt halverwege de draai */
+.ow-wijs button{all:unset;box-sizing:border-box;position:absolute;top:50%;transform:translateY(-50%);min-width:44px;min-height:44px;padding:0 8px;display:grid;place-items:center;pointer-events:auto;font:inherit;font-weight:700;letter-spacing:inherit;text-transform:inherit;color:#383532;cursor:pointer}
+.ow-wijs button:first-child{right:calc(100% + var(--q) * .5)}
+.ow-wijs button:last-child{left:calc(100% + var(--q) * .5)}
+.ow-wijs.smal button{writing-mode:vertical-rl;padding:8px 0}
+.ow-wijs.smal button:first-child{right:100%}
+.ow-wijs.smal button:last-child{left:100%}
+.ow-wijs button:focus-visible{outline:2px solid #8f887d;outline-offset:-4px}
+/* toetsen: alleen de tekens, in inkt; het klikvlak is 44 px */
+.ow-toets{position:absolute;z-index:3;transform:translateX(-50%);display:flex;gap:14px;padding-top:calc(var(--q) * .2);visibility:hidden}
+.ow-toets.aan{visibility:visible}
+.ow-toets button{all:unset;box-sizing:border-box;width:44px;height:44px;display:grid;place-items:center;cursor:pointer;color:#383532}
+.ow-toets button:active{color:#8f887d}
+.ow-toets svg{width:28px;height:28px;display:block;fill:currentColor}
+.ow-toets .l{fill:none;stroke:currentColor;stroke-width:.75}
+.ow-toets button:focus-visible{outline:2px solid #8f887d;outline-offset:4px}
 .ow-film span{position:absolute;left:0;right:0;bottom:14px;text-align:center;font-size:11px;text-transform:uppercase;color:#383532;display:none}
 .ow-film.wacht span{display:block}
-@media (prefers-reduced-motion:reduce){.ow-film,.ow-film *{transition:none!important}}
+@media (prefers-reduced-motion:reduce){.ow-film,.ow-film *,.ow-wijs{transition:none!important}}

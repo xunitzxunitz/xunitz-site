@@ -1,6 +1,6 @@
 /* XUNITZ sectie 3 — ONTWORPEN (24 dec): ÉÉN BASIS. → ÉÉN KUBUS. (zwart vlak met rasterlijnen) → ÉÉN UNIT. (witte achtergrond) → de unit groeit van 10 tot 50 m² met blokcijfers, maatlijnen en renvooi
    → acht vormen (technische kern met kruis, koppelunits lichter) → rustbeeld in het kader → film in het kader → foto van de gebouwde woning.
-   In dat kader speelt de SketchUp-animatie zichzelf af (img/ontworpen/blokjes.mp4) en eindigt op img/ontworpen/slotfoto.jpg. Bron: proef XUNITZ-ONTWORPEN-V4. */
+   In dat kader speelt de SketchUp-animatie zichzelf af (img/ontworpen/blokjes.mp4) en gaat over in vier foto's (img/ontworpen/slot-*.webp) op een draaiende kubus. Bron: proef XUNITZ-ONTWORPEN-V4. */
 (function(){
 const sectie=document.getElementById('ontworpen');if(!sectie)return;
 const cv=sectie.querySelector('.ow-cv'),ctx=cv.getContext('2d'),track=sectie.querySelector('.ow-track'),laag=sectie.querySelector('.ow-laag'),fase=document.getElementById('g-gebouwd'),geb=document.getElementById('gebouwd');
@@ -231,18 +231,55 @@ const IN=.1593,UIT=.9348; // intro tot IN, slot vanaf UIT
 // en eindigt op de foto. Terugscrollen zet alles terug. Klik of spatie op het kader: pauze / verder / opnieuw.
 const START=.35,stage=sectie.querySelector('.ow-stage');let aan=false;
 const film=document.createElement('button');film.type='button';film.className='ow-film';film.setAttribute('aria-label','Animatie van de combinaties naar de gebouwde woning. Klik om te pauzeren of opnieuw af te spelen.');
-film.innerHTML='<video muted playsinline preload="none" src="img/ontworpen/blokjes.mp4"></video><img alt="De gebouwde referentiewoning" src="img/ontworpen/slotfoto.jpg" loading="lazy"><span class="mono">Tik om af te spelen</span>';
-stage.appendChild(film);const vid=film.querySelector('video');vid.muted=true;
-new IntersectionObserver((e,o)=>{if(e.some(x=>x.isIntersecting)){vid.preload='auto';vid.load();o.disconnect()}},{rootMargin:'100% 0px'}).observe(sectie);
-function maat(){const h=(aan&&TALL?14:6)*C/4;film.style.left=CX-h-1+'px';film.style.top=CY-h-1+'px';film.style.width=film.style.height=2*h+2+'px'}
-function speel(){film.classList.remove('foto','wacht');const r=vid.play();if(r)r.catch(()=>{if(aan)film.classList.add('aan','wacht')})}
-function start(){if(aan)return;aan=true;if(RM){film.classList.add('aan','foto');maat();P=-1;return}vid.currentTime=0;speel()}
-function stop(){if(!aan)return;aan=false;vid.pause();film.classList.remove('aan','foto','wacht');maat()}
-vid.addEventListener('playing',()=>{if(!aan){vid.pause();return}film.classList.add('aan');maat();P=-1;frame()});
+film.innerHTML='<video muted playsinline preload="none" src="img/ontworpen/blokjes.mp4?v=2"></video><div class="ow-baan">'+['noord','west','zuid','oost'].map((f,k)=>'<div class="ow-z ow-z'+k+'"><img alt="Gebouwde referentiewoning, '+['zwarte en houten','houten en paars-groene','paars-groene en aluminium','aluminium en zwarte'][k]+' module" loading="lazy" src="img/ontworpen/slot-'+f+'.webp"></div>').join('')+'</div><span class="mono">Tik om af te spelen</span>';
+stage.appendChild(film);
+// 29 dec: na de film draait de woning om haar as. De vier foto's zijn de vier zijden van een kubus (noord, west, zuid, oost);
+// op elke hoek komt dezelfde module samen: hout | hout, paars | paars, grijs | grijs, zwart | zwart.
+// film (29 dec): staat 1,6 s stil op de blokjes en 1,6 s op de zwarte woning; daarna één doorlopende beweging (omhoog op de plint, materialen, noordfoto).
+// De foto zit niet in de film: mee() laat de noordzijde van de kubus zelf opkomen, gelijk met de camerabeweging in de film. VANAF = begin van die beweging in de film, daarna in seconden.
+let pos=0,doel=0,klok=0,raf=0;const RUST=1900,DRAAI=1400,OPKOMST=0,VANAF=9.9333,BEWEEG=6.4,FOTO=[2.9,5.6],baan=film.querySelector('.ow-baan'),zijden=[...baan.children];
+const wijs=document.createElement('div');wijs.className='ow-wijs mono';wijs.setAttribute('role','group');wijs.setAttribute('aria-label','Zijde van de woning');
+// elk woord hoort bij een module: zwart = noord, hout = oost, paars/groen = zuid, aluminium = west. Op elke foto staan er twee: links en rechts van het kader.
+wijs.innerHTML='<button type="button" data-d="-1"></button><button type="button" data-d="1"></button>';stage.appendChild(wijs);
+// drie toetsen onder het kader: terug, stop/start, verder. De kubus blijft draaien tot stop, een pijl, een woord of de foto wordt aangeklikt.
+const toets=document.createElement('div');toets.className='ow-toets';toets.setAttribute('role','group');toets.setAttribute('aria-label','Woning draaien');
+toets.innerHTML='<button type="button" data-d="-1" aria-label="Terug"><svg viewBox="0 0 20 20"><path class="l" d="M16 10H4.5M9 5.5 4.5 10 9 14.5"/></svg></button><button type="button" class="ow-stop"><svg viewBox="0 0 20 20"><path d="M6 6h8v8H6z"/></svg></button><button type="button" data-d="1" aria-label="Verder"><svg viewBox="0 0 20 20"><path class="l" d="M4 10h11.5M11 5.5l4.5 4.5-4.5 4.5"/></svg></button>';stage.appendChild(toets);
+let auto=false;
+const mod=(a,n)=>((a%n)+n)%n,zacht=t=>t<.5?4*t*t*t:1-((2-2*t)**3)/2;
+function zet(q){pos=q;const w=film.clientWidth;
+  zijden.forEach((z,k)=>{let d=mod(q-k,4);if(d>2)d-=4; // afstand tot deze zijde, in kwartslagen
+    const zien=Math.abs(d)<1;z.style.visibility=zien?'visible':'hidden';if(!zien)return;
+    // kubus: de as staat vast, dus de hoek die naar voren draait komt boven en onder buiten het kader
+    const terug=w/2;
+    z.style.transform='translateZ('+(-terug)+'px) rotateY('+(-90*d)+'deg) translateZ('+w/2+'px)';
+    z.style.setProperty('--schaduw',.42*Math.sin(Math.PI/2*Math.min(1,Math.abs(d)))**1.5)});merk()}
+const WIND=['Noord','Oost','Zuid','West'];let mk=-1;
+function merk(){const k=mod(Math.round(pos),4);if(k===mk)return;mk=k;[...wijs.children].forEach((b,j)=>{b.textContent=WIND[mod(k+j,4)];b.setAttribute('aria-label',b.textContent+(j?', draai verder':', draai terug'))})}
+function draai(naar,klaar){cancelAnimationFrame(raf);doel=naar;if(RM){zet(naar);if(klaar)klaar();return}
+  const van=pos,t0=performance.now(),duur=DRAAI*Math.sqrt(Math.max(1,Math.abs(naar-van)));
+  const stap=n=>{const t=cl((n-t0)/duur);zet(lerp(van,naar,zacht(t)));if(t<1)raf=requestAnimationFrame(stap);else{zet(mod(naar,4));doel=pos;if(klaar)klaar()}};raf=requestAnimationFrame(stap)}
+function ronde(w){clearTimeout(klok);klok=setTimeout(()=>{if(aan&&auto)draai(Math.round(pos)+1,()=>{if(auto)ronde(RUST)})},w)}
+function loop(v,w){auto=v;clearTimeout(klok);const b=toets.children[1];b.querySelector('path').setAttribute('d',v?'M6 6h8v8H6z':'M7 5v10l7.5-5z');b.setAttribute('aria-label',v?'Stop':'Start');if(v)ronde(w)}
+function stapje(d){loop(false);film.classList.add('zet');draai(Math.round(doel)+d)}
+const noord=zijden[0].firstElementChild,glad=(t,a,b)=>{const x=cl((t-a)/(b-a));return x*x*(3-2*x)};let mr=0;
+function mee(){cancelAnimationFrame(mr);if(!aan||film.classList.contains('foto'))return;const t=vid.currentTime-VANAF,z=glad(t,0,BEWEEG);
+  baan.style.opacity=glad(t,FOTO[0],FOTO[1]);noord.style.transform='translateX('+(-4.2*z)+'%) scale('+(1+.053*z)+')';if(!vid.paused&&!vid.ended)mr=requestAnimationFrame(mee)}
+function los(){cancelAnimationFrame(mr);baan.style.opacity='';noord.style.transform=''}
+function rond(){los();film.classList.add('foto');wijs.classList.add('aan');toets.classList.add('aan');zet(0);doel=0;clearTimeout(klok);klok=setTimeout(()=>{if(!aan)return;film.classList.add('zet');loop(!RM,RUST)},RM?0:OPKOMST)}
+function sluit(){los();clearTimeout(klok);cancelAnimationFrame(raf);film.classList.remove('foto','zet');wijs.classList.remove('aan');toets.classList.remove('aan');auto=false;zet(0);doel=0}
+let tik=-999;for(const g of[wijs,toets])g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.d)stapje(+b.dataset.d);else if(e.timeStamp-tik>350){tik=e.timeStamp;loop(!auto,150)}}); // links = terug, rechts = verder; tik: een dubbelklik telt als één keer stop of start
+const vid=film.querySelector('video');vid.muted=true;
+new IntersectionObserver((e,o)=>{if(e.some(x=>x.isIntersecting)){zijden.forEach(z=>{z.firstElementChild.loading='eager'});vid.preload='auto';if(!aan)vid.load();o.disconnect()}},{rootMargin:'100% 0px'}).observe(sectie);
+function maat(){const h=(aan&&TALL?14:6)*C/4;film.style.left=CX-h-1+'px';film.style.top=CY-h-1+'px';film.style.width=film.style.height=2*h+2+'px';
+  wijs.style.left=CX-h-1+'px';wijs.style.top=CY-h-1+'px';wijs.style.width=wijs.style.height=2*h+2+'px';toets.style.left=CX+'px';toets.style.top=CY+h+1+'px';wijs.classList.toggle('smal',CX-h<C*.5+70);zet(pos)}
+function speel(){sluit();film.classList.remove('wacht');const r=vid.play();if(r)r.catch(()=>{if(aan)film.classList.add('aan','wacht')})}
+function start(){if(aan)return;aan=true;if(RM){film.classList.add('aan');maat();rond();P=-1;return}vid.currentTime=0;speel()}
+function stop(){if(!aan)return;aan=false;vid.pause();sluit();film.classList.remove('aan','wacht');maat()}
+vid.addEventListener('playing',()=>{if(!aan){vid.pause();return}film.classList.add('aan');maat();P=-1;frame();mee()});
 // lukt direct laden niet (Safari op een server zonder deel-verzoeken), haal het bestand dan in één keer op
-vid.addEventListener('error',()=>{if(vid.dataset.heel)return;vid.dataset.heel=1;fetch('img/ontworpen/blokjes.mp4').then(r=>r.blob()).then(b=>{vid.src=URL.createObjectURL(b);vid.load();if(aan)speel()}).catch(()=>{})});
-vid.addEventListener('ended',()=>{if(aan)film.classList.add('foto')});
-film.addEventListener('click',()=>{if(!aan||RM)return;if(vid.ended){vid.currentTime=0;speel()}else if(vid.paused)speel();else vid.pause()});
+vid.addEventListener('error',()=>{if(vid.dataset.heel)return;vid.dataset.heel=1;fetch('img/ontworpen/blokjes.mp4?v=2').then(r=>r.blob()).then(b=>{vid.src=URL.createObjectURL(b);vid.load();if(aan)speel()}).catch(()=>{})});
+vid.addEventListener('ended',()=>{if(aan&&!film.classList.contains('foto'))rond()});
+film.addEventListener('click',()=>{if(!aan)return;if(RM||film.classList.contains('foto'))stapje(1);else if(vid.paused)speel();else vid.pause()});
 function slot(t){
   if(t>=START)start();
   if(!film.classList.contains('aan')){draw(1);return}
